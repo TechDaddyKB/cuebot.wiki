@@ -77,5 +77,11 @@ or renamed in a folder; a line is added to a text file (for example a game's log
 
 ## Scripts
 
-The **Execute C# code** and **Execute Python code** steps run your own code with access to Cuebot's script API.
-Python runs in a separate, downloadable Python environment managed by Cuebot, with pip packages.
+The **Execute C# code** and **Execute Python code** steps run your own code with access to Cuebot's script API: C#
+through `Cb` (and Streamer.bot's `CPH` methods), Python through `cb`, for example `cb.get_arg("user")`,
+`cb.send_chat("hi")` or `cb.call("twitch.getUser", user="someone")`. Return `false` / `False` to stop the action.
+
+Python needs a Python interpreter, which Cuebot downloads once: a specific, checksum-verified Python 3.13 build (about
+20–35 MB depending on your system). It is installed automatically the first time a Python step runs (that first run is
+skipped while it downloads), or right away with **Install Python** in the step editor or on **Automation > Scripting**.
+The Scripting page also installs pip packages, and can use an existing Python on your computer instead.
