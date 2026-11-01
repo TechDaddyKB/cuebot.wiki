@@ -25,7 +25,7 @@ to the guide that explains it.
 | **Variables** | See and change remembered values. Tabs **Persisted**, **Temporary** and **Users**. | [Variables](Variables#seeing-and-changing-them) |
 | **Watchers** | React to folders, files and programs. Tabs **Folders**, **File tails** and **Processes**. | [Watchers](Actions-and-Triggers#watchers) |
 | **Hotkeys** | Keyboard shortcuts that run actions. | [Hotkeys](Actions-and-Triggers#hotkeys) |
-| **Scripting** | Set up Python for code steps, and see the script functions. | [Scripts](Actions-and-Triggers#scripts-for-the-curious) |
+| **Scripting** | Set up Python for code steps, and see the script functions. | [Writing code](Scripting) |
 
 ## Chat & Events
 

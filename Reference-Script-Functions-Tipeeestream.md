@@ -1,0 +1,49 @@
+# TipeeeStream script functions
+
+*Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/tipeeestream/).*
+
+Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+## tipeeestream.isConnected
+
+Checks whether Cuebot is connected to TipeeeStream right now.
+
+**Gives back:** true while connected, otherwise false.
+
+**C#**
+
+
+```csharp
+var answer = await Cb.Call("tipeeestream.isConnected");
+```
+
+**Python**
+
+
+```python
+answer = cb.call("tipeeestream.isConnected")
+```
+
+## tipeeestream.sendTestEvent
+
+Fakes a TipeeeStream event inside Cuebot, so you can test your triggers. Nothing is sent to TipeeeStream and it works without a connection.
+
+| Value | What to put in |
+| --- | --- |
+| `kind` | Optional. Which event: "donation", "follow" or "subscription". Default "donation". |
+
+**Gives back:** true when the test event was sent, false when the kind is unknown.
+
+**C#**
+
+
+```csharp
+var answer = await Cb.Call("tipeeestream.sendTestEvent", new { kind = "donation" });
+```
+
+**Python**
+
+
+```python
+answer = cb.call("tipeeestream.sendTestEvent", kind="donation")
+```

@@ -1,0 +1,25 @@
+# Pulsoid script functions
+
+*Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/pulsoid/).*
+
+Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+## pulsoid.isConnected
+
+Checks whether Cuebot is connected to Pulsoid (heart rate) right now.
+
+**Gives back:** true while connected, otherwise false.
+
+**C#**
+
+
+```csharp
+var answer = await Cb.Call("pulsoid.isConnected");
+```
+
+**Python**
+
+
+```python
+answer = cb.call("pulsoid.isConnected")
+```
