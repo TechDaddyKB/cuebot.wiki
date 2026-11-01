@@ -1,10 +1,13 @@
 # VTuber apps
 
-*This page is also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/guides/vtuber-apps/).*
+*Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/guides/vtuber-apps/).*
 
 Cuebot can talk to the apps that move your avatar. A viewer redeems a reward, and your model changes outfit, throws a
 prop, or shows a new face. Each app has a card on the **Stream apps** page, under **VTuber apps**. None of these apps
 needs a password.
+
+veadotube mini, PNGTuber Remix, RahiTuber, VNyan and Warudo were tried with the real apps. VRChat, nizima LIVE, Animaze
+and VMC are [experimental](Experimental): they may not work yet.
 
 | App | What Cuebot can do | What you switch on in the app |
 | --- | --- | --- |
@@ -93,6 +96,9 @@ name matches exactly (capital letters matter).
 
 ## VRChat
 
+> **Experimental:** VRChat is only checked by Cuebot's own tests so far. The real test stopped at VRChat's terms page. See
+> [What's experimental](Experimental).
+
 1. In VRChat open the **Action Menu**, then **Options > OSC**, and make sure OSC is **Enabled**.
 2. In Cuebot press **Connect** in the VRChat card.
 3. Use the steps **VRChat > Set avatar parameter**, **Send chatbox message** or **Show typing bubble**.
@@ -133,6 +139,9 @@ asset at it. Its node lists your Cuebot actions and runs them.
 [nizima LIVE](https://nizimalive.com/en/) is the Live2D app made by Live2D, the company behind Live2D models. It runs on
 Windows and Mac.
 
+> **Experimental:** nizima LIVE is only checked by Cuebot's own tests so far: nizima LIVE did not start on the test computer. See
+> [What's experimental](Experimental).
+
 1. In nizima LIVE open the **Plugin Manager** and switch the plug-in function on. It shows a port number, usually 22022.
 2. In Cuebot press **Connect** in the nizima LIVE card. The first time, **Cuebot** now appears in nizima LIVE's
    Plugin Manager: switch it on there. Cuebot remembers this, so you only do it once.
@@ -157,6 +166,9 @@ more.
 
 ## Animaze
 
+> **Experimental:** Animaze is only checked by Cuebot's own tests so far, not with the real app. See
+> [What's experimental](Experimental).
+
 1. In Animaze, open **Settings > Animaze API** and switch it on. It is off at first, and it uses port 9000.
 2. In Cuebot press **Connect** in the Animaze card. Your avatar's emotes appear with a **Play** button each.
 3. Use the steps under **Animaze**: **Load Animaze avatar**, **Play Animaze emote**, **Play Animaze special action**,
@@ -169,6 +181,9 @@ change avatar. Cuebot reads them again by itself. The trigger **Avatar changed**
 
 VMC is a shared language that many 3D VTuber apps understand. Cuebot uses it to change your avatar's **expression**:
 a smile, an angry face, a surprised face and so on.
+
+> **Experimental:** In a test, VSeeFace got Cuebot's messages and moved the avatar's head, but the expressions did not visibly change.
+> So this may not work yet. See [What's experimental](Experimental).
 
 1. Switch on your app's **VMC receiver**:
     - **VSeeFace:** **Settings > General settings > VMC protocol > VMC receiver**. Then untick **Apply expressions**

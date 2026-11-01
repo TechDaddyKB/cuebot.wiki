@@ -1,8 +1,35 @@
-**[Cuebot Docs](https://techdaddykb.github.io/cuebot/)**
+**[Cuebot Docs](https://techdaddykb.github.io/cuebot/)** (the same pages, nicer to read)
 
-The documentation lives on the Cuebot Docs site. These guides are also here in full:
-
-- [[Discord bot|Discord-Bot]]
-- [[Music and now playing|Music-and-Now-Playing]]
-- [[Text-to-speech|Text-to-Speech]]
-- [[VTuber apps|VTuber-Apps]]
+- [[Home|Home]]
+- **Start here**
+    - [[Installing Cuebot|Installation]]
+    - [[Your first five minutes|Getting-Started]]
+    - [[Connecting your platforms|Connecting-Platforms]]
+    - [[How actions work|Actions-and-Triggers]]
+    - [[Variables, the %words%|Variables]]
+    - [[Words you will see|Glossary]]
+    - [[Every page in Cuebot|Every-Page]]
+- **Guides**
+    - [[Chat commands|Commands]]
+    - [[Overlays and alerts|Overlays]]
+    - [[Text-to-speech|Text-to-Speech]]
+    - [[Music and now playing|Music-and-Now-Playing]]
+    - [[Points, store and giveaways|Community]]
+    - [[Stream apps and devices|Stream-Apps-and-Devices]]
+    - [[VTuber apps|VTuber-Apps]]
+    - [[Stream Deck|Stream-Deck]]
+    - [[Donations and integrations|Donations-and-Integrations]]
+    - [[Discord bot|Discord-Bot]]
+    - [[The setup assistant and AI tools|Assistant]]
+    - [[The assistant on your own computer|Local-Models]]
+    - [[Moving from Streamer.bot|Moving-from-Streamer-bot]]
+    - [[Cuebot's servers|Servers]]
+    - [[Backups and your data|Backups-and-Your-Data]]
+    - [[Linux|Linux]]
+    - [[Command-line options|Command-Line-Options]]
+    - [[Troubleshooting|Troubleshooting]]
+    - [[What's experimental|Experimental]]
+- **Reference**
+    - [[Reference|Reference]]
+    - [[Triggers|Reference-Triggers]]
+    - [[Sub-actions|Reference-Sub-actions]]

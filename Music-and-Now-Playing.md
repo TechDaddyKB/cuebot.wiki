@@ -1,6 +1,6 @@
 # Music and now playing
 
-*This page is also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/guides/music-and-now-playing/).*
+*Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/guides/music-and-now-playing/).*
 
 Cuebot can see which song you are playing and show it on stream. It can also run an action when the song changes, and
 let your viewers put songs in your Spotify queue with a `!sr` command. Everything is on the **Audio > Music** page.
@@ -10,9 +10,16 @@ There are two ways Cuebot finds your music:
 | Way | Works with | Needs |
 | --- | --- | --- |
 | **Players on this computer** | Spotify, VLC, foobar2000, Firefox, Chrome, YouTube Music and most other players, on **Windows** and **Linux** | Nothing. No account, no password. |
-| **Your Spotify account** | Spotify on any device (PC, phone, speaker), also on **macOS** | A free "Spotify app" you make once (about two minutes, see below). Song requests and skipping need **Spotify Premium**. |
+| **Your Spotify account** | Spotify on any device: a PC, a Mac, a phone or a speaker | A free "Spotify app" you make once (about two minutes, see below). Song requests and skipping need **Spotify Premium**. |
 
-> **macOS:** On a Mac, Cuebot cannot see music players yet. Sign in to Spotify (below) to show your Spotify songs.
+> **Mac:** There is no Cuebot download for Macs yet. Cuebot runs on Windows and Linux.
+
+> **Experimental:** **Spotify** (showing the song and song requests) and **now playing on Windows** are built and tested by Cuebot's own
+> tests, but not yet with a real Spotify account or on a real Windows computer. Now playing on **Linux** was tried with
+> real players (mpv and VLC). See [What's experimental](Experimental).
+
+Want viewers to request **YouTube videos** instead of songs? See
+[YouTube video requests](#youtube-video-requests-media-requests) below.
 
 ## Show the song you are playing
 
@@ -113,6 +120,10 @@ The Music page now says **Signed in**. To test: open Spotify, start any song, ty
 
 ## A !sr song request command
 
+> **Media Requests can also listen for `!sr`:** Cuebot's **Media Requests** page (YouTube videos) also uses `!sr` once you tick **Taking requests** there. It starts
+> switched off. If you turn it on and also use `!sr` for Spotify, change one of the two words, for example Media
+> Requests' **Request** word to `!video`. Otherwise one `!sr` does both.
+
 Viewers type `!sr never gonna give you up` (or paste a Spotify song link), and the song goes into your queue.
 
 1. Go to **Automation > Commands**, click **+**, name it `sr` and type `!sr` under **Commands**. Set a cooldown so one
@@ -152,6 +163,38 @@ Viewers can send:
 | **Spotify › Pause / resume** | Pause, play, or switch between the two. |
 | **Spotify › Set volume** | Volume from 0 to 100, like `!volume 30` with `%input0%`. Some devices (many phones) do not allow it. |
 | **Now playing › Media control** | Play/pause, next, previous on any player, including players on this computer. |
+
+## YouTube video requests (Media Requests)
+
+**Audio > Media Requests** lets viewers ask for YouTube videos in chat. The videos play on your stream, one after
+another, in an overlay.
+
+1. Go to **Overlays > Overlays & Widgets**, open your overlay (or make one) and add the **Media request player**
+   widget. See [Overlays and alerts](Overlays). The overlay must be in OBS as a browser source.
+2. Go to **Audio > Media Requests**. Under **Settings**, tick **Taking requests**. It starts switched off, so chat
+   can't fill a queue before your player is set up.
+3. Viewers type `!sr` and a YouTube link or a search, like `!sr despacito`. The video goes into the **Queue**.
+
+The commands, which you can change under **Settings**:
+
+| Viewers type | What happens |
+| --- | --- |
+| `!sr` and a link or search (the **Request** word) | Adds a video to the queue. |
+| `!wrongsong` (the **Take back** word) | Takes back their latest request. |
+| `!skip` (the **Skip (moderators)** word) | Skips the video that plays. Only you and your moderators. |
+
+More settings:
+
+- **Cost (points)**: what a request costs in [points](Community#points). `0` means free. Viewers get their points
+  back when a request is removed.
+- **Requests per viewer**: how many videos one viewer may have waiting.
+- **Longest play (minutes, 0: whole video)**: longer videos are cut off.
+- **Subscribers only** and **Answer in chat** (Cuebot says where the request is in the queue, or why it was turned
+  down).
+
+On the page you can also **Pause** and **Skip**, set the **Volume**, move videos up and down, **Remove** one, **Clear**
+the queue, and paste a YouTube link yourself (free) with **+ Add**. Actions can do the same with the
+[Media requests sub-actions](Reference-Sub-actions-Media-Requests).
 
 ## Troubleshooting
 

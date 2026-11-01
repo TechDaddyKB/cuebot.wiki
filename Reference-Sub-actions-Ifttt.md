@@ -1,0 +1,27 @@
+# IFTTT sub-actions
+
+*Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/ifttt/).*
+
+## Notification (advanced)
+
+Tells IFTTT that something happened, with several named pieces of information. IFTTT can then act on them.
+
+| Setting | What to put in |
+| --- | --- |
+| **Event name** | The event name you chose in your IFTTT applet, like "stream_alert". |
+| **Values (one name=value per line)** | One per line, written as name=value, like score=10. IFTTT gets the first five as Argument1Name, Argument1Value and so on, and all of them together as ArgumentsJson. |
+| **IFTTT Webhooks key** | Your IFTTT Webhooks key. Leave empty to use the key already saved in Cuebot. Find it on ifttt.com/maker_webhooks. |
+
+<small>Type id: `ifttt.notificationAdvanced`</small>
+
+## Notification (basic)
+
+Tells IFTTT that something happened, with one line of text. IFTTT can then do anything you set up, like flash a smart light.
+
+| Setting | What to put in |
+| --- | --- |
+| **Event name** | The event name you chose in your IFTTT applet, like "stream_alert". |
+| **Text** | The text to send. Your IFTTT applet receives it as Value1. |
+| **IFTTT Webhooks key** | Your IFTTT Webhooks key. Leave empty to use the key already saved in Cuebot. Find it on ifttt.com/maker_webhooks. |
+
+<small>Type id: `ifttt.notificationBasic`</small>
