@@ -51,7 +51,7 @@ In C#, `Cb.Call` works in plain C# code. Inside a Streamer.bot-style `CPHInline`
 | [Quotes](Reference-Script-Functions-Quotes) | 8 |
 | [Remote instances](Reference-Script-Functions-Remote) | 3 |
 | [Rumble](Reference-Script-Functions-Rumble) | 1 |
-| [Streamlabs Desktop](Reference-Script-Functions-Slobs) | 1 |
+| [Streamlabs Desktop](Reference-Script-Functions-Slobs) | 2 |
 | [Speech](Reference-Script-Functions-Speech) | 10 |
 | [Spotify](Reference-Script-Functions-Spotify) | 2 |
 | [Stream Deck](Reference-Script-Functions-Streamdeck) | 9 |
