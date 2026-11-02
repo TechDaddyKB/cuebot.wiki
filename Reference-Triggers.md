@@ -47,6 +47,7 @@ A **trigger** is the "when" of an action: *when* someone follows, *when* a scene
 | [Rumble](Reference-Triggers-Rumble) | 8 |
 | [Shopify](Reference-Triggers-Shopify) | 2 |
 | [Speech](Reference-Triggers-Speech) | 3 |
+| [Spending](Reference-Triggers-Spending) | 2 |
 | [Store](Reference-Triggers-Store) | 3 |
 | [Stream Deck](Reference-Triggers-Stream-Deck) | 4 |
 | [StreamElements](Reference-Triggers-Streamelements) | 15 |

@@ -49,6 +49,7 @@ A **sub-action** is one step of an action: the "then do this" part. An action ru
 | [Remote](Reference-Sub-actions-Remote) | 2 |
 | [Rumble](Reference-Sub-actions-Rumble) | 1 |
 | [Speech](Reference-Sub-actions-Speech) | 11 |
+| [Spending](Reference-Sub-actions-Spending) | 4 |
 | [Spotify](Reference-Sub-actions-Spotify) | 5 |
 | [Store](Reference-Sub-actions-Store) | 2 |
 | [Stream Deck](Reference-Sub-actions-Stream-Deck) | 7 |

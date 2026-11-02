@@ -53,6 +53,7 @@ In C#, `Cb.Call` works in plain C# code. Inside a Streamer.bot-style `CPHInline`
 | [Rumble](Reference-Script-Functions-Rumble) | 1 |
 | [Streamlabs Desktop](Reference-Script-Functions-Slobs) | 2 |
 | [Speech](Reference-Script-Functions-Speech) | 10 |
+| [Spending](Reference-Script-Functions-Spending) | 6 |
 | [Spotify](Reference-Script-Functions-Spotify) | 2 |
 | [Stream Deck](Reference-Script-Functions-Streamdeck) | 9 |
 | [StreamElements](Reference-Script-Functions-Streamelements) | 7 |

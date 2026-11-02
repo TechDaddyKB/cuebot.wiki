@@ -38,6 +38,7 @@ to the guide that explains it.
 | **Giveaways & Store** | Giveaways, and a store where viewers spend points. | [Giveaways & Store](Community#giveaways-store) |
 | **Quotes** | Quotes saved from your streams. | [Quotes](Community#quotes) |
 | **Credits** | End-of-stream credits. | [Credits](Community#credits) |
+| **Top Spenders** | Who spent the most money this stream, today, this week, month, year or all time. | [Top spenders](Community#top-spenders) |
 
 ## Audio
 
