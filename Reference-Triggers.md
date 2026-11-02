@@ -21,6 +21,7 @@ A **trigger** is the "when" of an action: *when* someone follows, *when* a scene
 | [Fourthwall](Reference-Triggers-Fourthwall) | 13 |
 | [Game Controller](Reference-Triggers-Game-Controller) | 6 |
 | [Giveaways](Reference-Triggers-Giveaways) | 5 |
+| [Goals](Reference-Triggers-Goals) | 3 |
 | [GoXLR](Reference-Triggers-Goxlr) | 17 |
 | [Groups](Reference-Triggers-Groups) | 5 |
 | [HypeRate](Reference-Triggers-Hyperate) | 7 |
@@ -54,6 +55,7 @@ A **trigger** is the "when" of an action: *when* someone follows, *when* a scene
 | [Streamlabs](Reference-Triggers-Streamlabs) | 13 |
 | [Streamlabs Desktop](Reference-Triggers-Streamlabs-Desktop) | 8 |
 | [StreamLoots](Reference-Triggers-Streamloots) | 6 |
+| [Subathon timer](Reference-Triggers-Subathon-Timer) | 5 |
 | [System](Reference-Triggers-System) | 11 |
 | [T.I.T.S.](Reference-Triggers-T-I-T-S) | 9 |
 | [Throne](Reference-Triggers-Throne) | 3 |

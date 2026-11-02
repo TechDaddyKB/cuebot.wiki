@@ -16,6 +16,7 @@
     - [[Text-to-speech|Text-to-Speech]]
     - [[Music and now playing|Music-and-Now-Playing]]
     - [[Points, store and giveaways|Community]]
+    - [[Subathons and goals|Subathon-and-Goals]]
     - [[Stream apps and devices|Stream-Apps-and-Devices]]
     - [[VTuber apps|VTuber-Apps]]
     - [[Stream Deck|Stream-Deck]]

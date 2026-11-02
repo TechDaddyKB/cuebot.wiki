@@ -39,6 +39,7 @@ to the guide that explains it.
 | **Quotes** | Quotes saved from your streams. | [Quotes](Community#quotes) |
 | **Credits** | End-of-stream credits. | [Credits](Community#credits) |
 | **Top Spenders** | Who spent the most money this stream, today, this week, month, year or all time. | [Top spenders](Community#top-spenders) |
+| **Subathon & Goals** | Subathon timers that events add time to, and points goals with steps. | [Subathons and goals](Subathon-and-Goals) |
 
 ## Audio
 

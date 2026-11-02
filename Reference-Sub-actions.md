@@ -21,6 +21,7 @@ A **sub-action** is one step of an action: the "then do this" part. An action ru
 | [Files](Reference-Sub-actions-Files) | 7 |
 | [Game Controller](Reference-Sub-actions-Game-Controller) | 4 |
 | [Giveaways](Reference-Sub-actions-Giveaways) | 2 |
+| [Goals](Reference-Sub-actions-Goals) | 5 |
 | [GoXLR](Reference-Sub-actions-Goxlr) | 20 |
 | [Groups](Reference-Sub-actions-Groups) | 4 |
 | [Heart Rate](Reference-Sub-actions-Heart-Rate) | 1 |
@@ -56,6 +57,7 @@ A **sub-action** is one step of an action: the "then do this" part. An action ru
 | [StreamElements](Reference-Sub-actions-Streamelements) | 5 |
 | [Streamlabs Desktop](Reference-Sub-actions-Streamlabs-Desktop) | 19 |
 | [StreamLoots](Reference-Sub-actions-Streamloots) | 1 |
+| [Subathon timer](Reference-Sub-actions-Subathon-Timer) | 5 |
 | [System](Reference-Sub-actions-System) | 6 |
 | [T.I.T.S.](Reference-Sub-actions-T-I-T-S) | 8 |
 | [Timers](Reference-Sub-actions-Timers) | 2 |

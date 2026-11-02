@@ -28,6 +28,7 @@ In C#, `Cb.Call` works in plain C# code. Inside a Streamer.bot-style `CPHInline`
 | [Elgato](Reference-Script-Functions-Elgato) | 15 |
 | [Emotes](Reference-Script-Functions-Emotes) | 3 |
 | [Global variables](Reference-Script-Functions-Globals) | 6 |
+| [Goals](Reference-Script-Functions-Goals) | 6 |
 | [GoXLR](Reference-Script-Functions-Goxlr) | 20 |
 | [Groups](Reference-Script-Functions-Groups) | 9 |
 | [Heart rate](Reference-Script-Functions-Heartrate) | 1 |
@@ -59,6 +60,7 @@ In C#, `Cb.Call` works in plain C# code. Inside a Streamer.bot-style `CPHInline`
 | [StreamElements](Reference-Script-Functions-Streamelements) | 7 |
 | [Streamlabs](Reference-Script-Functions-Streamlabs) | 2 |
 | [Streamloots](Reference-Script-Functions-Streamloots) | 2 |
+| [Subathon](Reference-Script-Functions-Subathon) | 9 |
 | [Text](Reference-Script-Functions-Text) | 1 |
 | [TipeeeStream](Reference-Script-Functions-Tipeeestream) | 2 |
 | [T.I.T.S.](Reference-Script-Functions-Tits) | 9 |
