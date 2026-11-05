@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/remote/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Send remote signal
 
 Sends a named message (a signal) to another Cuebot on your network, so it can react. For example, tell your second PC to start a scene.

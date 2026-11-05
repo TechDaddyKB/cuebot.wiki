@@ -11,6 +11,8 @@ Nothing connects by itself until you set it up, and most pages have a box to con
 
 ## Stream apps
 
+![Integrations > Stream apps](https://techdaddykb.github.io/cuebot/assets/screens/page-stream-apps.png)
+
 Go to **Apps > Stream apps**. Each app has its own tab.
 
 ### OBS Studio
@@ -55,6 +57,8 @@ lets the port through.
 
 ## Your buttons and controllers
 
+![Decks & Input > Input > Game controllers](https://techdaddykb.github.io/cuebot/assets/screens/input-controllers.png)
+
 | Device | Where | What it does |
 | --- | --- | --- |
 | **Stream Deck** | Input > Stream Deck | See the [Stream Deck page](Stream-Deck). |
@@ -64,9 +68,10 @@ lets the port through.
 | **Keyboard shortcuts** | Automation > Hotkeys | See [How actions work](Actions-and-Triggers#hotkeys). |
 | **Your voice** | Audio > Voice Control | See [Text-to-speech](Text-to-Speech#voice-control-talking-to-cuebot). |
 
-**MIDI tip:** add an event for each key or knob, then click **Learn** and press it. Cuebot fills in the details for you.
+**MIDI tip:** add an event for each key or knob, then click **Learn new event** and press it. (On an event you already have, **Learn** changes which key it listens to.) Cuebot fills in the details for you.
 
-> **Partly checked:** Sending MIDI was tried on Windows and Linux, but pressing keys on a real MIDI controller was not. Game controllers:
+> **Partly checked:** Sending MIDI was tried on Windows and Linux, and on a Mac with Cuebot's own pretend MIDI ports, but pressing keys
+> on a real MIDI controller was not. Game controllers:
 > Cuebot's controller part starts on Windows and Linux, but nobody has pressed a real controller yet. See
 > [What's experimental](Experimental).
 
@@ -86,9 +91,12 @@ While you stream, your actions can change a button's title, colour, icon or page
 
 > **Using it from your phone:** At first, the deck only opens on this computer. Your phone is a different device, so Cuebot has to allow your home
 > network first: tick **Allow LAN connections** on **Apps > Servers** and let the HTTP server listen on your network
-> address. Only do this on a home network you trust.
+> address. Only do this on a home network you trust. Cuebot then makes a deck token so nobody else on the network
+> can press your buttons: open the deck from the link on the **Decks** page, which includes it.
 
 ## Lights, mixers and other apps
+
+![Integrations > Apps & devices](https://techdaddykb.github.io/cuebot/assets/screens/page-apps-devices.png)
 
 Go to **Apps > Apps & devices**. It has the tabs **Apps & services**, **Elgato lights & webcams**, **Wave Link**,
 **GoXLR** and **Discord bot**.

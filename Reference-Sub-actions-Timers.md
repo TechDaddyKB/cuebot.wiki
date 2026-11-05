@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/timers/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Get timer state
 
 Looks up a timer from the Timers page and tells you if it is on, how often it runs and how long until it goes off next.

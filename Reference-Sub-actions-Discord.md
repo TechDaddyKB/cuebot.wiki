@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/discord/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Basic webhook
 
 Posts a message in a Discord channel through a webhook (a private address Discord gives you for that channel). To edit posts, give roles or answer slash commands, use the Discord bot instead.

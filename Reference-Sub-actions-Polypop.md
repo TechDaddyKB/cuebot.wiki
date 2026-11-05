@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/polypop/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Trigger alert
 
 Makes PolyPop play a WebSocket Alert, with values you choose. Handy for on-screen alerts and effects.

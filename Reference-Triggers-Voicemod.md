@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/voicemod/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Background effects toggled
 
 Runs when the background sound effects in Voicemod are turned on or off.

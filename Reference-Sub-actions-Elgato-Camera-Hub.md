@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/elgato-camera-hub/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Webcam Get Settings
 
 Reads a webcam's current settings into variables you can use in later steps.

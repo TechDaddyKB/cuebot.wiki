@@ -6,7 +6,9 @@ Cuebot is a free app for your computer that does jobs on your stream for you. Wh
 follower or someone typing `!hello` in chat, Cuebot does what you told it to: post a message, switch an OBS scene,
 play a sound or read a message out loud.
 
-It works with **Twitch, YouTube, Kick and Rumble**, and runs on **Windows and Linux**.
+![Cuebot's Dashboard: what is connected and what just happened](https://techdaddykb.github.io/cuebot/assets/screens/page-dashboard.png)
+
+It works with **Twitch, YouTube, Kick and Rumble**, and runs on **Windows, Linux and macOS**.
 
 ![Building an action in Cuebot](https://techdaddykb.github.io/cuebot/assets/actions.png)
 
@@ -25,10 +27,11 @@ You do not need to be good with computers. Every page here explains one thing at
 
 ## Start here
 
-1. [Install Cuebot](Installation) on Windows or Linux.
+1. [Install Cuebot](Installation) on Windows, Linux or a Mac.
 2. [Your first five minutes](Getting-Started): sign in, connect OBS and make a `!hello` command.
 3. [Connect your platforms](Connecting-Platforms): Twitch, YouTube, Kick and Rumble.
-4. [How actions work](Actions-and-Triggers): the idea behind everything in Cuebot.
+4. [How actions work](Actions-and-Triggers): the idea behind everything in Cuebot. Like pictures? See
+   [the flowchart editor](Flowchart).
 5. [Variables, the %words%](Variables): put the viewer's name and other values into your messages.
 6. [Words you will see](Glossary): a small dictionary for when a word is new.
 
@@ -42,7 +45,11 @@ to pick.
 
 - **Guides**: one page per part of Cuebot, from [chat commands](Commands) to
   [overlays](Overlays), [text-to-speech](Text-to-Speech) and the [Stream Deck](Stream-Deck).
-- **[Every page in Cuebot](Every-Page)**: a map of the whole app, with a link to the guide for each page.
+- **[Every page in Cuebot](Every-Page)**: a map of the whole app, with a picture and a link to the guide
+  for each page.
+- **[The phone app](Companion-App)**: your decks and dashboard on your phone.
+- **Writing code**: [C# and Python](Scripting), [Python in detail](Python), and
+  [using your own code editor](Code-Editors) (Visual Studio Code, Visual Studio, Rider, PyCharm…).
 - **[What's experimental](Experimental)**: the features that have not been tried with the real app or
   service yet.
 - **[Reference](Reference)**: every trigger and sub-action, with what each setting does.

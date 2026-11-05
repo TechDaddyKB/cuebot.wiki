@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/decks/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Deck item pressed
 
 Runs when someone presses a button on one of your decks, which are web pages of buttons you open on a phone or tablet. Good when one button should do a few things.

@@ -2,19 +2,21 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/points/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## points.add
 
 Gives a viewer points. A negative amount takes points away. The balance never goes below 0. Leave the user out for the person who triggered the action.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
-| `userId` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
-| `amount` | How many points, a whole number like 100. Use a negative number to take points away. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
+| `userId` | `user_id` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
+| `amount` | `amount` | How many points, a whole number like 100. Use a negative number to take points away. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** The viewer's new balance.
 
@@ -29,19 +31,19 @@ var answer = await Cb.Call("points.add", new { amount = 100 });
 
 
 ```python
-answer = cb.call("points.add", amount=100)
+answer = cb.points_add(amount=100)
 ```
 
 ## points.awardGroup
 
 Gives points to every viewer in a user group (see the Groups page), like a bonus for regulars. Fails when the group does not exist.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Regulars". |
-| `amount` | How many points, a whole number like 100. |
-| `applyMultipliers` | Optional. true multiplies each viewer's amount by their multiplier. Leave it out for false. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Regulars". |
+| `amount` | `amount` | How many points, a whole number like 100. |
+| `applyMultipliers` | `apply_multipliers` | Optional. true multiplies each viewer's amount by their multiplier. Leave it out for false. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** How many viewers got points.
 
@@ -56,7 +58,7 @@ var answer = await Cb.Call("points.awardGroup", new { group = "Regulars", amount
 
 
 ```python
-answer = cb.call("points.awardGroup", group="Regulars", amount=50)
+answer = cb.points_award_group(group="Regulars", amount=50)
 ```
 
 ## points.currencies
@@ -76,17 +78,17 @@ var answer = await Cb.Call("points.currencies");
 
 
 ```python
-answer = cb.call("points.currencies")
+answer = cb.points_currencies()
 ```
 
 ## points.format
 
 Turns a number into nice points text, like "1,250 points", "1 point" or "🍪1,250" when the currency has a symbol.
 
-| Value | What to put in |
-| --- | --- |
-| `amount` | How many points, a whole number like 100. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `amount` | `amount` | How many points, a whole number like 100. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** The text, like "1,250 points".
 
@@ -101,19 +103,19 @@ var answer = await Cb.Call("points.format", new { amount = 1250 });
 
 
 ```python
-answer = cb.call("points.format", amount=1250)
+answer = cb.points_format(amount=1250)
 ```
 
 ## points.get
 
 Reads how many points a viewer has. Leave the user out for the person who triggered the action. Fails when the viewer cannot be found.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
-| `userId` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
+| `userId` | `user_id` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** The balance, a whole number.
 
@@ -128,18 +130,18 @@ var answer = await Cb.Call("points.get", new { user = "CoolViewer42" });
 
 
 ```python
-answer = cb.call("points.get", user="CoolViewer42")
+answer = cb.points_get(user="CoolViewer42")
 ```
 
 ## points.leaderboard
 
 Gives you the viewers with the most points, highest first. Handy for a !top command.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. Only viewers of this platform, like "twitch". Leave it out for every platform. |
-| `count` | Optional. How many to give back. Leave it out for 10; 0 gives everyone. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. Only viewers of this platform, like "twitch". Leave it out for every platform. |
+| `count` | `count` | Optional. How many to give back. Leave it out for 10; 0 gives everyone. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** A list. Each place has rank, platform, userId, userName and points.
 
@@ -154,19 +156,19 @@ var answer = await Cb.Call("points.leaderboard", new { count = 5 });
 
 
 ```python
-answer = cb.call("points.leaderboard", count=5)
+answer = cb.points_leaderboard(count=5)
 ```
 
 ## points.multiplier
 
 Tells you how much a viewer's automatic earnings are multiplied, from their role, their groups and their own multiplier.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
-| `userId` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
+| `userId` | `user_id` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** The multiplier, like 1.5 (1 means normal).
 
@@ -181,20 +183,20 @@ var answer = await Cb.Call("points.multiplier", new { user = "CoolViewer42" });
 
 
 ```python
-answer = cb.call("points.multiplier", user="CoolViewer42")
+answer = cb.points_multiplier(user="CoolViewer42")
 ```
 
 ## points.remove
 
 Takes points from a viewer. The balance never goes below 0. Leave the user out for the person who triggered the action.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
-| `userId` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
-| `amount` | How many points, a whole number like 100. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
+| `userId` | `user_id` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
+| `amount` | `amount` | How many points, a whole number like 100. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** The viewer's new balance.
 
@@ -209,20 +211,20 @@ var answer = await Cb.Call("points.remove", new { amount = 50 });
 
 
 ```python
-answer = cb.call("points.remove", amount=50)
+answer = cb.points_remove(amount=50)
 ```
 
 ## points.set
 
 Sets a viewer's points to an exact number. Leave the user out for the person who triggered the action.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
-| `userId` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
-| `amount` | How many points, a whole number like 100. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
+| `userId` | `user_id` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
+| `amount` | `amount` | How many points, a whole number like 100. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** The new balance.
 
@@ -237,18 +239,18 @@ var answer = await Cb.Call("points.set", new { user = "CoolViewer42", amount = 5
 
 
 ```python
-answer = cb.call("points.set", user="CoolViewer42", amount=500)
+answer = cb.points_set(user="CoolViewer42", amount=500)
 ```
 
 ## points.setGroupMultiplier
 
 Sets a multiplier for everyone in a user group, so they earn more (or less) points automatically.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Regulars". |
-| `multiplier` | A number like 1.5 or "2x". Leave it empty (or "none") to remove the multiplier. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Regulars". |
+| `multiplier` | `multiplier` | A number like 1.5 or "2x". Leave it empty (or "none") to remove the multiplier. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** true. Fails when the group is empty or the multiplier is not a number.
 
@@ -263,20 +265,20 @@ var answer = await Cb.Call("points.setGroupMultiplier", new { group = "Regulars"
 
 
 ```python
-answer = cb.call("points.setGroupMultiplier", group="Regulars", multiplier=1.5)
+answer = cb.points_set_group_multiplier(group="Regulars", multiplier=1.5)
 ```
 
 ## points.setUserMultiplier
 
 Sets one viewer's own multiplier, so they earn more (or less) points automatically. Leave the user out for the person who triggered the action.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
-| `userId` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
-| `multiplier` | A number like 1.5 or "2x". Leave it empty (or "none") to remove the multiplier. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
+| `userId` | `user_id` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
+| `multiplier` | `multiplier` | A number like 1.5 or "2x". Leave it empty (or "none") to remove the multiplier. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** true. Fails when the viewer cannot be found or the multiplier is not a number.
 
@@ -291,20 +293,20 @@ var answer = await Cb.Call("points.setUserMultiplier", new { user = "CoolViewer4
 
 
 ```python
-answer = cb.call("points.setUserMultiplier", user="CoolViewer42", multiplier=2)
+answer = cb.points_set_user_multiplier(user="CoolViewer42", multiplier=2)
 ```
 
 ## points.spend
 
 Takes points from a viewer only when they have enough, like paying for a reward. Nothing changes when they are short.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
-| `userId` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
-| `amount` | How many points, a whole number like 100. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The viewer's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The viewer's name, like "CoolViewer42" (a leading @ is fine). They must have chatted or have points before. |
+| `userId` | `user_id` | Optional. The viewer's id on that platform. Leave user and userId out for the person who triggered the action. |
+| `amount` | `amount` | How many points, a whole number like 100. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** true when the points were paid, false when the viewer did not have enough.
 
@@ -319,23 +321,23 @@ var answer = await Cb.Call("points.spend", new { amount = 200 });
 
 
 ```python
-answer = cb.call("points.spend", amount=200)
+answer = cb.points_spend(amount=200)
 ```
 
 ## points.transfer
 
 Moves points from one viewer to another, like a !give command. Fails when the giver has too few points or gives to themselves.
 
-| Value | What to put in |
-| --- | --- |
-| `platform` | Optional. The giver's platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The giver's name. Leave user and userId out for the person who triggered the action. |
-| `userId` | Optional. The giver's id on that platform. |
-| `to` | The name of the viewer who gets the points, like "CoolViewer42". They must have chatted or have points before. |
-| `toUserId` | Optional. The receiver's id, instead of the name. |
-| `toPlatform` | Optional. The receiver's platform. Leave it out for the giver's platform. |
-| `amount` | How many points to give, a whole number above 0, like 100. |
-| `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `platform` | `platform` | Optional. The giver's platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The giver's name. Leave user and userId out for the person who triggered the action. |
+| `userId` | `user_id` | Optional. The giver's id on that platform. |
+| `to` | `to` | The name of the viewer who gets the points, like "CoolViewer42". They must have chatted or have points before. |
+| `toUserId` | `to_user_id` | Optional. The receiver's id, instead of the name. |
+| `toPlatform` | `to_platform` | Optional. The receiver's platform. Leave it out for the giver's platform. |
+| `amount` | `amount` | How many points to give, a whole number above 0, like 100. |
+| `currency` | `currency` | Optional. Which currency, by name, like "coins". Leave it out for your default currency. |
 
 **Gives back:** An object with from (the giver's new balance) and to (the receiver's new balance).
 
@@ -350,5 +352,5 @@ var answer = await Cb.Call("points.transfer", new { to = "CoolViewer42", amount 
 
 
 ```python
-answer = cb.call("points.transfer", to="CoolViewer42", amount=100)
+answer = cb.points_transfer(to="CoolViewer42", amount=100)
 ```

@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/subathon-timer/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Time added
 
 Runs every time time is added to (or taken from) a subathon timer: by a sub, bits, a tip, a follow, a raid, a reward or by hand. Good for a "+5:00" alert or a thank you.

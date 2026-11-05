@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/desktop/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## desktop.getClipboard
 
@@ -21,20 +23,20 @@ var answer = await Cb.Call("desktop.getClipboard");
 
 
 ```python
-answer = cb.call("desktop.getClipboard")
+answer = cb.desktop_get_clipboard()
 ```
 
 ## desktop.notify
 
 Shows a pop-up notification on your computer. Cuebot uses the system's notifications where it can (Linux), else its own pop-up in the app.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | Optional. The top line, like "New follower!". Default "Cuebot". |
-| `message` | The text under the title, like "CoolViewer just followed". |
-| `icon` | Optional. The path to an image file to show with it. |
-| `id` | Optional. A name for this notification. The "Toast notification clicked" trigger tells you this name when it is clicked. |
-| `duration` | Optional. How many seconds it stays on screen, 1 to 120. Default 5. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | Optional. The top line, like "New follower!". Default "Cuebot". |
+| `message` | `message` | The text under the title, like "CoolViewer just followed". |
+| `icon` | `icon` | Optional. The path to an image file to show with it. |
+| `id` | `id` | Optional. A name for this notification. The "Toast notification clicked" trigger tells you this name when it is clicked. |
+| `duration` | `duration` | Optional. How many seconds it stays on screen, 1 to 120. Default 5. |
 
 **Gives back:** Where it was shown: "system" or "in-app". Fails with an error when no way to show it is available.
 
@@ -49,16 +51,16 @@ var answer = await Cb.Call("desktop.notify", new { title = "New follower!", mess
 
 
 ```python
-answer = cb.call("desktop.notify", title="New follower!", message="CoolViewer just followed")
+answer = cb.desktop_notify(title="New follower!", message="CoolViewer just followed")
 ```
 
 ## desktop.setClipboard
 
 Puts text on your clipboard, as if you copied it. Fails with an error when this computer has no clipboard Cuebot can use.
 
-| Value | What to put in |
-| --- | --- |
-| `text` | The text to copy, like "Thanks for watching!" |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `text` | `text` | The text to copy, like "Thanks for watching!" |
 
 **Gives back:** true when it worked.
 
@@ -73,5 +75,5 @@ var answer = await Cb.Call("desktop.setClipboard", new { text = "Thanks for watc
 
 
 ```python
-answer = cb.call("desktop.setClipboard", text="Thanks for watching!")
+answer = cb.desktop_set_clipboard(text="Thanks for watching!")
 ```

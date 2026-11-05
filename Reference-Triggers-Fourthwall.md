@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/fourthwall/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Donation
 
 Runs when someone donates to you on Fourthwall. Great for a thank-you. Needs your Fourthwall webhook set up on the Webhooks page.

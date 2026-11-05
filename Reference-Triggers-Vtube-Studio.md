@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/vtube-studio/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Any VTube Studio message (advanced)
 
 Runs for any message VTube Studio sends, so you can react to things Cuebot has no special trigger for. For advanced users.

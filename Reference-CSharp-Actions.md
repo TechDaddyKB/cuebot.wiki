@@ -4,6 +4,8 @@
 
 C# methods for a **Run C# code** step. See [C# methods](Reference-CSharp) for how to use them.
 
+![A Run C# code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-csharp-step.png)
+
 ## ActionExists
 
 Checks whether you have an action with this name. Big and small letters do not matter.

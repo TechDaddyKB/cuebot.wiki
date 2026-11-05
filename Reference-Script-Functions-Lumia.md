@@ -2,17 +2,19 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/lumia/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## lumia.chatbotMessage
 
 Sends a chat message through Lumia Stream's chat bot. Fails with an error when Lumia Stream is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to say, like "The lights are now purple!" Needed. |
-| `platform` | Optional. Where to send it: "twitch", "youtube", "facebook", "kick", "discord" or "all". Default "twitch". |
-| `asSelf` | Optional. true sends it as your own account instead of the bot. Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to say, like "The lights are now purple!" Needed. |
+| `platform` | `platform` | Optional. Where to send it: "twitch", "youtube", "facebook", "kick", "discord" or "all". Default "twitch". |
+| `asSelf` | `as_self` | Optional. true sends it as your own account instead of the bot. Default false. |
 
 **Gives back:** true when Lumia Stream accepted it.
 
@@ -27,7 +29,7 @@ var answer = await Cb.Call("lumia.chatbotMessage", new { message = "The lights a
 
 
 ```python
-answer = cb.call("lumia.chatbotMessage", message="The lights are now purple!")
+answer = cb.lumia_chatbot_message(message="The lights are now purple!")
 ```
 
 ## lumia.connect
@@ -47,7 +49,7 @@ var answer = await Cb.Call("lumia.connect");
 
 
 ```python
-answer = cb.call("lumia.connect")
+answer = cb.lumia_connect()
 ```
 
 ## lumia.disconnect
@@ -67,7 +69,7 @@ var answer = await Cb.Call("lumia.disconnect");
 
 
 ```python
-answer = cb.call("lumia.disconnect")
+answer = cb.lumia_disconnect()
 ```
 
 ## lumia.getInfo
@@ -87,16 +89,16 @@ var answer = await Cb.Call("lumia.getInfo");
 
 
 ```python
-answer = cb.call("lumia.getInfo")
+answer = cb.lumia_get_info()
 ```
 
 ## lumia.getVariable
 
 Reads one of your Lumia Stream variables. Fails with an error when Lumia Stream is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The variable's name in Lumia Stream, like "deaths". Needed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The variable's name in Lumia Stream, like "deaths". Needed. |
 
 **Gives back:** The variable's value as text (empty when Lumia sends nothing).
 
@@ -111,7 +113,7 @@ var answer = await Cb.Call("lumia.getVariable", new { name = "deaths" });
 
 
 ```python
-answer = cb.call("lumia.getVariable", name="deaths")
+answer = cb.lumia_get_variable(name="deaths")
 ```
 
 ## lumia.isConnected
@@ -131,17 +133,17 @@ var answer = await Cb.Call("lumia.isConnected");
 
 
 ```python
-answer = cb.call("lumia.isConnected")
+answer = cb.lumia_is_connected()
 ```
 
 ## lumia.send
 
 Sends any request to Lumia Stream's Send API. For advanced users who know Lumia's request types.
 
-| Value | What to put in |
-| --- | --- |
-| `type` | The request type, like "studio-scene". Needed. |
-| `params` | Optional. The request's settings as an object, like {"value": "Sunset"}. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `type` | `type` | The request type, like "studio-scene". Needed. |
+| `params` | `params` | Optional. The request's settings as an object, like {"value": "Sunset"}. |
 
 **Gives back:** Lumia Stream's reply message, or null when it sends none.
 
@@ -156,17 +158,17 @@ var answer = await Cb.Call("lumia.send", new Dictionary<string, object?> { ["typ
 
 
 ```python
-answer = cb.call("lumia.send", type="studio-scene", params={"value": "Sunset"})
+answer = cb.lumia_send(type="studio-scene", params={"value": "Sunset"})
 ```
 
 ## lumia.sendAlert
 
 Fakes a Lumia Stream alert, like a follow, so its light show plays. Fails with an error when Lumia Stream is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `alert` | The alert's name in Lumia Stream, like "twitch-follower". Needed. |
-| `extraSettings` | Optional. Extra values for the alert, like {"username": "CoolViewer"}. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `alert` | `alert` | The alert's name in Lumia Stream, like "twitch-follower". Needed. |
+| `extraSettings` | `extra_settings` | Optional. Extra values for the alert, like {"username": "CoolViewer"}. |
 
 **Gives back:** true when Lumia Stream accepted it.
 
@@ -181,20 +183,20 @@ var answer = await Cb.Call("lumia.sendAlert", new { alert = "twitch-follower", e
 
 
 ```python
-answer = cb.call("lumia.sendAlert", alert="twitch-follower", extraSettings={"username": "CoolViewer"})
+answer = cb.lumia_send_alert(alert="twitch-follower", extra_settings={"username": "CoolViewer"})
 ```
 
 ## lumia.sendCommand
 
 Runs one of your Lumia Stream commands, like a light scene. Fails with an error when Lumia Stream is not connected or says no.
 
-| Value | What to put in |
-| --- | --- |
-| `command` | The command's name as set in Lumia Stream, like "party". Needed. |
-| `type` | Optional. The kind of command: "chat-command", "chatbot-command", "twitch-points", "twitch-extension" or "kick-points". Default "chat-command". |
-| `hold` | Optional. true keeps the lights this way afterwards instead of going back. Default false. |
-| `skipQueue` | Optional. true runs it right away instead of waiting in Lumia's queue. Default false. |
-| `extraSettings` | Optional. Extra values for the command, like {"username": "CoolViewer"}. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `command` | `command` | The command's name as set in Lumia Stream, like "party". Needed. |
+| `type` | `type` | Optional. The kind of command: "chat-command", "chatbot-command", "twitch-points", "twitch-extension" or "kick-points". Default "chat-command". |
+| `hold` | `hold` | Optional. true keeps the lights this way afterwards instead of going back. Default false. |
+| `skipQueue` | `skip_queue` | Optional. true runs it right away instead of waiting in Lumia's queue. Default false. |
+| `extraSettings` | `extra_settings` | Optional. Extra values for the command, like {"username": "CoolViewer"}. |
 
 **Gives back:** true when Lumia Stream accepted it.
 
@@ -209,22 +211,22 @@ var answer = await Cb.Call("lumia.sendCommand", new { command = "party" });
 
 
 ```python
-answer = cb.call("lumia.sendCommand", command="party")
+answer = cb.lumia_send_command(command="party")
 ```
 
 ## lumia.setColor
 
 Changes the colour of your Lumia Stream lights. Fails with an error when Lumia Stream is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `color` | The colour as "#RRGGBB", like "#FF4076", or "r,g,b", like "255,64,118". Needed. |
-| `brightness` | Optional. How bright, 0-100. |
-| `transition` | Optional. How long the colour fades in, in milliseconds. |
-| `duration` | Optional. How long the colour stays, in milliseconds. |
-| `lights` | Optional. Which lights, by name or id, split with commas, like "Hue go, hue:19". Leave it out for all lights. |
-| `hold` | Optional. true keeps this colour afterwards instead of going back. Default false. |
-| `skipQueue` | Optional. true does it right away instead of waiting in Lumia's queue. Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `color` | `color` | The colour as "#RRGGBB", like "#FF4076", or "r,g,b", like "255,64,118". Needed. |
+| `brightness` | `brightness` | Optional. How bright, 0-100. |
+| `transition` | `transition` | Optional. How long the colour fades in, in milliseconds. |
+| `duration` | `duration` | Optional. How long the colour stays, in milliseconds. |
+| `lights` | `lights` | Optional. Which lights, by name or id, split with commas, like "Hue go, hue:19". Leave it out for all lights. |
+| `hold` | `hold` | Optional. true keeps this colour afterwards instead of going back. Default false. |
+| `skipQueue` | `skip_queue` | Optional. true does it right away instead of waiting in Lumia's queue. Default false. |
 
 **Gives back:** true when Lumia Stream accepted it.
 
@@ -239,7 +241,7 @@ var answer = await Cb.Call("lumia.setColor", new { color = "#9146FF", brightness
 
 
 ```python
-answer = cb.call("lumia.setColor", color="#9146FF", brightness=80)
+answer = cb.lumia_set_color(color="#9146FF", brightness=80)
 ```
 
 ## lumia.setToDefault
@@ -259,17 +261,17 @@ var answer = await Cb.Call("lumia.setToDefault");
 
 
 ```python
-answer = cb.call("lumia.setToDefault")
+answer = cb.lumia_set_to_default()
 ```
 
 ## lumia.setVariable
 
 Changes one of your Lumia Stream variables. Fails with an error when Lumia Stream is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The variable's name in Lumia Stream, like "deaths". Needed. |
-| `value` | The new value: text, a number, true/false or an object. Counters also take "+1", "-1" or "=5". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The variable's name in Lumia Stream, like "deaths". Needed. |
+| `value` | `value` | The new value: text, a number, true/false or an object. Counters also take "+1", "-1" or "=5". |
 
 **Gives back:** true when Lumia Stream accepted it.
 
@@ -284,18 +286,18 @@ var answer = await Cb.Call("lumia.setVariable", new { name = "deaths", value = "
 
 
 ```python
-answer = cb.call("lumia.setVariable", name="deaths", value="+1")
+answer = cb.lumia_set_variable(name="deaths", value="+1")
 ```
 
 ## lumia.tts
 
 Says text out loud with Lumia Stream's text-to-speech. Fails with an error when Lumia Stream is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to say, like "Welcome to the stream!" Needed. |
-| `voice` | Optional. The Lumia voice name. Leave it out for Lumia's default voice. |
-| `volume` | Optional. How loud, 0-100. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to say, like "Welcome to the stream!" Needed. |
+| `voice` | `voice` | Optional. The Lumia voice name. Leave it out for Lumia's default voice. |
+| `volume` | `volume` | Optional. How loud, 0-100. |
 
 **Gives back:** true when Lumia Stream accepted it.
 
@@ -310,5 +312,5 @@ var answer = await Cb.Call("lumia.tts", new { message = "Welcome to the stream!"
 
 
 ```python
-answer = cb.call("lumia.tts", message="Welcome to the stream!")
+answer = cb.lumia_tts(message="Welcome to the stream!")
 ```

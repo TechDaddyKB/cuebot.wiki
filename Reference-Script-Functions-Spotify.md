@@ -2,15 +2,17 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/spotify/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## spotify.addToQueue
 
 Adds a song to your Spotify queue. Great for song requests. Fails with an error when no song is found or Spotify says no (for example, nothing is playing).
 
-| Value | What to put in |
-| --- | --- |
-| `song` | A song name to search for, like "Never Gonna Give You Up", or a Spotify song link (open.spotify.com/track/...). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `song` | `song` | A song name to search for, like "Never Gonna Give You Up", or a Spotify song link (open.spotify.com/track/...). |
 
 **Gives back:** The song that was added: title, artist, uri (Spotify's id for it) and link.
 
@@ -25,7 +27,7 @@ var answer = await Cb.Call("spotify.addToQueue", new { song = "Never Gonna Give 
 
 
 ```python
-answer = cb.call("spotify.addToQueue", song="Never Gonna Give You Up")
+answer = cb.spotify_add_to_queue(song="Never Gonna Give You Up")
 ```
 
 ## spotify.isSignedIn
@@ -45,5 +47,5 @@ var answer = await Cb.Call("spotify.isSignedIn");
 
 
 ```python
-answer = cb.call("spotify.isSignedIn")
+answer = cb.spotify_is_signed_in()
 ```

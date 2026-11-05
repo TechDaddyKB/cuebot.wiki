@@ -12,7 +12,8 @@ There are two ways Cuebot finds your music:
 | **Players on this computer** | Spotify, VLC, foobar2000, Firefox, Chrome, YouTube Music and most other players, on **Windows** and **Linux** | Nothing. No account, no password. |
 | **Your Spotify account** | Spotify on any device: a PC, a Mac, a phone or a speaker | A free "Spotify app" you make once (about two minutes, see below). Song requests and skipping need **Spotify Premium**. |
 
-> **Mac:** There is no Cuebot download for Macs yet. Cuebot runs on Windows and Linux.
+> **Mac:** On a Mac, Cuebot cannot see the players on your computer yet. Sign in to your Spotify account to show the songs
+> you play in Spotify.
 
 > **Experimental:** **Spotify** (showing the song and song requests) and **now playing on Windows** are built and tested by Cuebot's own
 > tests, but not yet with a real Spotify account or on a real Windows computer. Now playing on **Linux** was tried with
@@ -22,6 +23,8 @@ Want viewers to request **YouTube videos** instead of songs? See
 [YouTube video requests](#youtube-video-requests-media-requests) below.
 
 ## Show the song you are playing
+
+![Audio > Music](https://techdaddykb.github.io/cuebot/assets/screens/page-music.png)
 
 1. Open **Audio > Music**.
 2. Tick **Watch what plays**.
@@ -166,6 +169,8 @@ Viewers can send:
 
 ## YouTube video requests (Media Requests)
 
+![Audio > Media Requests](https://techdaddykb.github.io/cuebot/assets/screens/page-media-requests.png)
+
 **Audio > Media Requests** lets viewers ask for YouTube videos in chat. The videos play on your stream, one after
 another, in an overlay.
 
@@ -173,13 +178,15 @@ another, in an overlay.
    widget. See [Overlays and alerts](Overlays). The overlay must be in OBS as a browser source.
 2. Go to **Audio > Media Requests**. Under **Settings**, tick **Taking requests**. It starts switched off, so chat
    can't fill a queue before your player is set up.
-3. Viewers type `!sr` and a YouTube link or a search, like `!sr despacito`. The video goes into the **Queue**.
+3. Viewers type `!sr` and a YouTube link, like `!sr https://youtu.be/dQw4w9WgXcQ` (or just the 11-letter video id at
+   the end of it). The video goes into the **Queue**. Searching by name doesn't work here: anything that isn't a
+   YouTube link gets the answer "that is not a YouTube link".
 
 The commands, which you can change under **Settings**:
 
 | Viewers type | What happens |
 | --- | --- |
-| `!sr` and a link or search (the **Request** word) | Adds a video to the queue. |
+| `!sr` and a YouTube link (the **Request** word) | Adds a video to the queue. |
 | `!wrongsong` (the **Take back** word) | Takes back their latest request. |
 | `!skip` (the **Skip (moderators)** word) | Skips the video that plays. Only you and your moderators. |
 

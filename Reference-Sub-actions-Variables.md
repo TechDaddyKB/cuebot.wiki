@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/variables/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Clear temporary global variables
 
 Deletes all global variables that are not kept after a restart. Variables you kept are not touched. Good for a fresh start at the beginning of a stream.

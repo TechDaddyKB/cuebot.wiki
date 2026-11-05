@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/wave-link-legacy/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Filter added
 
 Runs when a filter (effect) is added to an input in Wave Link. This is for the older Wave Link 1.x/2.x and does not run with Wave Link 3.

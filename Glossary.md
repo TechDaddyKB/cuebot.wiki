@@ -4,6 +4,8 @@
 
 A small dictionary. If a word on another page is new to you, look here.
 
+![An action with its trigger and sub-actions](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-actions.png)
+
 **Action**: A job for Cuebot, with a name, like "Thank new followers". It is a list of steps (sub-actions). See [How
 actions work](Actions-and-Triggers).
 

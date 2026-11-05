@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/pronouns/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Add pronouns for user
 
 Looks up a Twitch user's pronouns (from alejo.io) and saves them as variables, so you can say "he/him" correctly in chat.

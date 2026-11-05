@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/users/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Pick a random recent chatter
 
 Picks one random viewer who chatted recently and saves their name in variables. Great for "a random viewer wins" or "shout-out someone" actions.

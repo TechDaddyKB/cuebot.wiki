@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/wave-link/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Channel effects changed
 
 Runs when an effect on a Wave Link channel is switched on or off or added or removed. Also fires for Wave Link 1.x/2.x filters.

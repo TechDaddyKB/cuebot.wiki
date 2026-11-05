@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/elgato-control-center/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Brightness Changed
 
 Runs when a light's brightness changes. Cuebot checks the lights about every 2 seconds, so it also notices changes made in other apps.

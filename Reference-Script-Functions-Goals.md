@@ -2,17 +2,19 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/goals/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## goals.addPoints
 
 Adds points to a goal, or takes them away with a negative number.
 
-| Value | What to put in |
-| --- | --- |
-| `goal` | Optional. The goal's name. Leave it out for the first goal. |
-| `points` | How many points. |
-| `useMultiplier` | Optional. true to use the goal's multiplier. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `goal` | `goal` | Optional. The goal's name. Leave it out for the first goal. |
+| `points` | `points` | How many points. |
+| `useMultiplier` | `use_multiplier` | Optional. true to use the goal's multiplier. |
 
 **Gives back:** The points really added.
 
@@ -27,16 +29,16 @@ var answer = await Cb.Call("goals.addPoints", new { goal = "Emote ladder", point
 
 
 ```python
-answer = cb.call("goals.addPoints", goal="Emote ladder", points=5)
+answer = cb.goals_add_points(goal="Emote ladder", points=5)
 ```
 
 ## goals.get
 
 Gives you a goal: its points, steps and settings.
 
-| Value | What to put in |
-| --- | --- |
-| `goal` | Optional. The goal's name. Leave it out for the first goal. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `goal` | `goal` | Optional. The goal's name. Leave it out for the first goal. |
 
 **Gives back:** An object with id, name, points, steps (each with name and points, lowest first), reachedThrough (the highest step already announced), multiplier, resetOnNewStream and values, or null when there is no such goal.
 
@@ -51,7 +53,7 @@ var answer = await Cb.Call("goals.get", new { goal = "Emote ladder" });
 
 
 ```python
-answer = cb.call("goals.get", goal="Emote ladder")
+answer = cb.goals_get(goal="Emote ladder")
 ```
 
 ## goals.list
@@ -71,16 +73,16 @@ var answer = await Cb.Call("goals.list");
 
 
 ```python
-answer = cb.call("goals.list")
+answer = cb.goals_list()
 ```
 
 ## goals.reset
 
 Puts a goal back to 0 points, so every step can be reached again.
 
-| Value | What to put in |
-| --- | --- |
-| `goal` | Optional. The goal's name. Leave it out for the first goal. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `goal` | `goal` | Optional. The goal's name. Leave it out for the first goal. |
 
 **Gives back:** true.
 
@@ -95,17 +97,17 @@ var answer = await Cb.Call("goals.reset");
 
 
 ```python
-answer = cb.call("goals.reset")
+answer = cb.goals_reset()
 ```
 
 ## goals.setMultiplier
 
 Changes how much event points count. Points already added do not change.
 
-| Value | What to put in |
-| --- | --- |
-| `goal` | Optional. The goal's name. Leave it out for the first goal. |
-| `multiplier` | 2 = double, 1 = normal, 0.5 = half. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `goal` | `goal` | Optional. The goal's name. Leave it out for the first goal. |
+| `multiplier` | `multiplier` | 2 = double, 1 = normal, 0.5 = half. |
 
 **Gives back:** true.
 
@@ -120,17 +122,17 @@ var answer = await Cb.Call("goals.setMultiplier", new { multiplier = 0.5 });
 
 
 ```python
-answer = cb.call("goals.setMultiplier", multiplier=0.5)
+answer = cb.goals_set_multiplier(multiplier=0.5)
 ```
 
 ## goals.setPoints
 
 Sets a goal's points.
 
-| Value | What to put in |
-| --- | --- |
-| `goal` | Optional. The goal's name. Leave it out for the first goal. |
-| `points` | The new number of points. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `goal` | `goal` | Optional. The goal's name. Leave it out for the first goal. |
+| `points` | `points` | The new number of points. |
 
 **Gives back:** true.
 
@@ -145,5 +147,5 @@ var answer = await Cb.Call("goals.setPoints", new { points = 0 });
 
 
 ```python
-answer = cb.call("goals.setPoints", points=0)
+answer = cb.goals_set_points(points=0)
 ```

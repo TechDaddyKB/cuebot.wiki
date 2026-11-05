@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/hotkeys/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## hotkeys.list
 
@@ -21,16 +23,16 @@ var answer = await Cb.Call("hotkeys.list");
 
 
 ```python
-answer = cb.call("hotkeys.list")
+answer = cb.hotkeys_list()
 ```
 
 ## hotkeys.press
 
 Acts as if you pressed one of your Cuebot hotkeys. Its "Hotkey pressed" trigger and its action run. No real key is pressed.
 
-| Value | What to put in |
-| --- | --- |
-| `hotkey` | The hotkey's name as shown on the Hotkeys page, like "Scene: BRB", or its id. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `hotkey` | `hotkey` | The hotkey's name as shown on the Hotkeys page, like "Scene: BRB", or its id. |
 
 **Gives back:** true when the hotkey was found and pressed, false when no hotkey has that name or id.
 
@@ -45,5 +47,5 @@ var answer = await Cb.Call("hotkeys.press", new { hotkey = "Scene: BRB" });
 
 
 ```python
-answer = cb.call("hotkeys.press", hotkey="Scene: BRB")
+answer = cb.hotkeys_press(hotkey="Scene: BRB")
 ```

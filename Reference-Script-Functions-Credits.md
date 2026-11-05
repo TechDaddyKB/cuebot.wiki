@@ -2,19 +2,21 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/credits/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## credits.add
 
 Adds a name to your end-of-stream credits, in any section. A name that is already in the section gets its count and amount raised.
 
-| Value | What to put in |
-| --- | --- |
-| `section` | The section: a built-in one like "follows", "raids" or "tips", or your own name like "Special thanks". |
-| `user` | Optional. The name to show, like "CoolViewer42". Leave it out for the user of the trigger. |
-| `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
-| `amount` | Optional. A number to add up, like 5 for a tip of 5. Leave it out for 0. |
-| `detail` | Optional. Extra text shown with the name, like "Tier 1". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `section` | `section` | The section: a built-in one like "follows", "raids" or "tips", or your own name like "Special thanks". |
+| `user` | `user` | Optional. The name to show, like "CoolViewer42". Leave it out for the user of the trigger. |
+| `platform` | `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
+| `amount` | `amount` | Optional. A number to add up, like 5 for a tip of 5. Leave it out for 0. |
+| `detail` | `detail` | Optional. Extra text shown with the name, like "Tier 1". |
 
 **Gives back:** true. Fails when the section or the user is empty.
 
@@ -29,7 +31,7 @@ var answer = await Cb.Call("credits.add", new { section = "Special thanks", user
 
 
 ```python
-answer = cb.call("credits.add", section="Special thanks", user="CoolViewer42", detail="Made the overlay")
+answer = cb.credits_add(section="Special thanks", user="CoolViewer42", detail="Made the overlay")
 ```
 
 ## credits.get
@@ -49,7 +51,7 @@ var answer = await Cb.Call("credits.get");
 
 
 ```python
-answer = cb.call("credits.get")
+answer = cb.credits_get()
 ```
 
 ## credits.reset
@@ -69,7 +71,7 @@ var answer = await Cb.Call("credits.reset");
 
 
 ```python
-answer = cb.call("credits.reset")
+answer = cb.credits_reset()
 ```
 
 ## credits.test
@@ -89,5 +91,5 @@ var answer = await Cb.Call("credits.test");
 
 
 ```python
-answer = cb.call("credits.test")
+answer = cb.credits_test()
 ```

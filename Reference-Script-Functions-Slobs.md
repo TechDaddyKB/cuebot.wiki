@@ -2,17 +2,19 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/slobs/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## slobs.call
 
 Sends any Remote Control command to Streamlabs Desktop and gives back its answer. For advanced users. Fails with an error when Streamlabs Desktop is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `resource` | The part of Streamlabs Desktop to talk to, like "ScenesService" or "StreamingService". Needed. |
-| `method` | The command name, like "getScenes" or "toggleStreaming". Needed. |
-| `args` | Optional. A list of values the command needs, like ["Gameplay"]. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `resource` | `resource` | The part of Streamlabs Desktop to talk to, like "ScenesService" or "StreamingService". Needed. |
+| `method` | `method` | The command name, like "getScenes" or "toggleStreaming". Needed. |
+| `args` | `args` | Optional. A list of values the command needs, like ["Gameplay"]. |
 
 **Gives back:** Streamlabs Desktop's answer for that command.
 
@@ -27,7 +29,7 @@ var answer = await Cb.Call("slobs.call", new { resource = "ScenesService", metho
 
 
 ```python
-answer = cb.call("slobs.call", resource="ScenesService", method="getScenes")
+answer = cb.slobs_call(resource="ScenesService", method="getScenes")
 ```
 
 ## slobs.isConnected
@@ -47,5 +49,5 @@ var answer = await Cb.Call("slobs.isConnected");
 
 
 ```python
-answer = cb.call("slobs.isConnected")
+answer = cb.slobs_is_connected()
 ```

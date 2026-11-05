@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/tipeeestream/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## tipeeestream.isConnected
 
@@ -21,16 +23,16 @@ var answer = await Cb.Call("tipeeestream.isConnected");
 
 
 ```python
-answer = cb.call("tipeeestream.isConnected")
+answer = cb.tipeeestream_is_connected()
 ```
 
 ## tipeeestream.sendTestEvent
 
 Fakes a TipeeeStream event inside Cuebot, so you can test your triggers. Nothing is sent to TipeeeStream and it works without a connection.
 
-| Value | What to put in |
-| --- | --- |
-| `kind` | Optional. Which event: "donation", "follow" or "subscription". Default "donation". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `kind` | `kind` | Optional. Which event: "donation", "follow" or "subscription". Default "donation". |
 
 **Gives back:** true when the test event was sent, false when the kind is unknown.
 
@@ -45,5 +47,5 @@ var answer = await Cb.Call("tipeeestream.sendTestEvent", new { kind = "donation"
 
 
 ```python
-answer = cb.call("tipeeestream.sendTestEvent", kind="donation")
+answer = cb.tipeeestream_send_test_event(kind="donation")
 ```

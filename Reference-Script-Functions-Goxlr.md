@@ -2,16 +2,18 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/goxlr/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## goxlr.command
 
 Sends a raw command to the GoXLR Utility. For advanced users who know the GoXLR Utility's command names.
 
-| Value | What to put in |
-| --- | --- |
-| `command` | The command, like {"SetFXEnabled": true}. You can also give it as JSON text. |
-| `serial` | Optional. The serial number of the GoXLR to send it to. Leave it out for your main GoXLR. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `command` | `command` | The command, like {"SetFXEnabled": true}. You can also give it as JSON text. |
+| `serial` | `serial` | Optional. The serial number of the GoXLR to send it to. Leave it out for your main GoXLR. |
 
 **Gives back:** true when done.
 
@@ -26,7 +28,7 @@ var answer = await Cb.Call("goxlr.command", new { command = new { SetFXEnabled =
 
 
 ```python
-answer = cb.call("goxlr.command", command={"SetFXEnabled": True})
+answer = cb.goxlr_command(command={"SetFXEnabled": True})
 ```
 
 ## goxlr.connect
@@ -46,7 +48,7 @@ var answer = await Cb.Call("goxlr.connect");
 
 
 ```python
-answer = cb.call("goxlr.connect")
+answer = cb.goxlr_connect()
 ```
 
 ## goxlr.disconnect
@@ -66,7 +68,7 @@ var answer = await Cb.Call("goxlr.disconnect");
 
 
 ```python
-answer = cb.call("goxlr.disconnect")
+answer = cb.goxlr_disconnect()
 ```
 
 ## goxlr.getRawStatus
@@ -86,7 +88,7 @@ var answer = await Cb.Call("goxlr.getRawStatus");
 
 
 ```python
-answer = cb.call("goxlr.getRawStatus")
+answer = cb.goxlr_get_raw_status()
 ```
 
 ## goxlr.getStatus
@@ -106,7 +108,7 @@ var answer = await Cb.Call("goxlr.getStatus");
 
 
 ```python
-answer = cb.call("goxlr.getStatus")
+answer = cb.goxlr_get_status()
 ```
 
 ## goxlr.isConnected
@@ -126,17 +128,17 @@ var answer = await Cb.Call("goxlr.isConnected");
 
 
 ```python
-answer = cb.call("goxlr.isConnected")
+answer = cb.goxlr_is_connected()
 ```
 
 ## goxlr.loadMicProfile
 
 Loads one of your GoXLR mic profiles. Fails with an error when the GoXLR Utility is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The mic profile name as the GoXLR Utility shows it, like "Dynamic Mic". |
-| `remember` | Optional. true makes the GoXLR Utility load this mic profile again next time it starts. Default true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The mic profile name as the GoXLR Utility shows it, like "Dynamic Mic". |
+| `remember` | `remember` | Optional. true makes the GoXLR Utility load this mic profile again next time it starts. Default true. |
 
 **Gives back:** true when done.
 
@@ -151,17 +153,17 @@ var answer = await Cb.Call("goxlr.loadMicProfile", new { name = "Dynamic Mic" })
 
 
 ```python
-answer = cb.call("goxlr.loadMicProfile", name="Dynamic Mic")
+answer = cb.goxlr_load_mic_profile(name="Dynamic Mic")
 ```
 
 ## goxlr.loadProfile
 
 Loads one of your GoXLR profiles. Fails with an error when the GoXLR Utility is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The profile name as the GoXLR Utility shows it, like "Streaming". |
-| `remember` | Optional. true makes the GoXLR Utility load this profile again next time it starts. Default true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The profile name as the GoXLR Utility shows it, like "Streaming". |
+| `remember` | `remember` | Optional. true makes the GoXLR Utility load this profile again next time it starts. Default true. |
 
 **Gives back:** true when done.
 
@@ -176,18 +178,18 @@ var answer = await Cb.Call("goxlr.loadProfile", new { name = "Streaming" });
 
 
 ```python
-answer = cb.call("goxlr.loadProfile", name="Streaming")
+answer = cb.goxlr_load_profile(name="Streaming")
 ```
 
 ## goxlr.playSample
 
 Plays a sample from a sampler button, as if you pressed it. The GoXLR Mini has no sampler, so it fails with an error there.
 
-| Value | What to put in |
-| --- | --- |
-| `bank` | Optional. The bank: "A", "B" or "C". Leave it empty for the bank that is active now. |
-| `button` | The button: "TopLeft", "TopRight", "BottomLeft" or "BottomRight". |
-| `index` | Optional. Which sample on that button, counting from 1. Leave it out to play the button's next sample. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `bank` | `bank` | Optional. The bank: "A", "B" or "C". Leave it empty for the bank that is active now. |
+| `button` | `button` | The button: "TopLeft", "TopRight", "BottomLeft" or "BottomRight". |
+| `index` | `index` | Optional. Which sample on that button, counting from 1. Leave it out to play the button's next sample. |
 
 **Gives back:** bank and button that were played.
 
@@ -202,16 +204,16 @@ var answer = await Cb.Call("goxlr.playSample", new { button = "TopLeft" });
 
 
 ```python
-answer = cb.call("goxlr.playSample", button="TopLeft")
+answer = cb.goxlr_play_sample(button="TopLeft")
 ```
 
 ## goxlr.request
 
 Sends any raw request to the GoXLR Utility and gives back its answer. For advanced users.
 
-| Value | What to put in |
-| --- | --- |
-| `request` | The request, like "GetStatus" or {"Command": [...]}. You can also give it as JSON text. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `request` | `request` | The request, like "GetStatus" or {"Command": [...]}. You can also give it as JSON text. |
 
 **Gives back:** The GoXLR Utility's answer data, like "Ok" or the status object.
 
@@ -226,16 +228,16 @@ var answer = await Cb.Call("goxlr.request", new { request = "GetStatus" });
 
 
 ```python
-answer = cb.call("goxlr.request", request="GetStatus")
+answer = cb.goxlr_request(request="GetStatus")
 ```
 
 ## goxlr.setCoughMute
 
 Mutes or unmutes your mic with the cough button (on a GoXLR Mini: the mic mute button). Fails with an error when the GoXLR Utility is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "Mute", "Mute to all", "Unmute" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "Mute", "Mute to all", "Unmute" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new mute state: "Unmuted", "MutedToX" or "MutedToAll".
 
@@ -250,17 +252,17 @@ var answer = await Cb.Call("goxlr.setCoughMute", new { state = "Mute" });
 
 
 ```python
-answer = cb.call("goxlr.setCoughMute", state="Mute")
+answer = cb.goxlr_set_cough_mute(state="Mute")
 ```
 
 ## goxlr.setEffect
 
 Turns a voice effect on or off. The GoXLR Mini has no effects, so it fails with an error there.
 
-| Value | What to put in |
-| --- | --- |
-| `effect` | The effect: "FX", "Megaphone", "Robot" or "Hard Tune". |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `effect` | `effect` | The effect: "FX", "Megaphone", "Robot" or "Hard Tune". |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -275,16 +277,16 @@ var answer = await Cb.Call("goxlr.setEffect", new { effect = "Robot", state = "O
 
 
 ```python
-answer = cb.call("goxlr.setEffect", effect="Robot", state="On")
+answer = cb.goxlr_set_effect(effect="Robot", state="On")
 ```
 
 ## goxlr.setEffectPreset
 
 Picks one of the six effect presets. The GoXLR Mini has no effects, so it fails with an error there.
 
-| Value | What to put in |
-| --- | --- |
-| `preset` | The preset number 1-6, like "3", or its name. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `preset` | `preset` | The preset number 1-6, like "3", or its name. |
 
 **Gives back:** The preset that is now active, like "Preset3".
 
@@ -299,17 +301,17 @@ var answer = await Cb.Call("goxlr.setEffectPreset", new { preset = "3" });
 
 
 ```python
-answer = cb.call("goxlr.setEffectPreset", preset="3")
+answer = cb.goxlr_set_effect_preset(preset="3")
 ```
 
 ## goxlr.setFaderChannel
 
 Puts a different channel on one of the GoXLR faders. Fails with an error when the GoXLR Utility is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `fader` | The fader letter: A, B, C or D. |
-| `channel` | The channel to put on it, like "Game" or "Music". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `fader` | `fader` | The fader letter: A, B, C or D. |
+| `channel` | `channel` | The channel to put on it, like "Game" or "Music". |
 
 **Gives back:** true when done.
 
@@ -324,17 +326,17 @@ var answer = await Cb.Call("goxlr.setFaderChannel", new { fader = "B", channel =
 
 
 ```python
-answer = cb.call("goxlr.setFaderChannel", fader="B", channel="Game")
+answer = cb.goxlr_set_fader_channel(fader="B", channel="Game")
 ```
 
 ## goxlr.setFaderMute
 
 Mutes or unmutes one GoXLR fader. Fails with an error when the GoXLR Utility is not connected or the channel is not on a fader.
 
-| Value | What to put in |
-| --- | --- |
-| `target` | The fader letter A, B, C or D, or the channel on it, like "Music". |
-| `state` | Optional. "Mute", "Mute to all", "Unmute" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `target` | `target` | The fader letter A, B, C or D, or the channel on it, like "Music". |
+| `state` | `state` | Optional. "Mute", "Mute to all", "Unmute" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new mute state: "Unmuted", "MutedToX" or "MutedToAll".
 
@@ -349,16 +351,16 @@ var answer = await Cb.Call("goxlr.setFaderMute", new { target = "Music", state =
 
 
 ```python
-answer = cb.call("goxlr.setFaderMute", target="Music", state="Mute")
+answer = cb.goxlr_set_fader_mute(target="Music", state="Mute")
 ```
 
 ## goxlr.setGlobalColour
 
 Changes the colour of all the lights on your GoXLR. Fails with an error when the colour is not a hex colour.
 
-| Value | What to put in |
-| --- | --- |
-| `colour` | The colour as a hex code, like "#FF8800". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `colour` | `colour` | The colour as a hex code, like "#FF8800". |
 
 **Gives back:** true when done.
 
@@ -373,18 +375,18 @@ var answer = await Cb.Call("goxlr.setGlobalColour", new { colour = "#9146FF" });
 
 
 ```python
-answer = cb.call("goxlr.setGlobalColour", colour="#9146FF")
+answer = cb.goxlr_set_global_colour(colour="#9146FF")
 ```
 
 ## goxlr.setRouting
 
 Sends a GoXLR input to an output, or stops it, like the Routing table in the GoXLR Utility.
 
-| Value | What to put in |
-| --- | --- |
-| `input` | The input: Microphone, Chat, Music, Game, Console, LineIn, System or Samples. |
-| `output` | The output: Headphones, BroadcastMix, ChatMic, Sampler, LineOut or StreamMix2. |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `input` | `input` | The input: Microphone, Chat, Music, Game, Console, LineIn, System or Samples. |
+| `output` | `output` | The output: Headphones, BroadcastMix, ChatMic, Sampler, LineOut or StreamMix2. |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true when the input goes to the output, false when not.
 
@@ -399,16 +401,16 @@ var answer = await Cb.Call("goxlr.setRouting", new { input = "Music", output = "
 
 
 ```python
-answer = cb.call("goxlr.setRouting", input="Music", output="BroadcastMix", state="Off")
+answer = cb.goxlr_set_routing(input="Music", output="BroadcastMix", state="Off")
 ```
 
 ## goxlr.setSamplerBank
 
 Switches the sampler to bank A, B or C. The GoXLR Mini has no sampler, so it fails with an error there.
 
-| Value | What to put in |
-| --- | --- |
-| `bank` | The bank: "A", "B" or "C". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `bank` | `bank` | The bank: "A", "B" or "C". |
 
 **Gives back:** true when done.
 
@@ -423,18 +425,18 @@ var answer = await Cb.Call("goxlr.setSamplerBank", new { bank = "B" });
 
 
 ```python
-answer = cb.call("goxlr.setSamplerBank", bank="B")
+answer = cb.goxlr_set_sampler_bank(bank="B")
 ```
 
 ## goxlr.setVolume
 
 Changes the volume of one GoXLR channel. Fails with an error when the GoXLR Utility is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `channel` | The channel: Mic, LineIn, Console, System, Game, Chat, Sample, Music, Headphones, MicMonitor or LineOut. |
-| `volume` | The volume in percent, 0-100, like 80. |
-| `relative` | Optional. true adds the number to the current volume instead (use a minus number to turn it down). Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `channel` | `channel` | The channel: Mic, LineIn, Console, System, Game, Chat, Sample, Music, Headphones, MicMonitor or LineOut. |
+| `volume` | `volume` | The volume in percent, 0-100, like 80. |
+| `relative` | `relative` | Optional. true adds the number to the current volume instead (use a minus number to turn it down). Default false. |
 
 **Gives back:** The new volume in percent.
 
@@ -449,17 +451,17 @@ var answer = await Cb.Call("goxlr.setVolume", new { channel = "Music", volume = 
 
 
 ```python
-answer = cb.call("goxlr.setVolume", channel="Music", volume=40)
+answer = cb.goxlr_set_volume(channel="Music", volume=40)
 ```
 
 ## goxlr.stopSample
 
 Stops the sample that a sampler button is playing.
 
-| Value | What to put in |
-| --- | --- |
-| `bank` | Optional. The bank: "A", "B" or "C". Leave it empty for the bank that is active now. |
-| `button` | The button: "TopLeft", "TopRight", "BottomLeft" or "BottomRight". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `bank` | `bank` | Optional. The bank: "A", "B" or "C". Leave it empty for the bank that is active now. |
+| `button` | `button` | The button: "TopLeft", "TopRight", "BottomLeft" or "BottomRight". |
 
 **Gives back:** bank and button that were stopped.
 
@@ -474,5 +476,5 @@ var answer = await Cb.Call("goxlr.stopSample", new { button = "TopLeft" });
 
 
 ```python
-answer = cb.call("goxlr.stopSample", button="TopLeft")
+answer = cb.goxlr_stop_sample(button="TopLeft")
 ```

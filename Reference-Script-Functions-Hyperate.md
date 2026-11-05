@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/hyperate/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## hyperate.isConnected
 
@@ -21,5 +23,5 @@ var answer = await Cb.Call("hyperate.isConnected");
 
 
 ```python
-answer = cb.call("hyperate.isConnected")
+answer = cb.hyperate_is_connected()
 ```

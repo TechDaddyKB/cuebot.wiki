@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/crowdcontrol/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## crowdcontrol.getSession
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("crowdcontrol.getSession");
 
 
 ```python
-answer = cb.call("crowdcontrol.getSession")
+answer = cb.crowdcontrol_get_session()
 ```
 
 ## crowdcontrol.isConnected
@@ -41,16 +43,16 @@ var answer = await Cb.Call("crowdcontrol.isConnected");
 
 
 ```python
-answer = cb.call("crowdcontrol.isConnected")
+answer = cb.crowdcontrol_is_connected()
 ```
 
 ## crowdcontrol.sendTestEvent
 
 Fakes a Crowd Control event inside Cuebot, so you can test your triggers. Nothing is sent to Crowd Control. Other kinds: effectFailure, effectRefund, timedEffectUpdated, timedEffectEnded, gameSessionEnd.
 
-| Value | What to put in |
-| --- | --- |
-| `kind` | Optional. Which event, like "effectSuccess" (default), "effectRequest", "timedEffectStarted", "coinExchange" or "gameSessionStart". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `kind` | `kind` | Optional. Which event, like "effectSuccess" (default), "effectRequest", "timedEffectStarted", "coinExchange" or "gameSessionStart". |
 
 **Gives back:** true when the test event was sent, false when the kind is unknown.
 
@@ -65,5 +67,5 @@ var answer = await Cb.Call("crowdcontrol.sendTestEvent", new { kind = "effectSuc
 
 
 ```python
-answer = cb.call("crowdcontrol.sendTestEvent", kind="effectSuccess")
+answer = cb.crowdcontrol_send_test_event(kind="effectSuccess")
 ```

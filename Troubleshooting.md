@@ -4,6 +4,8 @@
 
 ## Something does not happen
 
+![Chat & Events > History > Trigger viewer: every event that came in](https://techdaddykb.github.io/cuebot/assets/screens/history-trigger-viewer.png)
+
 Your action did not run when it should have? Check these, in order:
 
 1. **Is it connected?** The top bar shows a chip for each connection. No Twitch chip means Twitch is not connected.
@@ -64,6 +66,8 @@ Start Cuebot again: the running copy comes to the front. Still off-screen? Close
 
 ## Asking for help
 
+![Settings > Support](https://techdaddykb.github.io/cuebot/assets/screens/page-support.png)
+
 **Settings > Support**, tab **Report a problem**, builds a report for you: your Cuebot version, your system and the
 recent log.
 
@@ -91,6 +95,8 @@ Trying an [experimental feature](Experimental)? Please report how it went, even 
 Press `F1` anywhere in Cuebot to open the Support page.
 
 ## Where the log is
+
+![The Dashboard; its Log tab shows warnings](https://techdaddykb.github.io/cuebot/assets/screens/page-dashboard.png)
 
 In the `logs` folder inside your [data folder](Backups-and-Your-Data). `Ctrl + Alt + L` opens it. The **Log** tab on
 **Home > Dashboard** shows the current log.

@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/args/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## args.all
 
@@ -21,16 +23,16 @@ var answer = await Cb.Call("args.all");
 
 
 ```python
-answer = cb.call("args.all")
+answer = cb.args_all()
 ```
 
 ## args.get
 
 Reads one variable of the running action, like the user who triggered it.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The variable name without % signs, like "user". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The variable name without % signs, like "user". |
 
 **Gives back:** The value, or null when the action has no variable with that name.
 
@@ -45,17 +47,17 @@ var answer = await Cb.Call("args.get", new { name = "user" });
 
 
 ```python
-answer = cb.call("args.get", name="user")
+answer = cb.args_get(name="user")
 ```
 
 ## args.set
 
 Sets a variable of the running action. Later sub-actions can use it as %name%.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The variable name without % signs, like "winner". |
-| `value` | The value to store: text, a number, true/false or a list. Leave it out to set it to empty (null). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The variable name without % signs, like "winner". |
+| `value` | `value` | The value to store: text, a number, true/false or a list. Leave it out to set it to empty (null). |
 
 **Gives back:** Nothing.
 
@@ -70,5 +72,5 @@ var answer = await Cb.Call("args.set", new { name = "winner", value = "CoolViewe
 
 
 ```python
-answer = cb.call("args.set", name="winner", value="CoolViewer42")
+answer = cb.args_set(name="winner", value="CoolViewer42")
 ```

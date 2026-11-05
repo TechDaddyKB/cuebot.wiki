@@ -2,16 +2,18 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/wavelink/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## wavelink.addAppToChannel
 
 Sends an app's sound to a Wave Link channel, like putting Spotify on the Music channel. Only for Wave Link 3. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `channel` | The channel, by name or id, like "Music" or "Game". |
-| `app` | Optional. The app, by name or id, like "Spotify". Leave it empty for the app that is in front right now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `channel` | `channel` | The channel, by name or id, like "Music" or "Game". |
+| `app` | `app` | Optional. The app, by name or id, like "Spotify". Leave it empty for the app that is in front right now. |
 
 **Gives back:** The name of the app that was moved.
 
@@ -26,17 +28,17 @@ var answer = await Cb.Call("wavelink.addAppToChannel", new { channel = "Music", 
 
 
 ```python
-answer = cb.call("wavelink.addAppToChannel", channel="Music", app="Spotify")
+answer = cb.wavelink_add_app_to_channel(channel="Music", app="Spotify")
 ```
 
 ## wavelink.addOutputToMix
 
 Plays a Wave Link mix on an output device. Only for Wave Link 3. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The output device, by name or id, like "Headphones". |
-| `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The output device, by name or id, like "Headphones". |
+| `mix` | `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
 
 **Gives back:** true when done.
 
@@ -51,7 +53,7 @@ var answer = await Cb.Call("wavelink.addOutputToMix", new { device = "Speakers",
 
 
 ```python
-answer = cb.call("wavelink.addOutputToMix", device="Speakers", mix="Monitor Mix")
+answer = cb.wavelink_add_output_to_mix(device="Speakers", mix="Monitor Mix")
 ```
 
 ## wavelink.connect
@@ -71,7 +73,7 @@ var answer = await Cb.Call("wavelink.connect");
 
 
 ```python
-answer = cb.call("wavelink.connect")
+answer = cb.wavelink_connect()
 ```
 
 ## wavelink.disconnect
@@ -91,7 +93,7 @@ var answer = await Cb.Call("wavelink.disconnect");
 
 
 ```python
-answer = cb.call("wavelink.disconnect")
+answer = cb.wavelink_disconnect()
 ```
 
 ## wavelink.getChannels
@@ -111,7 +113,7 @@ var answer = await Cb.Call("wavelink.getChannels");
 
 
 ```python
-answer = cb.call("wavelink.getChannels")
+answer = cb.wavelink_get_channels()
 ```
 
 ## wavelink.getInputDevices
@@ -131,7 +133,7 @@ var answer = await Cb.Call("wavelink.getInputDevices");
 
 
 ```python
-answer = cb.call("wavelink.getInputDevices")
+answer = cb.wavelink_get_input_devices()
 ```
 
 ## wavelink.getMixes
@@ -151,7 +153,7 @@ var answer = await Cb.Call("wavelink.getMixes");
 
 
 ```python
-answer = cb.call("wavelink.getMixes")
+answer = cb.wavelink_get_mixes()
 ```
 
 ## wavelink.getOutputDevices
@@ -171,7 +173,7 @@ var answer = await Cb.Call("wavelink.getOutputDevices");
 
 
 ```python
-answer = cb.call("wavelink.getOutputDevices")
+answer = cb.wavelink_get_output_devices()
 ```
 
 ## wavelink.getStatus
@@ -191,7 +193,7 @@ var answer = await Cb.Call("wavelink.getStatus");
 
 
 ```python
-answer = cb.call("wavelink.getStatus")
+answer = cb.wavelink_get_status()
 ```
 
 ## wavelink.isConnected
@@ -211,18 +213,18 @@ var answer = await Cb.Call("wavelink.isConnected");
 
 
 ```python
-answer = cb.call("wavelink.isConnected")
+answer = cb.wavelink_is_connected()
 ```
 
 ## wavelink.setChannelEffect
 
 Turns an effect on a Wave Link channel on or off (in Wave Link 1.x/2.x: an input filter). Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `channel` | The channel, by name or id, like "Music" or "Game". |
-| `effect` | The effect or filter, by name or id, like "Noise Gate". |
-| `state` | Optional. "Enabled", "Disabled" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `channel` | `channel` | The channel, by name or id, like "Music" or "Game". |
+| `effect` | `effect` | The effect or filter, by name or id, like "Noise Gate". |
+| `state` | `state` | Optional. "Enabled", "Disabled" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -237,18 +239,18 @@ var answer = await Cb.Call("wavelink.setChannelEffect", new { channel = "Microph
 
 
 ```python
-answer = cb.call("wavelink.setChannelEffect", channel="Microphone", effect="Noise Gate", state="Enabled")
+answer = cb.wavelink_set_channel_effect(channel="Microphone", effect="Noise Gate", state="Enabled")
 ```
 
 ## wavelink.setChannelMute
 
 Mutes or unmutes a Wave Link channel. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `channel` | The channel, by name or id, like "Music" or "Game". |
-| `mix` | Optional. Only in this mix, like "Stream Mix". Leave it empty for the whole channel (Wave Link 1.x/2.x: both mixes). |
-| `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `channel` | `channel` | The channel, by name or id, like "Music" or "Game". |
+| `mix` | `mix` | Optional. Only in this mix, like "Stream Mix". Leave it empty for the whole channel (Wave Link 1.x/2.x: both mixes). |
+| `state` | `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true when muted, false when not.
 
@@ -263,19 +265,19 @@ var answer = await Cb.Call("wavelink.setChannelMute", new { channel = "Music", m
 
 
 ```python
-answer = cb.call("wavelink.setChannelMute", channel="Music", mix="Stream Mix", state="Muted")
+answer = cb.wavelink_set_channel_mute(channel="Music", mix="Stream Mix", state="Muted")
 ```
 
 ## wavelink.setChannelVolume
 
 Changes the volume of a Wave Link channel. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `channel` | The channel, by name or id, like "Music" or "Game". |
-| `volume` | The volume in percent, 0-100, like 50. |
-| `mix` | Optional. Only in this mix, like "Stream Mix". Leave it empty for the channel itself. |
-| `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `channel` | `channel` | The channel, by name or id, like "Music" or "Game". |
+| `volume` | `volume` | The volume in percent, 0-100, like 50. |
+| `mix` | `mix` | Optional. Only in this mix, like "Stream Mix". Leave it empty for the channel itself. |
+| `relative` | `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
 
 **Gives back:** The new volume.
 
@@ -290,18 +292,18 @@ var answer = await Cb.Call("wavelink.setChannelVolume", new { channel = "Music",
 
 
 ```python
-answer = cb.call("wavelink.setChannelVolume", channel="Music", volume=30)
+answer = cb.wavelink_set_channel_volume(channel="Music", volume=30)
 ```
 
 ## wavelink.setFilterBypass
 
 Skips (bypasses) all filters on a Wave Link input, or turns them back on. Only for Wave Link 1.x/2.x. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `channel` | The channel, by name or id, like "Music" or "Game". |
-| `mix` | Optional. Only in this mix, like "Stream Mix". Leave it empty for both mixes. |
-| `state` | Optional. "Bypassed", "NotBypassed" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `channel` | `channel` | The channel, by name or id, like "Music" or "Game". |
+| `mix` | `mix` | Optional. Only in this mix, like "Stream Mix". Leave it empty for both mixes. |
+| `state` | `state` | Optional. "Bypassed", "NotBypassed" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true when the filters are skipped, false when they work.
 
@@ -316,17 +318,17 @@ var answer = await Cb.Call("wavelink.setFilterBypass", new { channel = "Micropho
 
 
 ```python
-answer = cb.call("wavelink.setFilterBypass", channel="Microphone", state="Bypassed")
+answer = cb.wavelink_set_filter_bypass(channel="Microphone", state="Bypassed")
 ```
 
 ## wavelink.setInputClipGuard
 
 Turns Clipguard (it stops your mic from distorting when you get loud) of a Wave Link input on or off. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The input device or microphone, by name or id, like "Wave:3". |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The input device or microphone, by name or id, like "Wave:3". |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -341,18 +343,18 @@ var answer = await Cb.Call("wavelink.setInputClipGuard", new { device = "Wave:3"
 
 
 ```python
-answer = cb.call("wavelink.setInputClipGuard", device="Wave:3", state="On")
+answer = cb.wavelink_set_input_clip_guard(device="Wave:3", state="On")
 ```
 
 ## wavelink.setInputGain
 
 Changes the gain (how loud the mic picks you up) of a Wave Link input. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The input device or microphone, by name or id, like "Wave:3". |
-| `gain` | The gain. Wave Link 3: 0-100 percent. Wave Link 1.x/2.x: the microphone's own gain number. |
-| `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The input device or microphone, by name or id, like "Wave:3". |
+| `gain` | `gain` | The gain. Wave Link 3: 0-100 percent. Wave Link 1.x/2.x: the microphone's own gain number. |
+| `relative` | `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
 
 **Gives back:** The new gain.
 
@@ -367,17 +369,17 @@ var answer = await Cb.Call("wavelink.setInputGain", new { device = "Wave:3", gai
 
 
 ```python
-answer = cb.call("wavelink.setInputGain", device="Wave:3", gain=60)
+answer = cb.wavelink_set_input_gain(device="Wave:3", gain=60)
 ```
 
 ## wavelink.setInputLowCut
 
 Turns the low cut filter (it removes deep rumble) of a Wave Link input on or off. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The input device or microphone, by name or id, like "Wave:3". |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The input device or microphone, by name or id, like "Wave:3". |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -392,17 +394,17 @@ var answer = await Cb.Call("wavelink.setInputLowCut", new { device = "Wave:3", s
 
 
 ```python
-answer = cb.call("wavelink.setInputLowCut", device="Wave:3", state="On")
+answer = cb.wavelink_set_input_low_cut(device="Wave:3", state="On")
 ```
 
 ## wavelink.setInputMute
 
 Mutes or unmutes a Wave Link input device, like your microphone. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The input device or microphone, by name or id, like "Wave:3". |
-| `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The input device or microphone, by name or id, like "Wave:3". |
+| `state` | `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true when muted, false when not.
 
@@ -417,16 +419,16 @@ var answer = await Cb.Call("wavelink.setInputMute", new { device = "Wave:3", sta
 
 
 ```python
-answer = cb.call("wavelink.setInputMute", device="Wave:3", state="Muted")
+answer = cb.wavelink_set_input_mute(device="Wave:3", state="Muted")
 ```
 
 ## wavelink.setMainOutput
 
 Picks the main output device in Wave Link: where you listen. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The output device, by name or id, like "Headphones". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The output device, by name or id, like "Headphones". |
 
 **Gives back:** The name of the new main output.
 
@@ -441,18 +443,18 @@ var answer = await Cb.Call("wavelink.setMainOutput", new { device = "Headphones"
 
 
 ```python
-answer = cb.call("wavelink.setMainOutput", device="Headphones")
+answer = cb.wavelink_set_main_output(device="Headphones")
 ```
 
 ## wavelink.setMicPcBalance
 
 Changes the Mic/PC balance of a Wave Link input: how much of your mic versus your computer sound you hear. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The input device or microphone, by name or id, like "Wave:3". |
-| `balance` | The balance, 0-100, like 50. |
-| `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The input device or microphone, by name or id, like "Wave:3". |
+| `balance` | `balance` | The balance, 0-100, like 50. |
+| `relative` | `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
 
 **Gives back:** The new balance.
 
@@ -467,17 +469,17 @@ var answer = await Cb.Call("wavelink.setMicPcBalance", new { device = "Wave:3", 
 
 
 ```python
-answer = cb.call("wavelink.setMicPcBalance", device="Wave:3", balance=50)
+answer = cb.wavelink_set_mic_pc_balance(device="Wave:3", balance=50)
 ```
 
 ## wavelink.setMixMute
 
 Mutes or unmutes a whole Wave Link mix. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
-| `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `mix` | `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
+| `state` | `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true when muted, false when not.
 
@@ -492,18 +494,18 @@ var answer = await Cb.Call("wavelink.setMixMute", new { mix = "Stream Mix", stat
 
 
 ```python
-answer = cb.call("wavelink.setMixMute", mix="Stream Mix", state="Muted")
+answer = cb.wavelink_set_mix_mute(mix="Stream Mix", state="Muted")
 ```
 
 ## wavelink.setMixVolume
 
 Changes the volume of a whole Wave Link mix. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
-| `volume` | The volume in percent, 0-100, like 80. |
-| `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `mix` | `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
+| `volume` | `volume` | The volume in percent, 0-100, like 80. |
+| `relative` | `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
 
 **Gives back:** The new volume.
 
@@ -518,16 +520,16 @@ var answer = await Cb.Call("wavelink.setMixVolume", new { mix = "Monitor Mix", v
 
 
 ```python
-answer = cb.call("wavelink.setMixVolume", mix="Monitor Mix", volume=80)
+answer = cb.wavelink_set_mix_volume(mix="Monitor Mix", volume=80)
 ```
 
 ## wavelink.setMonitoredMix
 
 Picks which Wave Link mix you hear on your main output. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `mix` | `mix` | The mix, by name or id, like "Stream Mix" or "Monitor Mix". |
 
 **Gives back:** The name of the mix you hear now.
 
@@ -542,18 +544,18 @@ var answer = await Cb.Call("wavelink.setMonitoredMix", new { mix = "Stream Mix" 
 
 
 ```python
-answer = cb.call("wavelink.setMonitoredMix", mix="Stream Mix")
+answer = cb.wavelink_set_monitored_mix(mix="Stream Mix")
 ```
 
 ## wavelink.setOutputVolume
 
 Changes the volume of a Wave Link output device. Only for Wave Link 3. Fails with an error when Wave Link is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The output device, by name or id, like "Headphones". |
-| `volume` | The volume in percent, 0-100, like 70. |
-| `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The output device, by name or id, like "Headphones". |
+| `volume` | `volume` | The volume in percent, 0-100, like 70. |
+| `relative` | `relative` | Optional. true adds the number to the current value instead (use a minus number to go down). Default false. |
 
 **Gives back:** The new volume.
 
@@ -568,7 +570,7 @@ var answer = await Cb.Call("wavelink.setOutputVolume", new { device = "Headphone
 
 
 ```python
-answer = cb.call("wavelink.setOutputVolume", device="Headphones", volume=70)
+answer = cb.wavelink_set_output_volume(device="Headphones", volume=70)
 ```
 
 ## wavelink.switchMonitoring
@@ -588,5 +590,5 @@ var answer = await Cb.Call("wavelink.switchMonitoring");
 
 
 ```python
-answer = cb.call("wavelink.switchMonitoring")
+answer = cb.wavelink_switch_monitoring()
 ```

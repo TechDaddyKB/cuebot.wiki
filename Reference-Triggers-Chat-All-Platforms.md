@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/chat-all-platforms/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Activity (any platform)
 
 Runs when something happens on any platform, like a follow, a subscription, a tip or a raid. One trigger for the same event everywhere.

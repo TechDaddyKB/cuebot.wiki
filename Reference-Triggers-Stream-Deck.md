@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/stream-deck/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Stream Deck Connected
 
 Runs when the Cuebot plugin in your Stream Deck program connects to Cuebot. Handy to set key titles and pictures when the Stream Deck starts.

@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/donordrive/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## donordrive.getProfile
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("donordrive.getProfile");
 
 
 ```python
-answer = cb.call("donordrive.getProfile")
+answer = cb.donordrive_get_profile()
 ```
 
 ## donordrive.isConnected
@@ -41,16 +43,16 @@ var answer = await Cb.Call("donordrive.isConnected");
 
 
 ```python
-answer = cb.call("donordrive.isConnected")
+answer = cb.donordrive_is_connected()
 ```
 
 ## donordrive.sendTestEvent
 
 Fakes a DonorDrive event inside Cuebot, so you can test your triggers. Nothing is sent to DonorDrive and it works without a connection.
 
-| Value | What to put in |
-| --- | --- |
-| `kind` | Optional. Which event: "donation", "incentive" (a donation that picked a reward) or "profile" (your totals went up). Default "donation". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `kind` | `kind` | Optional. Which event: "donation", "incentive" (a donation that picked a reward) or "profile" (your totals went up). Default "donation". |
 
 **Gives back:** true when the test event was sent, false when the kind is unknown.
 
@@ -65,5 +67,5 @@ var answer = await Cb.Call("donordrive.sendTestEvent", new { kind = "donation" }
 
 
 ```python
-answer = cb.call("donordrive.sendTestEvent", kind="donation")
+answer = cb.donordrive_send_test_event(kind="donation")
 ```

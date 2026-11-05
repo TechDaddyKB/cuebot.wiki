@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/streamdeck/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## streamdeck.getInstances
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("streamdeck.getInstances");
 
 
 ```python
-answer = cb.call("streamdeck.getInstances")
+answer = cb.streamdeck_get_instances()
 ```
 
 ## streamdeck.isConnected
@@ -41,18 +43,18 @@ var answer = await Cb.Call("streamdeck.isConnected");
 
 
 ```python
-answer = cb.call("streamdeck.isConnected")
+answer = cb.streamdeck_is_connected()
 ```
 
 ## streamdeck.setBackground
 
 Changes the picture on a Stream Deck key. Leave the image empty to put the normal picture back.
 
-| Value | What to put in |
-| --- | --- |
-| `buttonId` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
-| `image` | A picture file on your computer, a web link (http or https) or a data: link. Empty puts the normal picture back. |
-| `state` | Optional. Which state of a two-state key to change: 0 or 1. Leave it out for the state it shows now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `buttonId` | `button_id` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
+| `image` | `image` | A picture file on your computer, a web link (http or https) or a data: link. Empty puts the normal picture back. |
+| `state` | `state` | Optional. Which state of a two-state key to change: 0 or 1. Leave it out for the state it shows now. |
 
 **Gives back:** How many keys have this button id (0 when none was found).
 
@@ -67,17 +69,17 @@ var answer = await Cb.Call("streamdeck.setBackground", new { buttonId = "scene",
 
 
 ```python
-answer = cb.call("streamdeck.setBackground", buttonId="scene", image="C:\\Stream\\live.png")
+answer = cb.streamdeck_set_background(button_id="scene", image="C:\\Stream\\live.png")
 ```
 
 ## streamdeck.setState
 
 Switches a two-state Stream Deck key to state 0 or 1.
 
-| Value | What to put in |
-| --- | --- |
-| `buttonId` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
-| `state` | Optional. 0 or 1. Default 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `buttonId` | `button_id` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
+| `state` | `state` | Optional. 0 or 1. Default 0. |
 
 **Gives back:** How many keys have this button id (0 when none was found).
 
@@ -92,18 +94,18 @@ var answer = await Cb.Call("streamdeck.setState", new { buttonId = "mic", state 
 
 
 ```python
-answer = cb.call("streamdeck.setState", buttonId="mic", state=1)
+answer = cb.streamdeck_set_state(button_id="mic", state=1)
 ```
 
 ## streamdeck.setTitle
 
 Changes the text shown on a Stream Deck key.
 
-| Value | What to put in |
-| --- | --- |
-| `buttonId` | The button id you gave the key in the Cuebot Stream Deck plugin, like "deaths". Needed. |
-| `title` | The text to show, like "Deaths: 3". |
-| `state` | Optional. Which state of a two-state key to change: 0 or 1. Leave it out for the state it shows now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `buttonId` | `button_id` | The button id you gave the key in the Cuebot Stream Deck plugin, like "deaths". Needed. |
+| `title` | `title` | The text to show, like "Deaths: 3". |
+| `state` | `state` | Optional. Which state of a two-state key to change: 0 or 1. Leave it out for the state it shows now. |
 
 **Gives back:** How many keys have this button id (0 when none was found).
 
@@ -118,18 +120,18 @@ var answer = await Cb.Call("streamdeck.setTitle", new { buttonId = "deaths", tit
 
 
 ```python
-answer = cb.call("streamdeck.setTitle", buttonId="deaths", title="Deaths: 3")
+answer = cb.streamdeck_set_title(button_id="deaths", title="Deaths: 3")
 ```
 
 ## streamdeck.setValue
 
 Changes the value shown on a Stream Deck key or dial (Stream Deck +).
 
-| Value | What to put in |
-| --- | --- |
-| `buttonId` | The button id you gave the key or dial in the Cuebot Stream Deck plugin. Needed. |
-| `value` | The value to show, like "75%". |
-| `indicator` | Optional. For dials: how full the bar is, 0-100. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `buttonId` | `button_id` | The button id you gave the key or dial in the Cuebot Stream Deck plugin. Needed. |
+| `value` | `value` | The value to show, like "75%". |
+| `indicator` | `indicator` | Optional. For dials: how full the bar is, 0-100. |
 
 **Gives back:** How many keys have this button id (0 when none was found).
 
@@ -144,16 +146,16 @@ var answer = await Cb.Call("streamdeck.setValue", new { buttonId = "volume", val
 
 
 ```python
-answer = cb.call("streamdeck.setValue", buttonId="volume", value="75%", indicator=75)
+answer = cb.streamdeck_set_value(button_id="volume", value="75%", indicator=75)
 ```
 
 ## streamdeck.showAlert
 
 Flashes the warning sign on a Stream Deck key for a moment.
 
-| Value | What to put in |
-| --- | --- |
-| `buttonId` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `buttonId` | `button_id` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
 
 **Gives back:** How many keys have this button id (0 when none was found).
 
@@ -168,16 +170,16 @@ var answer = await Cb.Call("streamdeck.showAlert", new { buttonId = "scene" });
 
 
 ```python
-answer = cb.call("streamdeck.showAlert", buttonId="scene")
+answer = cb.streamdeck_show_alert(button_id="scene")
 ```
 
 ## streamdeck.showOk
 
 Flashes the check mark on a Stream Deck key for a moment.
 
-| Value | What to put in |
-| --- | --- |
-| `buttonId` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `buttonId` | `button_id` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
 
 **Gives back:** How many keys have this button id (0 when none was found).
 
@@ -192,16 +194,16 @@ var answer = await Cb.Call("streamdeck.showOk", new { buttonId = "scene" });
 
 
 ```python
-answer = cb.call("streamdeck.showOk", buttonId="scene")
+answer = cb.streamdeck_show_ok(button_id="scene")
 ```
 
 ## streamdeck.toggleState
 
 Flips a two-state Stream Deck key to its other state.
 
-| Value | What to put in |
-| --- | --- |
-| `buttonId` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `buttonId` | `button_id` | The button id you gave the key in the Cuebot Stream Deck plugin. Needed. |
 
 **Gives back:** How many keys have this button id (0 when none was found).
 
@@ -216,5 +218,5 @@ var answer = await Cb.Call("streamdeck.toggleState", new { buttonId = "mic" });
 
 
 ```python
-answer = cb.call("streamdeck.toggleState", buttonId="mic")
+answer = cb.streamdeck_toggle_state(button_id="mic")
 ```

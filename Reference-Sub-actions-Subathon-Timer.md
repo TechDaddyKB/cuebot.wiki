@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/subathon-timer/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Add time to a subathon timer
 
 Adds time to a subathon timer, or takes it away with a negative number. Good for your own events, like a donation goal or a game event. The timer's longest length still applies.

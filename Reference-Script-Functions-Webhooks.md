@@ -2,16 +2,18 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/webhooks/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## webhooks.sendTestEvent
 
 Pretends a webhook service sent an event, like a Ko-fi donation, so you can test your triggers and alerts. Nothing is sent to the service.
 
-| Value | What to put in |
-| --- | --- |
-| `service` | The service: "kofi", "patreon", "fourthwall", "shopify", "throne" or "custom". |
-| `kind` | Optional. Which test event, like "donation" for Ko-fi. webhooks.status lists them as testKinds. Leave it out for the first one. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `service` | `service` | The service: "kofi", "patreon", "fourthwall", "shopify", "throne" or "custom". |
+| `kind` | `kind` | Optional. Which test event, like "donation" for Ko-fi. webhooks.status lists them as testKinds. Leave it out for the first one. |
 
 **Gives back:** true when a test event was sent, false when the service or kind is unknown.
 
@@ -26,7 +28,7 @@ var answer = await Cb.Call("webhooks.sendTestEvent", new { service = "kofi", kin
 
 
 ```python
-answer = cb.call("webhooks.sendTestEvent", service="kofi", kind="donation")
+answer = cb.webhooks_send_test_event(service="kofi", kind="donation")
 ```
 
 ## webhooks.status
@@ -46,5 +48,5 @@ var answer = await Cb.Call("webhooks.status");
 
 
 ```python
-answer = cb.call("webhooks.status")
+answer = cb.webhooks_status()
 ```

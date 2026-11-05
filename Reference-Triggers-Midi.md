@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/midi/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## MIDI Message
 
 Runs when a MIDI device (a music keyboard, pad controller or mixer) sends a message, such as a key press or a knob turn. Turns music gear into hotkeys.

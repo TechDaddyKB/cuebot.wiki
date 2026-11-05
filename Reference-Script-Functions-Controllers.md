@@ -2,15 +2,17 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/controllers/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## controllers.get
 
 Finds one game controller and tells you about it. Starts watching controllers if needed.
 
-| Value | What to put in |
-| --- | --- |
-| `controller` | Optional. Which controller: a slot like "#1", part of its name, its type (like "PS5") or its GUID. Default "#1". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `controller` | `controller` | Optional. Which controller: a slot like "#1", part of its name, its type (like "PS5") or its GUID. Default "#1". |
 
 **Gives back:** The controller's details (name, slot, type, battery, held buttons, axes, hats), or null when none matches.
 
@@ -25,17 +27,17 @@ var answer = await Cb.Call("controllers.get", new { controller = "#1" });
 
 
 ```python
-answer = cb.call("controllers.get", controller="#1")
+answer = cb.controllers_get(controller="#1")
 ```
 
 ## controllers.learn
 
 Waits for you to press a button, move a stick or push the d-pad, then tells you what it was. Handy for finding a button's name.
 
-| Value | What to put in |
-| --- | --- |
-| `timeoutMs` | Optional. How long to wait, in milliseconds (100 to 300000). Default 10000 (10 seconds). |
-| `controller` | Optional. Only listen to this controller (slot like "#1", name, type or GUID). Leave it out to listen to all. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timeoutMs` | `timeout_ms` | Optional. How long to wait, in milliseconds (100 to 300000). Default 10000 (10 seconds). |
+| `controller` | `controller` | Optional. Only listen to this controller (slot like "#1", name, type or GUID). Leave it out to listen to all. |
 
 **Gives back:** What was pressed: kind, name, label, controller (its details), triggerType, settings and description. null when nothing was pressed in time.
 
@@ -50,7 +52,7 @@ var answer = await Cb.Call("controllers.learn", new { timeoutMs = 15000 });
 
 
 ```python
-answer = cb.call("controllers.learn", timeoutMs=15000)
+answer = cb.controllers_learn(timeout_ms=15000)
 ```
 
 ## controllers.list
@@ -70,7 +72,7 @@ var answer = await Cb.Call("controllers.list");
 
 
 ```python
-answer = cb.call("controllers.list")
+answer = cb.controllers_list()
 ```
 
 ## controllers.reloadMappings
@@ -90,19 +92,19 @@ var answer = await Cb.Call("controllers.reloadMappings");
 
 
 ```python
-answer = cb.call("controllers.reloadMappings")
+answer = cb.controllers_reload_mappings()
 ```
 
 ## controllers.rumble
 
 Makes a game controller shake (rumble). Fails with an error when controller input is turned off.
 
-| Value | What to put in |
-| --- | --- |
-| `controller` | Optional. Which controller: a slot like "#1", part of its name, its type or GUID. Several can be split with commas. Default "Any" (all of them). |
-| `low` | Optional. Strength of the big, slow motor, 0-100 percent. Default 50. |
-| `high` | Optional. Strength of the small, fast motor, 0-100 percent. Default 50. |
-| `durationMs` | Optional. How long to shake, in milliseconds (1000 = 1 second, at most 60000). Default 500. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `controller` | `controller` | Optional. Which controller: a slot like "#1", part of its name, its type or GUID. Several can be split with commas. Default "Any" (all of them). |
+| `low` | `low` | Optional. Strength of the big, slow motor, 0-100 percent. Default 50. |
+| `high` | `high` | Optional. Strength of the small, fast motor, 0-100 percent. Default 50. |
+| `durationMs` | `duration_ms` | Optional. How long to shake, in milliseconds (1000 = 1 second, at most 60000). Default 500. |
 
 **Gives back:** How many controllers shook.
 
@@ -117,17 +119,17 @@ var answer = await Cb.Call("controllers.rumble", new { controller = "#1", low = 
 
 
 ```python
-answer = cb.call("controllers.rumble", controller="#1", low=80, high=80, durationMs=1000)
+answer = cb.controllers_rumble(controller="#1", low=80, high=80, duration_ms=1000)
 ```
 
 ## controllers.setLed
 
 Changes the light colour on game controllers that have one, like a PlayStation controller. Fails with an error when the colour cannot be read.
 
-| Value | What to put in |
-| --- | --- |
-| `controller` | Optional. Which controller: a slot like "#1", part of its name, its type or GUID. Default "Any" (all of them). |
-| `color` | The colour as "#RRGGBB" (like "#FF0000" for red) or "r,g,b" (like "255,0,0"). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `controller` | `controller` | Optional. Which controller: a slot like "#1", part of its name, its type or GUID. Default "Any" (all of them). |
+| `color` | `color` | The colour as "#RRGGBB" (like "#FF0000" for red) or "r,g,b" (like "255,0,0"). |
 
 **Gives back:** How many controllers changed colour.
 
@@ -142,7 +144,7 @@ var answer = await Cb.Call("controllers.setLed", new { color = "#9146FF" });
 
 
 ```python
-answer = cb.call("controllers.setLed", color="#9146FF")
+answer = cb.controllers_set_led(color="#9146FF")
 ```
 
 ## controllers.status
@@ -162,5 +164,5 @@ var answer = await Cb.Call("controllers.status");
 
 
 ```python
-answer = cb.call("controllers.status")
+answer = cb.controllers_status()
 ```

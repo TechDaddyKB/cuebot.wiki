@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/remote/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## remote.getInstances
 
@@ -21,18 +23,18 @@ var answer = await Cb.Call("remote.getInstances");
 
 
 ```python
-answer = cb.call("remote.getInstances")
+answer = cb.remote_get_instances()
 ```
 
 ## remote.sendSignal
 
 Sends a named signal to another Cuebot computer, so an action there can react to it. Fails when the name is empty.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The signal name, like "sceneChanged". |
-| `instance` | Optional. Which computer to send to (its name or id). Leave it out for every connected one. |
-| `args` | Optional. Extra values to send along, as an object, like { "scene": "Gameplay" }. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The signal name, like "sceneChanged". |
+| `instance` | `instance` | Optional. Which computer to send to (its name or id). Leave it out for every connected one. |
+| `args` | `args` | Optional. Extra values to send along, as an object, like { "scene": "Gameplay" }. |
 
 **Gives back:** How many computers got the signal (0 when none are connected).
 
@@ -47,18 +49,18 @@ var answer = await Cb.Call("remote.sendSignal", new { name = "sceneChanged", arg
 
 
 ```python
-answer = cb.call("remote.sendSignal", name="sceneChanged", args={"scene": "Gameplay"})
+answer = cb.remote_send_signal(name="sceneChanged", args={"scene": "Gameplay"})
 ```
 
 ## remote.waitForSignal
 
 Waits until another Cuebot computer sends a signal with this name. Only signals that arrive after you start waiting count.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The signal name to wait for, like "ready". |
-| `instance` | Optional. Only accept it from this computer (its name or id). Leave it out for any computer. |
-| `timeoutMs` | Optional. How long to wait, in milliseconds. Leave it out for 30000 (30 seconds); 0 waits forever. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The signal name to wait for, like "ready". |
+| `instance` | `instance` | Optional. Only accept it from this computer (its name or id). Leave it out for any computer. |
+| `timeoutMs` | `timeout_ms` | Optional. How long to wait, in milliseconds. Leave it out for 30000 (30 seconds); 0 waits forever. |
 
 **Gives back:** The signal with name, sender (the action that sent it), instanceId, instanceName, instanceLabel, instanceOs, instanceVersion and args. null when time ran out.
 
@@ -73,5 +75,5 @@ var answer = await Cb.Call("remote.waitForSignal", new { name = "ready", timeout
 
 
 ```python
-answer = cb.call("remote.waitForSignal", name="ready", timeoutMs=10000)
+answer = cb.remote_wait_for_signal(name="ready", timeout_ms=10000)
 ```

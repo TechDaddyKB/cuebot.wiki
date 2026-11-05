@@ -2,16 +2,18 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/websocket/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## websocket.broadcast
 
 Sends data to every app connected to Cuebot's WebSocket server, as a General.Custom event. Handy for your own overlays and tools.
 
-| Value | What to put in |
-| --- | --- |
-| `data` | What to send, like "{\"alert\": \"raid\"}" or plain text. |
-| `json` | Optional. true reads data as JSON and sends it as an object (plain text if it is not valid JSON). Leave it out for false (send as text). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `data` | `data` | What to send, like "{\"alert\": \"raid\"}" or plain text. |
+| `json` | `json` | Optional. true reads data as JSON and sends it as an object (plain text if it is not valid JSON). Leave it out for false (send as text). |
 
 **Gives back:** How many apps got it.
 
@@ -26,16 +28,16 @@ var answer = await Cb.Call("websocket.broadcast", new { data = "{\"alert\": \"ra
 
 
 ```python
-answer = cb.call("websocket.broadcast", data="{\"alert\": \"raid\"}", json=True)
+answer = cb.websocket_broadcast(data="{\"alert\": \"raid\"}", json=True)
 ```
 
 ## websocket.clientConnect
 
 Connects one of your WebSocket clients (set up on the Servers page). Does nothing when it is already connected. Fails when no client matches.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
 
 **Gives back:** Nothing.
 
@@ -50,16 +52,16 @@ var answer = await Cb.Call("websocket.clientConnect", new { connection = "My ove
 
 
 ```python
-answer = cb.call("websocket.clientConnect", connection="My overlay")
+answer = cb.websocket_client_connect(connection="My overlay")
 ```
 
 ## websocket.clientDisconnect
 
 Disconnects one of your WebSocket clients. Fails when no client matches.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
 
 **Gives back:** Nothing.
 
@@ -74,16 +76,16 @@ var answer = await Cb.Call("websocket.clientDisconnect", new { connection = "My 
 
 
 ```python
-answer = cb.call("websocket.clientDisconnect", connection="My overlay")
+answer = cb.websocket_client_disconnect(connection="My overlay")
 ```
 
 ## websocket.clientIndex
 
 Finds the number of a WebSocket client in the list on the Servers page, by its name.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The client's name, like "My overlay". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The client's name, like "My overlay". |
 
 **Gives back:** Its number (0 is the first), or -1 when no client has that name.
 
@@ -98,16 +100,16 @@ var answer = await Cb.Call("websocket.clientIndex", new { name = "My overlay" })
 
 
 ```python
-answer = cb.call("websocket.clientIndex", name="My overlay")
+answer = cb.websocket_client_index(name="My overlay")
 ```
 
 ## websocket.clientIsConnected
 
 Checks whether one of your WebSocket clients is connected right now. Fails when no client matches.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
 
 **Gives back:** true when it is connected, otherwise false.
 
@@ -122,17 +124,17 @@ var answer = await Cb.Call("websocket.clientIsConnected", new { connection = "My
 
 
 ```python
-answer = cb.call("websocket.clientIsConnected", connection="My overlay")
+answer = cb.websocket_client_is_connected(connection="My overlay")
 ```
 
 ## websocket.clientSend
 
 Sends a message through one of your WebSocket clients. Fails when no client matches.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
-| `data` | What to send, like "hello". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which WebSocket client from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| `data` | `data` | What to send, like "hello". |
 
 **Gives back:** true when it was sent, false when the client is not connected.
 
@@ -147,18 +149,18 @@ var answer = await Cb.Call("websocket.clientSend", new { connection = "My overla
 
 
 ```python
-answer = cb.call("websocket.clientSend", connection="My overlay", data="hello")
+answer = cb.websocket_client_send(connection="My overlay", data="hello")
 ```
 
 ## websocket.serverBroadcast
 
 Sends a message to the apps connected to one of your custom WebSocket servers. Fails when the server is not running.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
-| `data` | What to send, like "hello". |
-| `sessionId` | Optional. Send only to this one connection (its session id). Leave it out for everyone. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| `data` | `data` | What to send, like "hello". |
+| `sessionId` | `session_id` | Optional. Send only to this one connection (its session id). Leave it out for everyone. |
 
 **Gives back:** How many connections got it.
 
@@ -173,16 +175,16 @@ var answer = await Cb.Call("websocket.serverBroadcast", new { connection = "Game
 
 
 ```python
-answer = cb.call("websocket.serverBroadcast", connection="Game server", data="hello")
+answer = cb.websocket_server_broadcast(connection="Game server", data="hello")
 ```
 
 ## websocket.serverCloseAll
 
 Disconnects every app connected to one of your custom WebSocket servers. The server keeps running.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
 
 **Gives back:** How many connections were closed (0 when the server is not running).
 
@@ -197,17 +199,17 @@ var answer = await Cb.Call("websocket.serverCloseAll", new { connection = "Game 
 
 
 ```python
-answer = cb.call("websocket.serverCloseAll", connection="Game server")
+answer = cb.websocket_server_close_all(connection="Game server")
 ```
 
 ## websocket.serverCloseSession
 
 Disconnects one app from one of your custom WebSocket servers.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
-| `sessionId` | The session id of the connection to close, like the %sessionId% of a custom server trigger. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| `sessionId` | `session_id` | The session id of the connection to close, like the %sessionId% of a custom server trigger. |
 
 **Gives back:** true when it was closed, false when there is no such connection or the server is not running.
 
@@ -222,16 +224,16 @@ var answer = await Cb.Call("websocket.serverCloseSession", new { connection = "G
 
 
 ```python
-answer = cb.call("websocket.serverCloseSession", connection="Game server", sessionId="3f2a9c")
+answer = cb.websocket_server_close_session(connection="Game server", session_id="3f2a9c")
 ```
 
 ## websocket.serverIndex
 
 Finds the number of a custom WebSocket server in the list on the Servers page, by its name.
 
-| Value | What to put in |
-| --- | --- |
-| `name` | The server's name, like "Game server". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `name` | `name` | The server's name, like "Game server". |
 
 **Gives back:** Its number (0 is the first), or -1 when no server has that name.
 
@@ -246,16 +248,16 @@ var answer = await Cb.Call("websocket.serverIndex", new { name = "Game server" }
 
 
 ```python
-answer = cb.call("websocket.serverIndex", name="Game server")
+answer = cb.websocket_server_index(name="Game server")
 ```
 
 ## websocket.serverIsListening
 
 Checks whether one of your custom WebSocket servers is running.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
 
 **Gives back:** true when it is running, otherwise false.
 
@@ -270,16 +272,16 @@ var answer = await Cb.Call("websocket.serverIsListening", new { connection = "Ga
 
 
 ```python
-answer = cb.call("websocket.serverIsListening", connection="Game server")
+answer = cb.websocket_server_is_listening(connection="Game server")
 ```
 
 ## websocket.serverStart
 
 Starts one of your custom WebSocket servers, so other apps can connect. Fails when no server matches.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
 
 **Gives back:** Nothing.
 
@@ -294,16 +296,16 @@ var answer = await Cb.Call("websocket.serverStart", new { connection = "Game ser
 
 
 ```python
-answer = cb.call("websocket.serverStart", connection="Game server")
+answer = cb.websocket_server_start(connection="Game server")
 ```
 
 ## websocket.serverStop
 
 Stops one of your custom WebSocket servers. Connected apps are disconnected.
 
-| Value | What to put in |
-| --- | --- |
-| `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `connection` | `connection` | Which custom WebSocket server from the Servers page: its number in the list (0 is the first), its name or its id. Leave it out for 0. |
 
 **Gives back:** Nothing.
 
@@ -318,5 +320,5 @@ var answer = await Cb.Call("websocket.serverStop", new { connection = "Game serv
 
 
 ```python
-answer = cb.call("websocket.serverStop", connection="Game server")
+answer = cb.websocket_server_stop(connection="Game server")
 ```

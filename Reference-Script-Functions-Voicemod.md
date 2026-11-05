@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/voicemod/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## voicemod.getCurrentVoice
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("voicemod.getCurrentVoice");
 
 
 ```python
-answer = cb.call("voicemod.getCurrentVoice")
+answer = cb.voicemod_get_current_voice()
 ```
 
 ## voicemod.getSounds
@@ -41,16 +43,16 @@ var answer = await Cb.Call("voicemod.getSounds");
 
 
 ```python
-answer = cb.call("voicemod.getSounds")
+answer = cb.voicemod_get_sounds()
 ```
 
 ## voicemod.getState
 
 Tells you the last known state of one Voicemod switch. It does not ask Voicemod again.
 
-| Value | What to put in |
-| --- | --- |
-| `switch` | Which switch: "VoiceChanger", "HearMyself", "BackgroundEffects" or "MuteMic". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `switch` | `switch` | Which switch: "VoiceChanger", "HearMyself", "BackgroundEffects" or "MuteMic". |
 
 **Gives back:** true for on, false for off, or null when Cuebot does not know yet. Fails with an error for any other switch name.
 
@@ -65,7 +67,7 @@ var answer = await Cb.Call("voicemod.getState", new Dictionary<string, object?> 
 
 
 ```python
-answer = cb.call("voicemod.getState", switch="VoiceChanger")
+answer = cb.voicemod_get_state(switch="VoiceChanger")
 ```
 
 ## voicemod.getVoices
@@ -85,7 +87,7 @@ var answer = await Cb.Call("voicemod.getVoices");
 
 
 ```python
-answer = cb.call("voicemod.getVoices")
+answer = cb.voicemod_get_voices()
 ```
 
 ## voicemod.isConnected
@@ -105,16 +107,16 @@ var answer = await Cb.Call("voicemod.isConnected");
 
 
 ```python
-answer = cb.call("voicemod.isConnected")
+answer = cb.voicemod_is_connected()
 ```
 
 ## voicemod.playSound
 
 Plays a sound from your Voicemod soundboard. Fails with an error when no sound has that name.
 
-| Value | What to put in |
-| --- | --- |
-| `sound` | The sound's name as Voicemod shows it, like "Air Horn", or its file name. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `sound` | `sound` | The sound's name as Voicemod shows it, like "Air Horn", or its file name. |
 
 **Gives back:** The name of the sound that played.
 
@@ -129,16 +131,16 @@ var answer = await Cb.Call("voicemod.playSound", new { sound = "Air Horn" });
 
 
 ```python
-answer = cb.call("voicemod.playSound", sound="Air Horn")
+answer = cb.voicemod_play_sound(sound="Air Horn")
 ```
 
 ## voicemod.randomVoice
 
 Switches Voicemod to a random voice.
 
-| Value | What to put in |
-| --- | --- |
-| `mode` | Optional. Which voices to pick from: "AllVoices", "FreeVoices", "FavoriteVoices" or "CustomVoices". Default "AllVoices". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `mode` | `mode` | Optional. Which voices to pick from: "AllVoices", "FreeVoices", "FavoriteVoices" or "CustomVoices". Default "AllVoices". |
 
 **Gives back:** true when done.
 
@@ -153,16 +155,16 @@ var answer = await Cb.Call("voicemod.randomVoice", new { mode = "FavoriteVoices"
 
 
 ```python
-answer = cb.call("voicemod.randomVoice", mode="FavoriteVoices")
+answer = cb.voicemod_random_voice(mode="FavoriteVoices")
 ```
 
 ## voicemod.selectVoice
 
 Switches Voicemod to another voice. Fails with an error when no voice has that name or Voicemod is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `voice` | The voice's name as Voicemod shows it, like "Robot", or its id. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `voice` | `voice` | The voice's name as Voicemod shows it, like "Robot", or its id. |
 
 **Gives back:** The name of the voice that is now on.
 
@@ -177,16 +179,16 @@ var answer = await Cb.Call("voicemod.selectVoice", new { voice = "Robot" });
 
 
 ```python
-answer = cb.call("voicemod.selectVoice", voice="Robot")
+answer = cb.voicemod_select_voice(voice="Robot")
 ```
 
 ## voicemod.setBackgroundEffects
 
 Turns Voicemod's background effects (the sounds behind some voices) on or off.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -201,16 +203,16 @@ var answer = await Cb.Call("voicemod.setBackgroundEffects", new { state = "Off" 
 
 
 ```python
-answer = cb.call("voicemod.setBackgroundEffects", state="Off")
+answer = cb.voicemod_set_background_effects(state="Off")
 ```
 
 ## voicemod.setCensorBeep
 
 Starts or stops Voicemod's censor beep, the bleep that covers bad words.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "On" starts the beep, "Off" stops it. Default "On". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "On" starts the beep, "Off" stops it. Default "On". |
 
 **Gives back:** true when done.
 
@@ -225,16 +227,16 @@ var answer = await Cb.Call("voicemod.setCensorBeep", new { state = "On" });
 
 
 ```python
-answer = cb.call("voicemod.setCensorBeep", state="On")
+answer = cb.voicemod_set_censor_beep(state="On")
 ```
 
 ## voicemod.setHearMyself
 
 Turns Voicemod's "Hear myself" on or off. When it is on, you hear your changed voice in your headphones.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -249,16 +251,16 @@ var answer = await Cb.Call("voicemod.setHearMyself", new { state = "Off" });
 
 
 ```python
-answer = cb.call("voicemod.setHearMyself", state="Off")
+answer = cb.voicemod_set_hear_myself(state="Off")
 ```
 
 ## voicemod.setMute
 
 Mutes or unmutes your microphone in Voicemod.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "On" mutes, "Off" unmutes, "Toggle" switches. Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "On" mutes, "Off" unmutes, "Toggle" switches. Default "Toggle". |
 
 **Gives back:** The new state: true when muted, false when not.
 
@@ -273,16 +275,16 @@ var answer = await Cb.Call("voicemod.setMute", new { state = "On" });
 
 
 ```python
-answer = cb.call("voicemod.setMute", state="On")
+answer = cb.voicemod_set_mute(state="On")
 ```
 
 ## voicemod.setVoiceChanger
 
 Turns the Voicemod voice changer on or off. When it is off, your normal voice is heard.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -297,7 +299,7 @@ var answer = await Cb.Call("voicemod.setVoiceChanger", new { state = "On" });
 
 
 ```python
-answer = cb.call("voicemod.setVoiceChanger", state="On")
+answer = cb.voicemod_set_voice_changer(state="On")
 ```
 
 ## voicemod.stopSounds
@@ -317,5 +319,5 @@ var answer = await Cb.Call("voicemod.stopSounds");
 
 
 ```python
-answer = cb.call("voicemod.stopSounds")
+answer = cb.voicemod_stop_sounds()
 ```

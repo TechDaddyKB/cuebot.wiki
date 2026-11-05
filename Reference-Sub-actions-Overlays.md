@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/overlays/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Pause, skip or mute overlay alerts
 
 Controls the line of alerts on your stream overlay: pause or resume it, skip the alert playing now, or mute alert sounds and videos. This is the line of on-screen alerts, not the action queues on the Queues page.

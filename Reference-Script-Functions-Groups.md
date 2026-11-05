@@ -2,18 +2,20 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/groups/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## groups.add
 
 Puts a viewer in a group, like "Giveaway". The group is made when it does not exist yet. Leave the user out for the person who triggered the action.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
-| `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The user name, like "CoolViewer42" (a leading @ is fine). Leave it out for the user of the trigger. |
-| `userId` | Optional. The user's id on that platform. Leave it out for the id of the trigger's user. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
+| `platform` | `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The user name, like "CoolViewer42" (a leading @ is fine). Leave it out for the user of the trigger. |
+| `userId` | `user_id` | Optional. The user's id on that platform. Leave it out for the id of the trigger's user. |
 
 **Gives back:** true when added, false when they were already in it.
 
@@ -28,16 +30,16 @@ var answer = await Cb.Call("groups.add", new { group = "Giveaway" });
 
 
 ```python
-answer = cb.call("groups.add", group="Giveaway")
+answer = cb.groups_add(group="Giveaway")
 ```
 
 ## groups.clear
 
 Takes every viewer out of a group. The group itself stays.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
 
 **Gives back:** How many viewers were removed, or -1 when there is no such group.
 
@@ -52,19 +54,19 @@ var answer = await Cb.Call("groups.clear", new { group = "Giveaway" });
 
 
 ```python
-answer = cb.call("groups.clear", group="Giveaway")
+answer = cb.groups_clear(group="Giveaway")
 ```
 
 ## groups.contains
 
 Checks whether a viewer is in a group. Matches by user id when both have one, otherwise by name.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
-| `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The user name, like "CoolViewer42" (a leading @ is fine). Leave it out for the user of the trigger. |
-| `userId` | Optional. The user's id on that platform. Leave it out for the id of the trigger's user. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
+| `platform` | `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The user name, like "CoolViewer42" (a leading @ is fine). Leave it out for the user of the trigger. |
+| `userId` | `user_id` | Optional. The user's id on that platform. Leave it out for the id of the trigger's user. |
 
 **Gives back:** true when they are in the group, otherwise false.
 
@@ -79,16 +81,16 @@ var answer = await Cb.Call("groups.contains", new { group = "Giveaway", user = "
 
 
 ```python
-answer = cb.call("groups.contains", group="Giveaway", user="CoolViewer42")
+answer = cb.groups_contains(group="Giveaway", user="CoolViewer42")
 ```
 
 ## groups.create
 
 Makes a new, empty group.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
 
 **Gives back:** true when it was made, false when a group with that name already exists.
 
@@ -103,16 +105,16 @@ var answer = await Cb.Call("groups.create", new { group = "Giveaway" });
 
 
 ```python
-answer = cb.call("groups.create", group="Giveaway")
+answer = cb.groups_create(group="Giveaway")
 ```
 
 ## groups.delete
 
 Deletes a group and its member list.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
 
 **Gives back:** true when it was deleted, false when there was no such group.
 
@@ -127,16 +129,16 @@ var answer = await Cb.Call("groups.delete", new { group = "Giveaway" });
 
 
 ```python
-answer = cb.call("groups.delete", group="Giveaway")
+answer = cb.groups_delete(group="Giveaway")
 ```
 
 ## groups.exists
 
 Checks whether a group with this name exists.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
 
 **Gives back:** true when it exists, otherwise false.
 
@@ -151,7 +153,7 @@ var answer = await Cb.Call("groups.exists", new { group = "Giveaway" });
 
 
 ```python
-answer = cb.call("groups.exists", group="Giveaway")
+answer = cb.groups_exists(group="Giveaway")
 ```
 
 ## groups.list
@@ -171,19 +173,19 @@ var answer = await Cb.Call("groups.list");
 
 
 ```python
-answer = cb.call("groups.list")
+answer = cb.groups_list()
 ```
 
 ## groups.remove
 
 Takes a viewer out of a group. Leave the user out for the person who triggered the action.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
-| `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
-| `user` | Optional. The user name, like "CoolViewer42" (a leading @ is fine). Leave it out for the user of the trigger. |
-| `userId` | Optional. The user's id on that platform. Leave it out for the id of the trigger's user. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
+| `platform` | `platform` | Optional. The platform, like "twitch". Leave it out for the platform of the trigger. |
+| `user` | `user` | Optional. The user name, like "CoolViewer42" (a leading @ is fine). Leave it out for the user of the trigger. |
+| `userId` | `user_id` | Optional. The user's id on that platform. Leave it out for the id of the trigger's user. |
 
 **Gives back:** true when removed, false when they were not in it.
 
@@ -198,16 +200,16 @@ var answer = await Cb.Call("groups.remove", new { group = "Giveaway", user = "Co
 
 
 ```python
-answer = cb.call("groups.remove", group="Giveaway", user="CoolViewer42")
+answer = cb.groups_remove(group="Giveaway", user="CoolViewer42")
 ```
 
 ## groups.users
 
 Lists the viewers in a group.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The group name, like "Giveaway". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The group name, like "Giveaway". |
 
 **Gives back:** A list of members, each with platform, userId and userName. Empty when the group does not exist.
 
@@ -222,5 +224,5 @@ var answer = await Cb.Call("groups.users", new { group = "Giveaway" });
 
 
 ```python
-answer = cb.call("groups.users", group="Giveaway")
+answer = cb.groups_users(group="Giveaway")
 ```

@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/commands/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Command cooldown
 
 Runs when a viewer tries a command that is still cooling down, so it did not run. Good for a friendly reply like "wait 30 more seconds". The broadcaster is never blocked.

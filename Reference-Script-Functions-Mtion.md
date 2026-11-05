@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/mtion/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## mtion.getActiveClubhouse
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("mtion.getActiveClubhouse");
 
 
 ```python
-answer = cb.call("mtion.getActiveClubhouse")
+answer = cb.mtion_get_active_clubhouse()
 ```
 
 ## mtion.getClubhouses
@@ -41,7 +43,7 @@ var answer = await Cb.Call("mtion.getClubhouses");
 
 
 ```python
-answer = cb.call("mtion.getClubhouses")
+answer = cb.mtion_get_clubhouses()
 ```
 
 ## mtion.getTriggers
@@ -61,7 +63,7 @@ var answer = await Cb.Call("mtion.getTriggers");
 
 
 ```python
-answer = cb.call("mtion.getTriggers")
+answer = cb.mtion_get_triggers()
 ```
 
 ## mtion.isRunning
@@ -81,17 +83,17 @@ var answer = await Cb.Call("mtion.isRunning");
 
 
 ```python
-answer = cb.call("mtion.isRunning")
+answer = cb.mtion_is_running()
 ```
 
 ## mtion.sendTrigger
 
 Sets off an external trigger in your open mtion clubhouse, like confetti. It does not fail when mtion studio is closed; check the result instead.
 
-| Value | What to put in |
-| --- | --- |
-| `trigger` | The trigger's name in your clubhouse, like "Confetti", or its id. |
-| `parameters` | Optional. Values for the trigger, by parameter name, like {"Amount": 5}. Lists of options take the option number. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `trigger` | `trigger` | The trigger's name in your clubhouse, like "Confetti", or its id. |
+| `parameters` | `parameters` | Optional. Values for the trigger, by parameter name, like {"Amount": 5}. Lists of options take the option number. |
 
 **Gives back:** running (mtion studio answered), found (the trigger exists) and sent (it was set off), each true or false.
 
@@ -106,5 +108,5 @@ var answer = await Cb.Call("mtion.sendTrigger", new { trigger = "Confetti", para
 
 
 ```python
-answer = cb.call("mtion.sendTrigger", trigger="Confetti", parameters={"Amount": 5})
+answer = cb.mtion_send_trigger(trigger="Confetti", parameters={"Amount": 5})
 ```

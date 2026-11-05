@@ -2,16 +2,18 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/streamelements/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## streamelements.addUserPoints
 
 Gives a viewer StreamElements loyalty points. Use a minus number to take points away. Needs your StreamElements token; fails with an error otherwise.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer's name, like "CoolViewer". Needed. |
-| `amount` | How many points to add, like 100. Use a minus number, like -50, to take points away. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer's name, like "CoolViewer". Needed. |
+| `amount` | `amount` | How many points to add, like 100. Use a minus number, like -50, to take points away. |
 
 **Gives back:** The viewer's new points total.
 
@@ -26,16 +28,16 @@ var answer = await Cb.Call("streamelements.addUserPoints", new { user = "CoolVie
 
 
 ```python
-answer = cb.call("streamelements.addUserPoints", user="CoolViewer", amount=100)
+answer = cb.streamelements_add_user_points(user="CoolViewer", amount=100)
 ```
 
 ## streamelements.getPointsLeaderboard
 
 Gets the viewers with the most StreamElements loyalty points. Needs your StreamElements token; fails with an error otherwise.
 
-| Value | What to put in |
-| --- | --- |
-| `count` | Optional. How many people to get. Default 5. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `count` | `count` | Optional. How many people to get. Default 5. |
 
 **Gives back:** A list of the viewers with the most points. Each has user and points.
 
@@ -50,16 +52,16 @@ var answer = await Cb.Call("streamelements.getPointsLeaderboard", new { count = 
 
 
 ```python
-answer = cb.call("streamelements.getPointsLeaderboard", count=10)
+answer = cb.streamelements_get_points_leaderboard(count=10)
 ```
 
 ## streamelements.getTipLeaderboard
 
 Gets the viewers who tipped you the most on StreamElements. Needs your StreamElements token; fails with an error otherwise.
 
-| Value | What to put in |
-| --- | --- |
-| `count` | Optional. How many people to get. Default 5. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `count` | `count` | Optional. How many people to get. Default 5. |
 
 **Gives back:** A list of the top tippers. Each has user and total (how much they tipped).
 
@@ -74,16 +76,16 @@ var answer = await Cb.Call("streamelements.getTipLeaderboard", new { count = 3 }
 
 
 ```python
-answer = cb.call("streamelements.getTipLeaderboard", count=3)
+answer = cb.streamelements_get_tip_leaderboard(count=3)
 ```
 
 ## streamelements.getTips
 
 Gets your latest StreamElements tips. Needs your StreamElements token; fails with an error otherwise.
 
-| Value | What to put in |
-| --- | --- |
-| `count` | Optional. How many tips to get. Default 5. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `count` | `count` | Optional. How many tips to get. Default 5. |
 
 **Gives back:** A list of tips. Each has user, amount, currency, formattedAmount (like "$5.00"), message and createdAt.
 
@@ -98,16 +100,16 @@ var answer = await Cb.Call("streamelements.getTips", new { count = 5 });
 
 
 ```python
-answer = cb.call("streamelements.getTips", count=5)
+answer = cb.streamelements_get_tips(count=5)
 ```
 
 ## streamelements.getUserPoints
 
 Looks up how many StreamElements loyalty points a viewer has. Needs your StreamElements token on the Donations page; fails with an error otherwise.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer's name, like "CoolViewer". A leading @ is fine. Needed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer's name, like "CoolViewer". A leading @ is fine. Needed. |
 
 **Gives back:** user, points (now), pointsAllTime and rank.
 
@@ -122,7 +124,7 @@ var answer = await Cb.Call("streamelements.getUserPoints", new { user = "CoolVie
 
 
 ```python
-answer = cb.call("streamelements.getUserPoints", user="CoolViewer")
+answer = cb.streamelements_get_user_points(user="CoolViewer")
 ```
 
 ## streamelements.isConnected
@@ -142,16 +144,16 @@ var answer = await Cb.Call("streamelements.isConnected");
 
 
 ```python
-answer = cb.call("streamelements.isConnected")
+answer = cb.streamelements_is_connected()
 ```
 
 ## streamelements.sendTestEvent
 
 Fakes a StreamElements event inside Cuebot, so you can test your triggers. Nothing is sent to StreamElements and it works without a connection.
 
-| Value | What to put in |
-| --- | --- |
-| `kind` | Optional. Which event: "tip", "merch" or "redemption". Default "tip". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `kind` | `kind` | Optional. Which event: "tip", "merch" or "redemption". Default "tip". |
 
 **Gives back:** true when the test event was sent, false when the kind is unknown.
 
@@ -166,5 +168,5 @@ var answer = await Cb.Call("streamelements.sendTestEvent", new { kind = "tip" })
 
 
 ```python
-answer = cb.call("streamelements.sendTestEvent", kind="tip")
+answer = cb.streamelements_send_test_event(kind="tip")
 ```

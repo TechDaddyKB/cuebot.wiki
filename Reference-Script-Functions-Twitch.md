@@ -2,15 +2,17 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/twitch/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## twitch.addBlockedTerm
 
 Adds a word or phrase to your Twitch blocked terms, so messages with it are hidden. Fails when the term is empty. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `term` | The word or phrase to block, like "buy followers". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `term` | `term` | The word or phrase to block, like "buy followers". |
 
 **Gives back:** An object with blockedTermId.
 
@@ -25,16 +27,16 @@ var answer = await Cb.Call("twitch.addBlockedTerm", new { term = "buy followers"
 
 
 ```python
-answer = cb.call("twitch.addBlockedTerm", term="buy followers")
+answer = cb.twitch_add_blocked_term(term="buy followers")
 ```
 
 ## twitch.addModerator
 
 Makes a viewer a moderator in your Twitch channel. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** Nothing.
 
@@ -49,17 +51,17 @@ var answer = await Cb.Call("twitch.addModerator", new { user = "coolviewer42" })
 
 
 ```python
-answer = cb.call("twitch.addModerator", user="coolviewer42")
+answer = cb.twitch_add_moderator(user="coolviewer42")
 ```
 
 ## twitch.addSuspiciousStatus
 
 Marks a viewer as suspicious. "Active Monitoring" flags their messages for your mods; "Restricted" keeps their messages out of chat. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `status` | Optional. "Active Monitoring" (the default) or "Restricted". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `status` | `status` | Optional. "Active Monitoring" (the default) or "Restricted". |
 
 **Gives back:** An object with suspiciousUser, suspiciousUserName, suspiciousUserId, suspiciousUserType, suspiciousStatusResult, suspiciousStatus (like "RESTRICTED") and suspiciousTypes.
 
@@ -74,16 +76,16 @@ var answer = await Cb.Call("twitch.addSuspiciousStatus", new { user = "coolviewe
 
 
 ```python
-answer = cb.call("twitch.addSuspiciousStatus", user="coolviewer42", status="Restricted")
+answer = cb.twitch_add_suspicious_status(user="coolviewer42", status="Restricted")
 ```
 
 ## twitch.addTag
 
 Adds one tag to your Twitch channel. Your other tags stay. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `tag` | The tag, like "Cozy". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `tag` | `tag` | The tag, like "Cozy". |
 
 **Gives back:** Nothing.
 
@@ -98,16 +100,16 @@ var answer = await Cb.Call("twitch.addTag", new { tag = "Cozy" });
 
 
 ```python
-answer = cb.call("twitch.addTag", tag="Cozy")
+answer = cb.twitch_add_tag(tag="Cozy")
 ```
 
 ## twitch.addVip
 
 Makes a viewer a VIP in your Twitch channel. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** Nothing.
 
@@ -122,18 +124,18 @@ var answer = await Cb.Call("twitch.addVip", new { user = "coolviewer42" });
 
 
 ```python
-answer = cb.call("twitch.addVip", user="coolviewer42")
+answer = cb.twitch_add_vip(user="coolviewer42")
 ```
 
 ## twitch.assignGuestStarSlot
 
 Puts an invited guest into a Twitch Guest Star slot. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `slot` | Optional. The slot number, from 1 up to the number of slots, like "2". Leave it out for 1. |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `slot` | `slot` | Optional. The slot number, from 1 up to the number of slots, like "2". Leave it out for 1. |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** Nothing.
 
@@ -148,17 +150,17 @@ var answer = await Cb.Call("twitch.assignGuestStarSlot", new { user = "coolviewe
 
 
 ```python
-answer = cb.call("twitch.assignGuestStarSlot", user="coolviewer42", slot="2")
+answer = cb.twitch_assign_guest_star_slot(user="coolviewer42", slot="2")
 ```
 
 ## twitch.ban
 
 Bans a viewer from your Twitch chat for good. Fails when the user is not found. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `reason` | Optional. Why, like "Spam". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `reason` | `reason` | Optional. Why, like "Spam". |
 
 **Gives back:** An object with bannedUser (display name), bannedUserName (login), bannedUserId, bannedUserType ("twitch") and banResult (true).
 
@@ -173,7 +175,7 @@ var answer = await Cb.Call("twitch.ban", new { user = "spambot123", reason = "Sp
 
 
 ```python
-answer = cb.call("twitch.ban", user="spambot123", reason="Spam")
+answer = cb.twitch_ban(user="spambot123", reason="Spam")
 ```
 
 ## twitch.cancelPrediction
@@ -193,7 +195,7 @@ var answer = await Cb.Call("twitch.cancelPrediction");
 
 
 ```python
-answer = cb.call("twitch.cancelPrediction")
+answer = cb.twitch_cancel_prediction()
 ```
 
 ## twitch.cancelRaid
@@ -213,7 +215,7 @@ var answer = await Cb.Call("twitch.cancelRaid");
 
 
 ```python
-answer = cb.call("twitch.cancelRaid")
+answer = cb.twitch_cancel_raid()
 ```
 
 ## twitch.clearChat
@@ -233,7 +235,7 @@ var answer = await Cb.Call("twitch.clearChat");
 
 
 ```python
-answer = cb.call("twitch.clearChat")
+answer = cb.twitch_clear_chat()
 ```
 
 ## twitch.clearTags
@@ -253,20 +255,20 @@ var answer = await Cb.Call("twitch.clearTags");
 
 
 ```python
-answer = cb.call("twitch.clearTags")
+answer = cb.twitch_clear_tags()
 ```
 
 ## twitch.configureRewards
 
 Turns many channel point rewards on, off, paused or unpaused in one go. Fails when a name matches no reward or group. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enable` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
-| `disable` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
-| `pause` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
-| `unpause` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
-| `disableNotConfigured` | Optional. true also turns off every reward that is in no reward group. Leave it out for false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enable` | `enable` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
+| `disable` | `disable` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
+| `pause` | `pause` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
+| `unpause` | `unpause` | Optional. Reward titles, ids or reward group names, one per line or separated by \|. |
+| `disableNotConfigured` | `disable_not_configured` | Optional. true also turns off every reward that is in no reward group. Leave it out for false. |
 
 **Gives back:** An object with rewardsChanged and rewardsSkipped (rewards Cuebot could not change).
 
@@ -281,16 +283,16 @@ var answer = await Cb.Call("twitch.configureRewards", new { enable = "Hydrate!|S
 
 
 ```python
-answer = cb.call("twitch.configureRewards", enable="Hydrate!|Stretch", disable="Games")
+answer = cb.twitch_configure_rewards(enable="Hydrate!|Stretch", disable="Games")
 ```
 
 ## twitch.createClip
 
 Makes a clip of your live Twitch stream. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `hasDelay` | Optional. true makes the clip account for your stream delay. Leave it out for false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `hasDelay` | `has_delay` | Optional. true makes the clip account for your stream delay. Leave it out for false. |
 
 **Gives back:** An object with clipId, clipEditUrl, clipUrl, createClipSuccess, createClipId, createClipCreatedAt and createClipUrl.
 
@@ -305,7 +307,7 @@ var answer = await Cb.Call("twitch.createClip");
 
 
 ```python
-answer = cb.call("twitch.createClip")
+answer = cb.twitch_create_clip()
 ```
 
 ## twitch.createGuestStarSession
@@ -325,16 +327,16 @@ var answer = await Cb.Call("twitch.createGuestStarSession");
 
 
 ```python
-answer = cb.call("twitch.createGuestStarSession")
+answer = cb.twitch_create_guest_star_session()
 ```
 
 ## twitch.createMarker
 
 Adds a stream marker at this moment, so you can find it again later in your video. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `description` | Optional. A short note for the marker, like "Epic win". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `description` | `description` | Optional. A short note for the marker, like "Epic win". |
 
 **Gives back:** An object with markerId, markerPosition (seconds into the stream), streamMarkerSuccess, streamMarkerId, streamMarkerCreatedAt, streamMarkerDescription and streamMarkerPosition.
 
@@ -349,19 +351,19 @@ var answer = await Cb.Call("twitch.createMarker", new { description = "Epic win"
 
 
 ```python
-answer = cb.call("twitch.createMarker", description="Epic win")
+answer = cb.twitch_create_marker(description="Epic win")
 ```
 
 ## twitch.createPoll
 
 Starts a Twitch poll in your chat with 2 to 5 choices. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | The question, like "Which game next?" |
-| `choices` | The answers as text, one per line or separated by \|, like "Minecraft\|Fortnite\|Tetris". |
-| `duration` | Optional. How long the poll runs, in seconds (15 to 1800). Leave it out for 60. |
-| `pointsPerVote` | Optional. Channel points for each extra vote. Leave it out (or 0) to turn extra votes off. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | The question, like "Which game next?" |
+| `choices` | `choices` | The answers as text, one per line or separated by \|, like "Minecraft\|Fortnite\|Tetris". |
+| `duration` | `duration` | Optional. How long the poll runs, in seconds (15 to 1800). Leave it out for 60. |
+| `pointsPerVote` | `points_per_vote` | Optional. Channel points for each extra vote. Leave it out (or 0) to turn extra votes off. |
 
 **Gives back:** An object with pollId and success (true).
 
@@ -376,18 +378,18 @@ var answer = await Cb.Call("twitch.createPoll", new { title = "Which game next?"
 
 
 ```python
-answer = cb.call("twitch.createPoll", title="Which game next?", choices="Minecraft|Fortnite|Tetris", duration=120)
+answer = cb.twitch_create_poll(title="Which game next?", choices="Minecraft|Fortnite|Tetris", duration=120)
 ```
 
 ## twitch.createPrediction
 
 Starts a Twitch prediction: viewers bet channel points on 2 to 10 outcomes. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | The question, like "Will I beat the boss?" |
-| `outcomes` | The outcomes as text, one per line or separated by \|, like "Yes\|No". |
-| `window` | Optional. How long viewers can bet, in seconds (30 to 1800). Leave it out for 120. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | The question, like "Will I beat the boss?" |
+| `outcomes` | `outcomes` | The outcomes as text, one per line or separated by \|, like "Yes\|No". |
+| `window` | `window` | Optional. How long viewers can bet, in seconds (30 to 1800). Leave it out for 120. |
 
 **Gives back:** An object with predictionId, prediction.Id and success (true).
 
@@ -402,20 +404,20 @@ var answer = await Cb.Call("twitch.createPrediction", new { title = "Will I beat
 
 
 ```python
-answer = cb.call("twitch.createPrediction", title="Will I beat the boss?", outcomes="Yes|No", window=60)
+answer = cb.twitch_create_prediction(title="Will I beat the boss?", outcomes="Yes|No", window=60)
 ```
 
 ## twitch.createReward
 
 Makes a new channel point reward. Cuebot can change it later because it made it. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | The reward name, like "Hydrate!" |
-| `cost` | Optional. The price in channel points. Leave it out for 100. |
-| `prompt` | Optional. The text viewers see under the title. |
-| `inputRequired` | Optional. true makes viewers type a message when they redeem. Leave it out for false. |
-| `enabled` | Optional. false makes it hidden at first. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | The reward name, like "Hydrate!" |
+| `cost` | `cost` | Optional. The price in channel points. Leave it out for 100. |
+| `prompt` | `prompt` | Optional. The text viewers see under the title. |
+| `inputRequired` | `input_required` | Optional. true makes viewers type a message when they redeem. Leave it out for false. |
+| `enabled` | `enabled` | Optional. false makes it hidden at first. Leave it out for true. |
 
 **Gives back:** An object with createdRewardId.
 
@@ -430,17 +432,17 @@ var answer = await Cb.Call("twitch.createReward", new { title = "Hydrate!", cost
 
 
 ```python
-answer = cb.call("twitch.createReward", title="Hydrate!", cost=500, prompt="Make me drink some water")
+answer = cb.twitch_create_reward(title="Hydrate!", cost=500, prompt="Make me drink some water")
 ```
 
 ## twitch.deleteGuestStarInvite
 
 Takes back a viewer's Twitch Guest Star invite. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** Nothing.
 
@@ -455,19 +457,19 @@ var answer = await Cb.Call("twitch.deleteGuestStarInvite", new { user = "coolvie
 
 
 ```python
-answer = cb.call("twitch.deleteGuestStarInvite", user="coolviewer42")
+answer = cb.twitch_delete_guest_star_invite(user="coolviewer42")
 ```
 
 ## twitch.deleteGuestStarSlot
 
 Removes a guest from their Twitch Guest Star slot. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `slot` | Optional. The slot number, from 1 up to the number of slots, like "2". Leave it out for 1. |
-| `reinvite` | Optional. true sends them back to the invite list. Leave it out for false. |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `slot` | `slot` | Optional. The slot number, from 1 up to the number of slots, like "2". Leave it out for 1. |
+| `reinvite` | `reinvite` | Optional. true sends them back to the invite list. Leave it out for false. |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** Nothing.
 
@@ -482,16 +484,16 @@ var answer = await Cb.Call("twitch.deleteGuestStarSlot", new { user = "coolviewe
 
 
 ```python
-answer = cb.call("twitch.deleteGuestStarSlot", user="coolviewer42", slot="2")
+answer = cb.twitch_delete_guest_star_slot(user="coolviewer42", slot="2")
 ```
 
 ## twitch.deleteMessage
 
 Deletes one message from your Twitch chat. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `messageId` | Optional. The id of the message. Leave it out for the chat message that triggered the action (%messageId%). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `messageId` | `message_id` | Optional. The id of the message. Leave it out for the chat message that triggered the action (%messageId%). |
 
 **Gives back:** Nothing.
 
@@ -506,16 +508,16 @@ var answer = await Cb.Call("twitch.deleteMessage", new { messageId = "b1c2d3e4-1
 
 
 ```python
-answer = cb.call("twitch.deleteMessage", messageId="b1c2d3e4-1234-5678-9abc-def012345678")
+answer = cb.twitch_delete_message(message_id="b1c2d3e4-1234-5678-9abc-def012345678")
 ```
 
 ## twitch.deleteReward
 
 Deletes a channel point reward for good. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
 
 **Gives back:** Nothing.
 
@@ -530,16 +532,16 @@ var answer = await Cb.Call("twitch.deleteReward", new { reward = "Hydrate!" });
 
 
 ```python
-answer = cb.call("twitch.deleteReward", reward="Hydrate!")
+answer = cb.twitch_delete_reward(reward="Hydrate!")
 ```
 
 ## twitch.emoteOnly
 
 Turns emote-only chat on or off: viewers can only send emotes. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enabled` | `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
 
 **Gives back:** Nothing.
 
@@ -554,16 +556,16 @@ var answer = await Cb.Call("twitch.emoteOnly", new { enabled = true });
 
 
 ```python
-answer = cb.call("twitch.emoteOnly", enabled=True)
+answer = cb.twitch_emote_only(enabled=True)
 ```
 
 ## twitch.endGuestStarSession
 
 Ends a Twitch Guest Star session. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** Nothing.
 
@@ -578,16 +580,16 @@ var answer = await Cb.Call("twitch.endGuestStarSession");
 
 
 ```python
-answer = cb.call("twitch.endGuestStarSession")
+answer = cb.twitch_end_guest_star_session()
 ```
 
 ## twitch.endPoll
 
 Ends the running Twitch poll early. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `mode` | Optional. "Terminate" (the default) ends it and shows the results; "Archive" ends it and hides them. Capital letters do not matter. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `mode` | `mode` | Optional. "Terminate" (the default) ends it and shows the results; "Archive" ends it and hides them. Capital letters do not matter. |
 
 **Gives back:** Nothing.
 
@@ -602,17 +604,17 @@ var answer = await Cb.Call("twitch.endPoll");
 
 
 ```python
-answer = cb.call("twitch.endPoll")
+answer = cb.twitch_end_poll()
 ```
 
 ## twitch.followerMode
 
 Turns follower-only chat on or off: only followers can chat, optionally after following for some minutes. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
-| `minutes` | Optional. How long someone must have followed, in minutes (0 to 129600, which is 3 months). Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enabled` | `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
+| `minutes` | `minutes` | Optional. How long someone must have followed, in minutes (0 to 129600, which is 3 months). Leave it out for 0. |
 
 **Gives back:** Nothing.
 
@@ -627,7 +629,7 @@ var answer = await Cb.Call("twitch.followerMode", new { enabled = true, minutes 
 
 
 ```python
-answer = cb.call("twitch.followerMode", enabled=True, minutes=10)
+answer = cb.twitch_follower_mode(enabled=True, minutes=10)
 ```
 
 ## twitch.getAdSchedule
@@ -647,7 +649,7 @@ var answer = await Cb.Call("twitch.getAdSchedule");
 
 
 ```python
-answer = cb.call("twitch.getAdSchedule")
+answer = cb.twitch_get_ad_schedule()
 ```
 
 ## twitch.getBlockedTerms
@@ -667,7 +669,7 @@ var answer = await Cb.Call("twitch.getBlockedTerms");
 
 
 ```python
-answer = cb.call("twitch.getBlockedTerms")
+answer = cb.twitch_get_blocked_terms()
 ```
 
 ## twitch.getBot
@@ -687,7 +689,7 @@ var answer = await Cb.Call("twitch.getBot");
 
 
 ```python
-answer = cb.call("twitch.getBot")
+answer = cb.twitch_get_bot()
 ```
 
 ## twitch.getBroadcaster
@@ -707,7 +709,7 @@ var answer = await Cb.Call("twitch.getBroadcaster");
 
 
 ```python
-answer = cb.call("twitch.getBroadcaster")
+answer = cb.twitch_get_broadcaster()
 ```
 
 ## twitch.getBroadcasterInfo
@@ -727,16 +729,16 @@ var answer = await Cb.Call("twitch.getBroadcasterInfo");
 
 
 ```python
-answer = cb.call("twitch.getBroadcasterInfo")
+answer = cb.twitch_get_broadcaster_info()
 ```
 
 ## twitch.getChannelInfo
 
 Gets a Twitch channel's details: title, category, tags and more. Fails when the channel is not found. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A channel's login name or "id:12345". Leave it out for your own channel. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A channel's login name or "id:12345". Leave it out for your own channel. |
 
 **Gives back:** An object with channelId, channelUser, channelUserName, channelTitle, channelGame, channelGameId, channelTags, channelLanguage, channelContentLabels and channelIsBrandedContent.
 
@@ -751,7 +753,7 @@ var answer = await Cb.Call("twitch.getChannelInfo", new { user = "coolstreamer" 
 
 
 ```python
-answer = cb.call("twitch.getChannelInfo", user="coolstreamer")
+answer = cb.twitch_get_channel_info(user="coolstreamer")
 ```
 
 ## twitch.getCharityCampaign
@@ -771,7 +773,7 @@ var answer = await Cb.Call("twitch.getCharityCampaign");
 
 
 ```python
-answer = cb.call("twitch.getCharityCampaign")
+answer = cb.twitch_get_charity_campaign()
 ```
 
 ## twitch.getCheermotes
@@ -791,16 +793,16 @@ var answer = await Cb.Call("twitch.getCheermotes");
 
 
 ```python
-answer = cb.call("twitch.getCheermotes")
+answer = cb.twitch_get_cheermotes()
 ```
 
 ## twitch.getClipDownloadUrls
 
 Gets download links for clips of your channel. Twitch's links only work for a short time. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `clipId` | Optional. The clip id, or up to 10 ids separated by commas. Leave it out for %clipId% (for example from twitch.createClip). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `clipId` | `clip_id` | Optional. The clip id, or up to 10 ids separated by commas. Leave it out for %clipId% (for example from twitch.createClip). |
 
 **Gives back:** An object with clipDownloadCount, clipDownloadUrl, clipLandscapeDownloadUrl and clipPortraitDownloadUrl (of the first clip), plus clipDownload0.clipId, clipDownload0.landscapeUrl and so on.
 
@@ -815,21 +817,21 @@ var answer = await Cb.Call("twitch.getClipDownloadUrls", new { clipId = "Awkward
 
 
 ```python
-answer = cb.call("twitch.getClipDownloadUrls", clipId="AwkwardHelplessSalamanderSwiftRage")
+answer = cb.twitch_get_clip_download_urls(clip_id="AwkwardHelplessSalamanderSwiftRage")
 ```
 
 ## twitch.getClips
 
 Lists clips of a Twitch channel or of a category, most viewed first. Handy for a clip player. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A channel's login name or "id:12345". Leave it (and gameId) out for your own channel. |
-| `gameId` | Optional. A category id, to get that category's clips instead of a channel's. |
-| `startedAt` | Optional. Only clips made after this date and time, like "2026-10-01T00:00:00Z". |
-| `endedAt` | Optional. Only clips made before this date and time. |
-| `count` | Optional. How many clips at most. Leave it out (or 0) for up to 1000. |
-| `featured` | Optional. true gives only featured clips, false only the others. Leave it out for all. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A channel's login name or "id:12345". Leave it (and gameId) out for your own channel. |
+| `gameId` | `game_id` | Optional. A category id, to get that category's clips instead of a channel's. |
+| `startedAt` | `started_at` | Optional. Only clips made after this date and time, like "2026-10-01T00:00:00Z". |
+| `endedAt` | `ended_at` | Optional. Only clips made before this date and time. |
+| `count` | `count` | Optional. How many clips at most. Leave it out (or 0) for up to 1000. |
+| `featured` | `featured` | Optional. true gives only featured clips, false only the others. Leave it out for all. |
 
 **Gives back:** A list of clips, each with id, url, embedUrl, broadcasterName, creatorName, title, viewCount, createdAt, thumbnailUrl, duration, isFeatured and more.
 
@@ -844,16 +846,16 @@ var answer = await Cb.Call("twitch.getClips", new { count = 10 });
 
 
 ```python
-answer = cb.call("twitch.getClips", count=10)
+answer = cb.twitch_get_clips(count=10)
 ```
 
 ## twitch.getFollowAge
 
 Tells you if and how long a viewer has followed your Twitch channel. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with isFollowing, followedAt, followAgeDays, followAge (like "2 years, 3 months"), followDate, followAgeLong, followAgeShort, followAge.years and more.
 
@@ -868,7 +870,7 @@ var answer = await Cb.Call("twitch.getFollowAge", new { user = "coolviewer42" })
 
 
 ```python
-answer = cb.call("twitch.getFollowAge", user="coolviewer42")
+answer = cb.twitch_get_follow_age(user="coolviewer42")
 ```
 
 ## twitch.getFollowerCount
@@ -888,16 +890,16 @@ var answer = await Cb.Call("twitch.getFollowerCount");
 
 
 ```python
-answer = cb.call("twitch.getFollowerCount")
+answer = cb.twitch_get_follower_count()
 ```
 
 ## twitch.getGuestStarInvites
 
 Lists the people invited to your Twitch Guest Star session. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** An object with guestStarInviteCount, guestStarInvites (user ids, separated by commas), and guestStarInvite0UserId, guestStarInvite0Status and so on.
 
@@ -912,7 +914,7 @@ var answer = await Cb.Call("twitch.getGuestStarInvites");
 
 
 ```python
-answer = cb.call("twitch.getGuestStarInvites")
+answer = cb.twitch_get_guest_star_invites()
 ```
 
 ## twitch.getGuestStarSession
@@ -932,7 +934,7 @@ var answer = await Cb.Call("twitch.getGuestStarSession");
 
 
 ```python
-answer = cb.call("twitch.getGuestStarSession")
+answer = cb.twitch_get_guest_star_session()
 ```
 
 ## twitch.getGuestStarSettings
@@ -952,7 +954,7 @@ var answer = await Cb.Call("twitch.getGuestStarSettings");
 
 
 ```python
-answer = cb.call("twitch.getGuestStarSettings")
+answer = cb.twitch_get_guest_star_settings()
 ```
 
 ## twitch.getLatestSubscriber
@@ -972,7 +974,7 @@ var answer = await Cb.Call("twitch.getLatestSubscriber");
 
 
 ```python
-answer = cb.call("twitch.getLatestSubscriber")
+answer = cb.twitch_get_latest_subscriber()
 ```
 
 ## twitch.getModerators
@@ -992,7 +994,7 @@ var answer = await Cb.Call("twitch.getModerators");
 
 
 ```python
-answer = cb.call("twitch.getModerators")
+answer = cb.twitch_get_moderators()
 ```
 
 ## twitch.getPinnedMessage
@@ -1012,7 +1014,7 @@ var answer = await Cb.Call("twitch.getPinnedMessage");
 
 
 ```python
-answer = cb.call("twitch.getPinnedMessage")
+answer = cb.twitch_get_pinned_message()
 ```
 
 ## twitch.getPoll
@@ -1032,7 +1034,7 @@ var answer = await Cb.Call("twitch.getPoll");
 
 
 ```python
-answer = cb.call("twitch.getPoll")
+answer = cb.twitch_get_poll()
 ```
 
 ## twitch.getPrediction
@@ -1052,16 +1054,16 @@ var answer = await Cb.Call("twitch.getPrediction");
 
 
 ```python
-answer = cb.call("twitch.getPrediction")
+answer = cb.twitch_get_prediction()
 ```
 
 ## twitch.getPresentUser
 
 Gets one person in your Twitch chat by their number in the list. Handy with a random number. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `index` | Optional. The number, starting at 0 for the first person. Leave it out for 0. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `index` | `index` | Optional. The number, starting at 0 for the first person. Leave it out for 0. |
 
 **Gives back:** An object with presentUsersCount, presentUser (their name, or false when the number is too big), presentUserId, presentUserName and presentUserType.
 
@@ -1076,7 +1078,7 @@ var answer = await Cb.Call("twitch.getPresentUser", new { index = 3 });
 
 
 ```python
-answer = cb.call("twitch.getPresentUser", index=3)
+answer = cb.twitch_get_present_user(index=3)
 ```
 
 ## twitch.getPresentViewers
@@ -1096,17 +1098,17 @@ var answer = await Cb.Call("twitch.getPresentViewers");
 
 
 ```python
-answer = cb.call("twitch.getPresentViewers")
+answer = cb.twitch_get_present_viewers()
 ```
 
 ## twitch.getRandomUsers
 
 Picks random people from your Twitch chat. Handy for giveaways. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `count` | Optional. How many to pick. Leave it out for 1. |
-| `excludeBroadcaster` | Optional. true (the default) leaves you and your bot out; false lets them be picked. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `count` | `count` | Optional. How many to pick. Leave it out for 1. |
+| `excludeBroadcaster` | `exclude_broadcaster` | Optional. true (the default) leaves you and your bot out; false lets them be picked. |
 
 **Gives back:** An object with randomUserCount, and randomUser0, randomUserName0, randomUserId0, randomUserType0 for the first pick, and so on.
 
@@ -1121,17 +1123,17 @@ var answer = await Cb.Call("twitch.getRandomUsers", new { count = 3 });
 
 
 ```python
-answer = cb.call("twitch.getRandomUsers", count=3)
+answer = cb.twitch_get_random_users(count=3)
 ```
 
 ## twitch.getRewardCounter
 
 Tells you how often a channel point reward was redeemed, in total and by one viewer. Cuebot counts these itself. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `user` | Optional. The viewer to count: a login name or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `user` | `user` | Optional. The viewer to count: a login name or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with counter (all redeems) and userCounter (that viewer's redeems).
 
@@ -1146,16 +1148,16 @@ var answer = await Cb.Call("twitch.getRewardCounter", new { reward = "Hydrate!" 
 
 
 ```python
-answer = cb.call("twitch.getRewardCounter", reward="Hydrate!")
+answer = cb.twitch_get_reward_counter(reward="Hydrate!")
 ```
 
 ## twitch.getRewardInfo
 
 Gets the settings of one channel point reward. Fails when no reward matches. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
 
 **Gives back:** An object with rewardId, rewardTitle, rewardPrompt, rewardCost, rewardEnabled, rewardPaused, rewardInStock, rewardBackgroundColor, rewardCooldown, rewardMaxPerStream, rewardMaxPerUser, rewardIsManageable and more.
 
@@ -1170,7 +1172,7 @@ var answer = await Cb.Call("twitch.getRewardInfo", new { reward = "Hydrate!" });
 
 
 ```python
-answer = cb.call("twitch.getRewardInfo", reward="Hydrate!")
+answer = cb.twitch_get_reward_info(reward="Hydrate!")
 ```
 
 ## twitch.getRewards
@@ -1190,16 +1192,16 @@ var answer = await Cb.Call("twitch.getRewards");
 
 
 ```python
-answer = cb.call("twitch.getRewards")
+answer = cb.twitch_get_rewards()
 ```
 
 ## twitch.getRewardUserCounters
 
 Tells you how often each viewer redeemed a channel point reward, as Cuebot counted it. Fails when no reward matches. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | The reward's title or id, like "Hydrate!". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | The reward's title or id, like "Hydrate!". |
 
 **Gives back:** An object with each viewer's user id and their count, like { "12345": 3 }.
 
@@ -1214,7 +1216,7 @@ var answer = await Cb.Call("twitch.getRewardUserCounters", new { reward = "Hydra
 
 
 ```python
-answer = cb.call("twitch.getRewardUserCounters", reward="Hydrate!")
+answer = cb.twitch_get_reward_user_counters(reward="Hydrate!")
 ```
 
 ## twitch.getShieldMode
@@ -1234,16 +1236,16 @@ var answer = await Cb.Call("twitch.getShieldMode");
 
 
 ```python
-answer = cb.call("twitch.getShieldMode")
+answer = cb.twitch_get_shield_mode()
 ```
 
 ## twitch.getStreamInfo
 
 Checks whether a Twitch channel is live, with its viewers, title and uptime. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A channel's login name or "id:12345". Leave it out for your own channel. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A channel's login name or "id:12345". Leave it out for your own channel. |
 
 **Gives back:** An object with isLive, viewerCount, streamTitle, streamGame, streamStartedAt and uptimeSeconds. Values are empty or 0 when the channel is offline.
 
@@ -1258,7 +1260,7 @@ var answer = await Cb.Call("twitch.getStreamInfo");
 
 
 ```python
-answer = cb.call("twitch.getStreamInfo")
+answer = cb.twitch_get_stream_info()
 ```
 
 ## twitch.getSubCounter
@@ -1278,7 +1280,7 @@ var answer = await Cb.Call("twitch.getSubCounter");
 
 
 ```python
-answer = cb.call("twitch.getSubCounter")
+answer = cb.twitch_get_sub_counter()
 ```
 
 ## twitch.getSubscriberCount
@@ -1298,16 +1300,16 @@ var answer = await Cb.Call("twitch.getSubscriberCount");
 
 
 ```python
-answer = cb.call("twitch.getSubscriberCount")
+answer = cb.twitch_get_subscriber_count()
 ```
 
 ## twitch.getSubStatus
 
 Checks whether a viewer subscribes to your Twitch channel. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with isSubscribed, subTier, subIsGift and subGifter.
 
@@ -1322,16 +1324,16 @@ var answer = await Cb.Call("twitch.getSubStatus", new { user = "coolviewer42" })
 
 
 ```python
-answer = cb.call("twitch.getSubStatus", user="coolviewer42")
+answer = cb.twitch_get_sub_status(user="coolviewer42")
 ```
 
 ## twitch.getTeamInfo
 
 Gets the Twitch teams a channel belongs to. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with teamCount, teams (names, separated by commas) and teamName (the first team).
 
@@ -1346,16 +1348,16 @@ var answer = await Cb.Call("twitch.getTeamInfo", new { user = "coolstreamer" });
 
 
 ```python
-answer = cb.call("twitch.getTeamInfo", user="coolstreamer")
+answer = cb.twitch_get_team_info(user="coolstreamer")
 ```
 
 ## twitch.getUser
 
 Looks up a Twitch user. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | A Twitch login name (a leading @ is fine) or "id:12345", like "coolviewer42". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | A Twitch login name (a leading @ is fine) or "id:12345", like "coolviewer42". |
 
 **Gives back:** An object with id, login, displayName, type, broadcasterType, description, profileImageUrl, offlineImageUrl and createdAt. null when the user is not found.
 
@@ -1370,16 +1372,16 @@ var answer = await Cb.Call("twitch.getUser", new { user = "coolviewer42" });
 
 
 ```python
-answer = cb.call("twitch.getUser", user="coolviewer42")
+answer = cb.twitch_get_user(user="coolviewer42")
 ```
 
 ## twitch.getUserInfo
 
 Gets lots of details about a Twitch user: profile, account age, mod/VIP/sub status and their channel. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with targetFound, targetUser, targetUserName, targetUserId, targetDescription, targetProfileImageUrl, targetCreatedAt, targetAccountAgeDays, targetIsModerator, targetIsVip, targetGame, targetTitle and more.
 
@@ -1394,7 +1396,7 @@ var answer = await Cb.Call("twitch.getUserInfo", new { user = "coolviewer42" });
 
 
 ```python
-answer = cb.call("twitch.getUserInfo", user="coolviewer42")
+answer = cb.twitch_get_user_info(user="coolviewer42")
 ```
 
 ## twitch.getVips
@@ -1414,7 +1416,7 @@ var answer = await Cb.Call("twitch.getVips");
 
 
 ```python
-answer = cb.call("twitch.getVips")
+answer = cb.twitch_get_vips()
 ```
 
 ## twitch.lockPrediction
@@ -1434,17 +1436,17 @@ var answer = await Cb.Call("twitch.lockPrediction");
 
 
 ```python
-answer = cb.call("twitch.lockPrediction")
+answer = cb.twitch_lock_prediction()
 ```
 
 ## twitch.pinMessage
 
 Pins a message at the top of your Twitch chat. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `messageId` | Optional. The id of the message. Leave it out for the chat message that triggered the action (%messageId%). |
-| `duration` | Optional. How long to keep it pinned, in seconds (30 to 1800). Leave it out (or 0) to keep it until the stream ends. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `messageId` | `message_id` | Optional. The id of the message. Leave it out for the chat message that triggered the action (%messageId%). |
+| `duration` | `duration` | Optional. How long to keep it pinned, in seconds (30 to 1800). Leave it out (or 0) to keep it until the stream ends. |
 
 **Gives back:** Nothing.
 
@@ -1459,16 +1461,16 @@ var answer = await Cb.Call("twitch.pinMessage", new { duration = 120 });
 
 
 ```python
-answer = cb.call("twitch.pinMessage", duration=120)
+answer = cb.twitch_pin_message(duration=120)
 ```
 
 ## twitch.removeBlockedTerm
 
 Removes a word or phrase from your Twitch blocked terms. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `term` | The blocked text (upper or lower case does not matter) or its id. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `term` | `term` | The blocked text (upper or lower case does not matter) or its id. |
 
 **Gives back:** true when it was removed, false when the channel has no such blocked term.
 
@@ -1483,16 +1485,16 @@ var answer = await Cb.Call("twitch.removeBlockedTerm", new { term = "buy followe
 
 
 ```python
-answer = cb.call("twitch.removeBlockedTerm", term="buy followers")
+answer = cb.twitch_remove_blocked_term(term="buy followers")
 ```
 
 ## twitch.removeModerator
 
 Takes moderator away from a viewer in your Twitch channel. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** Nothing.
 
@@ -1507,16 +1509,16 @@ var answer = await Cb.Call("twitch.removeModerator", new { user = "coolviewer42"
 
 
 ```python
-answer = cb.call("twitch.removeModerator", user="coolviewer42")
+answer = cb.twitch_remove_moderator(user="coolviewer42")
 ```
 
 ## twitch.removeSuspiciousStatus
 
 Removes the suspicious mark from a viewer, so their messages show normally again. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with suspiciousUser, suspiciousUserName, suspiciousUserId, suspiciousUserType, suspiciousStatusResult and suspiciousStatus ("NO_TREATMENT").
 
@@ -1531,16 +1533,16 @@ var answer = await Cb.Call("twitch.removeSuspiciousStatus", new { user = "coolvi
 
 
 ```python
-answer = cb.call("twitch.removeSuspiciousStatus", user="coolviewer42")
+answer = cb.twitch_remove_suspicious_status(user="coolviewer42")
 ```
 
 ## twitch.removeTag
 
 Removes one tag from your Twitch channel. Upper or lower case and a leading # do not matter. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `tag` | The tag, like "Cozy". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `tag` | `tag` | The tag, like "Cozy". |
 
 **Gives back:** Nothing.
 
@@ -1555,16 +1557,16 @@ var answer = await Cb.Call("twitch.removeTag", new { tag = "Cozy" });
 
 
 ```python
-answer = cb.call("twitch.removeTag", tag="Cozy")
+answer = cb.twitch_remove_tag(tag="Cozy")
 ```
 
 ## twitch.removeVip
 
 Takes VIP away from a viewer in your Twitch channel. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** Nothing.
 
@@ -1579,18 +1581,18 @@ var answer = await Cb.Call("twitch.removeVip", new { user = "coolviewer42" });
 
 
 ```python
-answer = cb.call("twitch.removeVip", user="coolviewer42")
+answer = cb.twitch_remove_vip(user="coolviewer42")
 ```
 
 ## twitch.replyToMessage
 
 Replies to a message in your Twitch chat, so it shows as an answer to it. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to say, like "Good question!" |
-| `messageId` | Optional. The id of the message to answer. Leave it out for the chat message that triggered the action (%messageId%). |
-| `sendAs` | Optional. Who sends it: "Default" (your bot account when it is signed in, otherwise you), "Bot" or "Broadcaster". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to say, like "Good question!" |
+| `messageId` | `message_id` | Optional. The id of the message to answer. Leave it out for the chat message that triggered the action (%messageId%). |
+| `sendAs` | `send_as` | Optional. Who sends it: "Default" (your bot account when it is signed in, otherwise you), "Bot" or "Broadcaster". |
 
 **Gives back:** Nothing.
 
@@ -1605,16 +1607,16 @@ var answer = await Cb.Call("twitch.replyToMessage", new { message = "Good questi
 
 
 ```python
-answer = cb.call("twitch.replyToMessage", message="Good question!")
+answer = cb.twitch_reply_to_message(message="Good question!")
 ```
 
 ## twitch.resetRewardCounter
 
 Sets the total redeem count of a channel point reward back to 0. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
 
 **Gives back:** Nothing.
 
@@ -1629,16 +1631,16 @@ var answer = await Cb.Call("twitch.resetRewardCounter", new { reward = "Hydrate!
 
 
 ```python
-answer = cb.call("twitch.resetRewardCounter", reward="Hydrate!")
+answer = cb.twitch_reset_reward_counter(reward="Hydrate!")
 ```
 
 ## twitch.resetRewardUserCounters
 
 Sets every viewer's redeem count of a channel point reward back to 0. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
 
 **Gives back:** Nothing.
 
@@ -1653,17 +1655,17 @@ var answer = await Cb.Call("twitch.resetRewardUserCounters", new { reward = "Hyd
 
 
 ```python
-answer = cb.call("twitch.resetRewardUserCounters", reward="Hydrate!")
+answer = cb.twitch_reset_reward_user_counters(reward="Hydrate!")
 ```
 
 ## twitch.resetUserRewardCounter
 
 Sets one viewer's redeem count of one channel point reward back to 0. Fails when the reward or the user is not found. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | The reward's title or id, like "Hydrate!". |
-| `user` | A Twitch login name (a leading @ is fine) or "id:12345", like "coolviewer42". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | The reward's title or id, like "Hydrate!". |
+| `user` | `user` | A Twitch login name (a leading @ is fine) or "id:12345", like "coolviewer42". |
 
 **Gives back:** true.
 
@@ -1678,16 +1680,16 @@ var answer = await Cb.Call("twitch.resetUserRewardCounter", new { reward = "Hydr
 
 
 ```python
-answer = cb.call("twitch.resetUserRewardCounter", reward="Hydrate!", user="coolviewer42")
+answer = cb.twitch_reset_user_reward_counter(reward="Hydrate!", user="coolviewer42")
 ```
 
 ## twitch.resetUserRewardCounters
 
 Sets one viewer's redeem counts of every channel point reward back to 0. Fails when the user is not found. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | A Twitch login name (a leading @ is fine) or "id:12345", like "coolviewer42". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | A Twitch login name (a leading @ is fine) or "id:12345", like "coolviewer42". |
 
 **Gives back:** How many counters were reset.
 
@@ -1702,17 +1704,17 @@ var answer = await Cb.Call("twitch.resetUserRewardCounters", new { user = "coolv
 
 
 ```python
-answer = cb.call("twitch.resetUserRewardCounters", user="coolviewer42")
+answer = cb.twitch_reset_user_reward_counters(user="coolviewer42")
 ```
 
 ## twitch.resolveAutomod
 
 Allows or denies a chat message that AutoMod held back. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `messageId` | Optional. The id of the held message. Leave it out for %messageId% of the AutoMod trigger. |
-| `decision` | Optional. "Allow" (the default) shows the message; "Deny" throws it away. Capital letters do not matter. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `messageId` | `message_id` | Optional. The id of the held message. Leave it out for %messageId% of the AutoMod trigger. |
+| `decision` | `decision` | Optional. "Allow" (the default) shows the message; "Deny" throws it away. Capital letters do not matter. |
 
 **Gives back:** Nothing.
 
@@ -1727,17 +1729,17 @@ var answer = await Cb.Call("twitch.resolveAutomod", new { decision = "Deny" });
 
 
 ```python
-answer = cb.call("twitch.resolveAutomod", decision="Deny")
+answer = cb.twitch_resolve_automod(decision="Deny")
 ```
 
 ## twitch.resolvePrediction
 
 Picks the winning outcome of your Twitch prediction and pays out the points. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `winner` | The winning outcome: its title, like "Yes", or its number (1, 2, ...). |
-| `title` | Optional. Only resolve a prediction with this title. Leave it out for the latest prediction. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `winner` | `winner` | The winning outcome: its title, like "Yes", or its number (1, 2, ...). |
+| `title` | `title` | Optional. Only resolve a prediction with this title. Leave it out for the latest prediction. |
 
 **Gives back:** An object with success (true), the prediction's details (prediction.Id, prediction.Title, prediction.outcome0.title and so on) and prediction.winningOutcome.title, .users and .points.
 
@@ -1752,16 +1754,16 @@ var answer = await Cb.Call("twitch.resolvePrediction", new { winner = "Yes" });
 
 
 ```python
-answer = cb.call("twitch.resolvePrediction", winner="Yes")
+answer = cb.twitch_resolve_prediction(winner="Yes")
 ```
 
 ## twitch.runAd
 
 Starts an ad break on your Twitch stream right now. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `length` | Optional. How long, in seconds: 30, 60, 90, 120, 150 or 180. Leave it out for 30. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `length` | `length` | Optional. How long, in seconds: 30, 60, 90, 120, 150 or 180. Leave it out for 30. |
 
 **Gives back:** An object with adLength and adRetryAfter (seconds until you can run another one).
 
@@ -1776,17 +1778,17 @@ var answer = await Cb.Call("twitch.runAd", new { length = 60 });
 
 
 ```python
-answer = cb.call("twitch.runAd", length=60)
+answer = cb.twitch_run_ad(length=60)
 ```
 
 ## twitch.sendAndPinMessage
 
 Sends a message in your Twitch chat as yourself (not the bot) and pins it right away. Fails when the message is empty. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to say and pin, like "Giveaway: type !join" |
-| `duration` | Optional. How long to keep it pinned, in seconds. Leave it out (or 0) to keep it until the stream ends. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to say and pin, like "Giveaway: type !join" |
+| `duration` | `duration` | Optional. How long to keep it pinned, in seconds. Leave it out (or 0) to keep it until the stream ends. |
 
 **Gives back:** The id of the new message.
 
@@ -1801,17 +1803,17 @@ var answer = await Cb.Call("twitch.sendAndPinMessage", new { message = "Giveaway
 
 
 ```python
-answer = cb.call("twitch.sendAndPinMessage", message="Giveaway: type !join", duration=300)
+answer = cb.twitch_send_and_pin_message(message="Giveaway: type !join", duration=300)
 ```
 
 ## twitch.sendAnnouncement
 
 Posts an announcement in your Twitch chat: a highlighted message with a coloured bar. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to announce, like "Giveaway starts in 5 minutes!" |
-| `color` | Optional. "primary" (your channel colour, the default), "blue", "green", "orange" or "purple". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to announce, like "Giveaway starts in 5 minutes!" |
+| `color` | `color` | Optional. "primary" (your channel colour, the default), "blue", "green", "orange" or "purple". |
 
 **Gives back:** Nothing.
 
@@ -1826,17 +1828,17 @@ var answer = await Cb.Call("twitch.sendAnnouncement", new { message = "Giveaway 
 
 
 ```python
-answer = cb.call("twitch.sendAnnouncement", message="Giveaway starts in 5 minutes!", color="purple")
+answer = cb.twitch_send_announcement(message="Giveaway starts in 5 minutes!", color="purple")
 ```
 
 ## twitch.sendGuestStarInvite
 
 Invites a viewer to your Twitch Guest Star session. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** Nothing.
 
@@ -1851,17 +1853,17 @@ var answer = await Cb.Call("twitch.sendGuestStarInvite", new { user = "coolviewe
 
 
 ```python
-answer = cb.call("twitch.sendGuestStarInvite", user="coolviewer42")
+answer = cb.twitch_send_guest_star_invite(user="coolviewer42")
 ```
 
 ## twitch.sendMessage
 
 Sends a message in your Twitch chat. Empty text is skipped. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to say, like "Thanks for the follow!" |
-| `sendAs` | Optional. Who sends it: "Default" (your bot account when it is signed in, otherwise you), "Bot" or "Broadcaster". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to say, like "Thanks for the follow!" |
+| `sendAs` | `send_as` | Optional. Who sends it: "Default" (your bot account when it is signed in, otherwise you), "Bot" or "Broadcaster". |
 
 **Gives back:** Nothing.
 
@@ -1876,16 +1878,16 @@ var answer = await Cb.Call("twitch.sendMessage", new { message = "Thanks for the
 
 
 ```python
-answer = cb.call("twitch.sendMessage", message="Thanks for the follow!")
+answer = cb.twitch_send_message(message="Thanks for the follow!")
 ```
 
 ## twitch.sendShoutout
 
 Sends an official Twitch shoutout to another channel, so your viewers can follow them with one click. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with shoutoutSuccess (true).
 
@@ -1900,18 +1902,18 @@ var answer = await Cb.Call("twitch.sendShoutout", new { user = "coolstreamer" })
 
 
 ```python
-answer = cb.call("twitch.sendShoutout", user="coolstreamer")
+answer = cb.twitch_send_shoutout(user="coolstreamer")
 ```
 
 ## twitch.sendWhisper
 
 Sends a private whisper to a Twitch viewer. The sending account needs a verified phone number on Twitch. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `message` | What to whisper, like "Your code is 1234". |
-| `sendAs` | Optional. Who sends it: "Default" (your bot account when it is signed in, otherwise you), "Bot" or "Broadcaster". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `message` | `message` | What to whisper, like "Your code is 1234". |
+| `sendAs` | `send_as` | Optional. Who sends it: "Default" (your bot account when it is signed in, otherwise you), "Bot" or "Broadcaster". |
 
 **Gives back:** Nothing.
 
@@ -1926,16 +1928,16 @@ var answer = await Cb.Call("twitch.sendWhisper", new { user = "coolviewer42", me
 
 
 ```python
-answer = cb.call("twitch.sendWhisper", user="coolviewer42", message="Thanks for the raid!")
+answer = cb.twitch_send_whisper(user="coolviewer42", message="Thanks for the raid!")
 ```
 
 ## twitch.setBrandedContent
 
 Turns the branded content (sponsored stream) label on your Twitch channel on or off. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enabled` | `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
 
 **Gives back:** An object with success (true).
 
@@ -1950,17 +1952,17 @@ var answer = await Cb.Call("twitch.setBrandedContent", new { enabled = true });
 
 
 ```python
-answer = cb.call("twitch.setBrandedContent", enabled=True)
+answer = cb.twitch_set_branded_content(enabled=True)
 ```
 
 ## twitch.setContentLabel
 
 Turns one content warning label on your Twitch channel on or off, like "Strong language". Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `label` | Optional. "DrugsIntoxication", "SexualThemes", "ViolentGraphic", "Gambling" or "ProfanityVulgarity" (strong language, the default). |
-| `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `label` | `label` | Optional. "DrugsIntoxication", "SexualThemes", "ViolentGraphic", "Gambling" or "ProfanityVulgarity" (strong language, the default). |
+| `enabled` | `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
 
 **Gives back:** Nothing.
 
@@ -1975,16 +1977,16 @@ var answer = await Cb.Call("twitch.setContentLabel", new { label = "ProfanityVul
 
 
 ```python
-answer = cb.call("twitch.setContentLabel", label="ProfanityVulgarity", enabled=True)
+answer = cb.twitch_set_content_label(label="ProfanityVulgarity", enabled=True)
 ```
 
 ## twitch.setGame
 
 Changes the category (game) of your Twitch stream. It picks the exact name, or else the best search match. Fails when nothing matches. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `game` | The category or game name, like "Just Chatting". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `game` | `game` | The category or game name, like "Just Chatting". |
 
 **Gives back:** An object with gameId, gameName, gameBoxArt and gameSuccess (true).
 
@@ -1999,18 +2001,18 @@ var answer = await Cb.Call("twitch.setGame", new { game = "Just Chatting" });
 
 
 ```python
-answer = cb.call("twitch.setGame", game="Just Chatting")
+answer = cb.twitch_set_game(game="Just Chatting")
 ```
 
 ## twitch.setRewardColor
 
 Changes the background colour of a channel point reward. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `color` | Optional. The colour as #RRGGBB, like "#FF6600". Leave it out for Twitch purple (#9147FF). |
-| `random` | Optional. true picks a random colour instead. Leave it out for false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `color` | `color` | Optional. The colour as #RRGGBB, like "#FF6600". Leave it out for Twitch purple (#9147FF). |
+| `random` | `random` | Optional. true picks a random colour instead. Leave it out for false. |
 
 **Gives back:** Nothing.
 
@@ -2025,17 +2027,17 @@ var answer = await Cb.Call("twitch.setRewardColor", new { reward = "Hydrate!", c
 
 
 ```python
-answer = cb.call("twitch.setRewardColor", reward="Hydrate!", color="#FF6600")
+answer = cb.twitch_set_reward_color(reward="Hydrate!", color="#FF6600")
 ```
 
 ## twitch.setRewardCooldown
 
 Sets how long everyone must wait between redeems of a channel point reward. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `seconds` | Optional. The wait in seconds, like 60. 0 (the default) turns the cooldown off. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `seconds` | `seconds` | Optional. The wait in seconds, like 60. 0 (the default) turns the cooldown off. |
 
 **Gives back:** Nothing.
 
@@ -2050,17 +2052,17 @@ var answer = await Cb.Call("twitch.setRewardCooldown", new { reward = "Hydrate!"
 
 
 ```python
-answer = cb.call("twitch.setRewardCooldown", reward="Hydrate!", seconds=300)
+answer = cb.twitch_set_reward_cooldown(reward="Hydrate!", seconds=300)
 ```
 
 ## twitch.setRewardCost
 
 Changes the price of a channel point reward. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `cost` | Optional. The new price in channel points. Leave it out for 100. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `cost` | `cost` | Optional. The new price in channel points. Leave it out for 100. |
 
 **Gives back:** Nothing.
 
@@ -2075,17 +2077,17 @@ var answer = await Cb.Call("twitch.setRewardCost", new { reward = "Hydrate!", co
 
 
 ```python
-answer = cb.call("twitch.setRewardCost", reward="Hydrate!", cost=1000)
+answer = cb.twitch_set_reward_cost(reward="Hydrate!", cost=1000)
 ```
 
 ## twitch.setRewardEnabled
 
 Turns a channel point reward on or off. A turned-off reward is hidden from viewers. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `enabled` | Optional. true shows it, false hides it. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `enabled` | `enabled` | Optional. true shows it, false hides it. Leave it out for true. |
 
 **Gives back:** Nothing.
 
@@ -2100,17 +2102,17 @@ var answer = await Cb.Call("twitch.setRewardEnabled", new { reward = "Hydrate!",
 
 
 ```python
-answer = cb.call("twitch.setRewardEnabled", reward="Hydrate!", enabled=True)
+answer = cb.twitch_set_reward_enabled(reward="Hydrate!", enabled=True)
 ```
 
 ## twitch.setRewardGroupEnabled
 
 Turns every reward in a reward group on or off at once. Rewards Cuebot did not make are skipped. Fails when the group has no rewards. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The reward group name, as set on the Twitch page (Rewards tab), like "Games". |
-| `state` | Optional. "Enabled" (the default), "Disabled" or "Toggle" (on, unless one of them is already on). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The reward group name, as set on the Twitch page (Rewards tab), like "Games". |
+| `state` | `state` | Optional. "Enabled" (the default), "Disabled" or "Toggle" (on, unless one of them is already on). |
 
 **Gives back:** An object with rewardsChanged and rewardsSkipped (rewards Cuebot could not change).
 
@@ -2125,17 +2127,17 @@ var answer = await Cb.Call("twitch.setRewardGroupEnabled", new { group = "Games"
 
 
 ```python
-answer = cb.call("twitch.setRewardGroupEnabled", group="Games", state="Disabled")
+answer = cb.twitch_set_reward_group_enabled(group="Games", state="Disabled")
 ```
 
 ## twitch.setRewardGroupPaused
 
 Pauses or unpauses every reward in a reward group at once. Rewards Cuebot did not make are skipped. Fails when the group has no rewards. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `group` | The reward group name, as set on the Twitch page (Rewards tab), like "Games". |
-| `state` | Optional. "Paused" (the default), "Unpaused" or "Toggle" (paused, unless one of them is already paused). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `group` | `group` | The reward group name, as set on the Twitch page (Rewards tab), like "Games". |
+| `state` | `state` | Optional. "Paused" (the default), "Unpaused" or "Toggle" (paused, unless one of them is already paused). |
 
 **Gives back:** An object with rewardsChanged and rewardsSkipped (rewards Cuebot could not change).
 
@@ -2150,18 +2152,18 @@ var answer = await Cb.Call("twitch.setRewardGroupPaused", new { group = "Games",
 
 
 ```python
-answer = cb.call("twitch.setRewardGroupPaused", group="Games", state="Paused")
+answer = cb.twitch_set_reward_group_paused(group="Games", state="Paused")
 ```
 
 ## twitch.setRewardMaxPerStream
 
 Sets how many times a channel point reward can be redeemed per stream, by everyone together. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `max` | Optional. The limit, like 10. 0 (the default) removes the limit. |
-| `additive` | Optional. true adds max to the current limit (a negative number lowers it) instead of replacing it. Leave it out for false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `max` | `max` | Optional. The limit, like 10. 0 (the default) removes the limit. |
+| `additive` | `additive` | Optional. true adds max to the current limit (a negative number lowers it) instead of replacing it. Leave it out for false. |
 
 **Gives back:** Nothing.
 
@@ -2176,18 +2178,18 @@ var answer = await Cb.Call("twitch.setRewardMaxPerStream", new { reward = "Hydra
 
 
 ```python
-answer = cb.call("twitch.setRewardMaxPerStream", reward="Hydrate!", max=10)
+answer = cb.twitch_set_reward_max_per_stream(reward="Hydrate!", max=10)
 ```
 
 ## twitch.setRewardMaxPerUser
 
 Sets how many times each viewer can redeem a channel point reward per stream. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `max` | Optional. The limit, like 1. 0 (the default) removes the limit. |
-| `additive` | Optional. true adds max to the current limit (a negative number lowers it) instead of replacing it. Leave it out for false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `max` | `max` | Optional. The limit, like 1. 0 (the default) removes the limit. |
+| `additive` | `additive` | Optional. true adds max to the current limit (a negative number lowers it) instead of replacing it. Leave it out for false. |
 
 **Gives back:** Nothing.
 
@@ -2202,17 +2204,17 @@ var answer = await Cb.Call("twitch.setRewardMaxPerUser", new { reward = "Hydrate
 
 
 ```python
-answer = cb.call("twitch.setRewardMaxPerUser", reward="Hydrate!", max=1)
+answer = cb.twitch_set_reward_max_per_user(reward="Hydrate!", max=1)
 ```
 
 ## twitch.setRewardPaused
 
 Pauses or unpauses a channel point reward. Viewers see a paused reward but cannot redeem it. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `paused` | Optional. true pauses it, false unpauses it. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `paused` | `paused` | Optional. true pauses it, false unpauses it. Leave it out for true. |
 
 **Gives back:** Nothing.
 
@@ -2227,17 +2229,17 @@ var answer = await Cb.Call("twitch.setRewardPaused", new { reward = "Hydrate!", 
 
 
 ```python
-answer = cb.call("twitch.setRewardPaused", reward="Hydrate!", paused=True)
+answer = cb.twitch_set_reward_paused(reward="Hydrate!", paused=True)
 ```
 
 ## twitch.setRewardPrompt
 
 Changes the text viewers see under a channel point reward. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `prompt` | The new text, like "Make me drink some water". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `prompt` | `prompt` | The new text, like "Make me drink some water". |
 
 **Gives back:** Nothing.
 
@@ -2252,17 +2254,17 @@ var answer = await Cb.Call("twitch.setRewardPrompt", new { reward = "Hydrate!", 
 
 
 ```python
-answer = cb.call("twitch.setRewardPrompt", reward="Hydrate!", prompt="Make me drink some water")
+answer = cb.twitch_set_reward_prompt(reward="Hydrate!", prompt="Make me drink some water")
 ```
 
 ## twitch.setRewardTitle
 
 Changes the name of a channel point reward. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `title` | The new name, like "Drink water!". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `title` | `title` | The new name, like "Drink water!". |
 
 **Gives back:** Nothing.
 
@@ -2277,16 +2279,16 @@ var answer = await Cb.Call("twitch.setRewardTitle", new { reward = "Hydrate!", t
 
 
 ```python
-answer = cb.call("twitch.setRewardTitle", reward="Hydrate!", title="Drink water!")
+answer = cb.twitch_set_reward_title(reward="Hydrate!", title="Drink water!")
 ```
 
 ## twitch.setShieldMode
 
 Turns Twitch Shield Mode on or off. It locks chat down quickly during a hate raid. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enabled` | Optional. true turns Shield Mode on, false turns it off. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enabled` | `enabled` | Optional. true turns Shield Mode on, false turns it off. Leave it out for true. |
 
 **Gives back:** Nothing.
 
@@ -2301,17 +2303,17 @@ var answer = await Cb.Call("twitch.setShieldMode", new { enabled = true });
 
 
 ```python
-answer = cb.call("twitch.setShieldMode", enabled=True)
+answer = cb.twitch_set_shield_mode(enabled=True)
 ```
 
 ## twitch.setSubCounter
 
 Sets Cuebot's sub counter to a number, for example to start a new sub goal.
 
-| Value | What to put in |
-| --- | --- |
-| `count` | Optional. The new count, a whole number of 0 or more. Leave it out for 0. |
-| `rolloverCount` | Optional. The new rollover count. Leave it out to keep it. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `count` | `count` | Optional. The new count, a whole number of 0 or more. Leave it out for 0. |
+| `rolloverCount` | `rollover_count` | Optional. The new rollover count. Leave it out to keep it. |
 
 **Gives back:** An object with setResult (false when count is not a valid number) and, when it worked, subCounter.count, subCounter.rollover and subCounter.rolloverCount.
 
@@ -2326,16 +2328,16 @@ var answer = await Cb.Call("twitch.setSubCounter", new { count = 0 });
 
 
 ```python
-answer = cb.call("twitch.setSubCounter", count=0)
+answer = cb.twitch_set_sub_counter(count=0)
 ```
 
 ## twitch.setTags
 
 Replaces all tags of your Twitch channel. Twitch allows at most 10. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `tags` | The tags as text, separated by commas or spaces, like "English, Chill, Cozy". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `tags` | `tags` | The tags as text, separated by commas or spaces, like "English, Chill, Cozy". |
 
 **Gives back:** Nothing.
 
@@ -2350,16 +2352,16 @@ var answer = await Cb.Call("twitch.setTags", new { tags = "English, Chill, Cozy"
 
 
 ```python
-answer = cb.call("twitch.setTags", tags="English, Chill, Cozy")
+answer = cb.twitch_set_tags(tags="English, Chill, Cozy")
 ```
 
 ## twitch.setTitle
 
 Changes the title of your Twitch stream. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | The new title, like "Chill games with chat". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | The new title, like "Chill games with chat". |
 
 **Gives back:** An object with titleSuccess (true).
 
@@ -2374,17 +2376,17 @@ var answer = await Cb.Call("twitch.setTitle", new { title = "Chill games with ch
 
 
 ```python
-answer = cb.call("twitch.setTitle", title="Chill games with chat")
+answer = cb.twitch_set_title(title="Chill games with chat")
 ```
 
 ## twitch.slowMode
 
 Turns slow mode on or off: viewers must wait between messages. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
-| `seconds` | Optional. The wait between messages, in seconds (3 to 120). Leave it out for 30. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enabled` | `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
+| `seconds` | `seconds` | Optional. The wait between messages, in seconds (3 to 120). Leave it out for 30. |
 
 **Gives back:** Nothing.
 
@@ -2399,7 +2401,7 @@ var answer = await Cb.Call("twitch.slowMode", new { enabled = true, seconds = 10
 
 
 ```python
-answer = cb.call("twitch.slowMode", enabled=True, seconds=10)
+answer = cb.twitch_slow_mode(enabled=True, seconds=10)
 ```
 
 ## twitch.snoozeAd
@@ -2419,16 +2421,16 @@ var answer = await Cb.Call("twitch.snoozeAd");
 
 
 ```python
-answer = cb.call("twitch.snoozeAd")
+answer = cb.twitch_snooze_ad()
 ```
 
 ## twitch.startRaid
 
 Starts a raid to another Twitch channel. Fails when the channel is not found. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with startRaidSuccess (true).
 
@@ -2443,16 +2445,16 @@ var answer = await Cb.Call("twitch.startRaid", new { user = "coolstreamer" });
 
 
 ```python
-answer = cb.call("twitch.startRaid", user="coolstreamer")
+answer = cb.twitch_start_raid(user="coolstreamer")
 ```
 
 ## twitch.subscriberMode
 
 Turns subscriber-only chat on or off. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enabled` | `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
 
 **Gives back:** Nothing.
 
@@ -2467,18 +2469,18 @@ var answer = await Cb.Call("twitch.subscriberMode", new { enabled = true });
 
 
 ```python
-answer = cb.call("twitch.subscriberMode", enabled=True)
+answer = cb.twitch_subscriber_mode(enabled=True)
 ```
 
 ## twitch.timeout
 
 Times out a viewer in your Twitch chat, so they cannot chat for a while. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `duration` | Optional. How long, in seconds (1 second to 14 days). Leave it out for 600 (10 minutes). |
-| `reason` | Optional. Why, like "Calm down". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `duration` | `duration` | Optional. How long, in seconds (1 second to 14 days). Leave it out for 600 (10 minutes). |
+| `reason` | `reason` | Optional. Why, like "Calm down". |
 
 **Gives back:** An object with timedOutUser (display name), timedOutUserName (login), timedOutUserId, timedOutUserType ("twitch") and timeoutResult (true).
 
@@ -2493,16 +2495,16 @@ var answer = await Cb.Call("twitch.timeout", new { user = "coolviewer42", durati
 
 
 ```python
-answer = cb.call("twitch.timeout", user="coolviewer42", duration=300, reason="Calm down")
+answer = cb.twitch_timeout(user="coolviewer42", duration=300, reason="Calm down")
 ```
 
 ## twitch.unban
 
 Lets a banned viewer chat in your Twitch channel again. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with unbannedUser (display name), unbannedUserName (login), unbannedUserId, unbannedUserType ("twitch") and unbanResult (true).
 
@@ -2517,16 +2519,16 @@ var answer = await Cb.Call("twitch.unban", new { user = "coolviewer42" });
 
 
 ```python
-answer = cb.call("twitch.unban", user="coolviewer42")
+answer = cb.twitch_unban(user="coolviewer42")
 ```
 
 ## twitch.uniqueChat
 
 Turns unique chat on or off: viewers cannot post the same message twice in a row. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `enabled` | `enabled` | Optional. true turns it on, false turns it off. Leave it out for true. |
 
 **Gives back:** Nothing.
 
@@ -2541,16 +2543,16 @@ var answer = await Cb.Call("twitch.uniqueChat", new { enabled = true });
 
 
 ```python
-answer = cb.call("twitch.uniqueChat", enabled=True)
+answer = cb.twitch_unique_chat(enabled=True)
 ```
 
 ## twitch.unpinMessage
 
 Unpins a message in your Twitch chat. Fails when nothing is pinned. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `messageId` | Optional. The id of the pinned message. Leave it out for the message pinned now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `messageId` | `message_id` | Optional. The id of the pinned message. Leave it out for the message pinned now. |
 
 **Gives back:** Nothing.
 
@@ -2565,16 +2567,16 @@ var answer = await Cb.Call("twitch.unpinMessage");
 
 
 ```python
-answer = cb.call("twitch.unpinMessage")
+answer = cb.twitch_unpin_message()
 ```
 
 ## twitch.untimeout
 
 Ends a viewer's timeout early, so they can chat again. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
 
 **Gives back:** An object with unTimedOutUser (display name), unTimedOutUserName (login), unTimedOutUserId, unTimedOutUserType ("twitch") and unTimedOutResult (true).
 
@@ -2589,20 +2591,20 @@ var answer = await Cb.Call("twitch.untimeout", new { user = "coolviewer42" });
 
 
 ```python
-answer = cb.call("twitch.untimeout", user="coolviewer42")
+answer = cb.twitch_untimeout(user="coolviewer42")
 ```
 
 ## twitch.updateGuestStarSettings
 
 Changes your Twitch Guest Star settings. Anything left at its default stays as it is. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `slotCount` | Optional. How many guest slots, 1 to 6. Leave it out (or 0) to keep it. |
-| `layout` | Optional. "TILED_LAYOUT", "SCREENSHARE_LAYOUT", "HORIZONTAL_LAYOUT", "VERTICAL_LAYOUT" or "Keep" (the default). |
-| `moderatorSendLive` | Optional. Whether moderators can send guests live: "On", "Off" or "Keep" (the default). |
-| `browserSourceAudio` | Optional. Whether the browser sources play audio: "On", "Off" or "Keep" (the default). |
-| `regenerateBrowserSources` | Optional. true makes new browser source links; the old ones stop working. Leave it out for false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `slotCount` | `slot_count` | Optional. How many guest slots, 1 to 6. Leave it out (or 0) to keep it. |
+| `layout` | `layout` | Optional. "TILED_LAYOUT", "SCREENSHARE_LAYOUT", "HORIZONTAL_LAYOUT", "VERTICAL_LAYOUT" or "Keep" (the default). |
+| `moderatorSendLive` | `moderator_send_live` | Optional. Whether moderators can send guests live: "On", "Off" or "Keep" (the default). |
+| `browserSourceAudio` | `browser_source_audio` | Optional. Whether the browser sources play audio: "On", "Off" or "Keep" (the default). |
+| `regenerateBrowserSources` | `regenerate_browser_sources` | Optional. true makes new browser source links; the old ones stop working. Leave it out for false. |
 
 **Gives back:** Nothing.
 
@@ -2617,18 +2619,18 @@ var answer = await Cb.Call("twitch.updateGuestStarSettings", new { slotCount = 4
 
 
 ```python
-answer = cb.call("twitch.updateGuestStarSettings", slotCount=4, layout="TILED_LAYOUT")
+answer = cb.twitch_update_guest_star_settings(slot_count=4, layout="TILED_LAYOUT")
 ```
 
 ## twitch.updateGuestStarSlot
 
 Moves a Twitch Guest Star guest from one slot to another. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `slot` | Optional. The slot the guest is in now, like "1". Leave it out for 1. |
-| `toSlot` | Optional. The slot to move them to, like "3". Leave it out for 1. |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `slot` | `slot` | Optional. The slot the guest is in now, like "1". Leave it out for 1. |
+| `toSlot` | `to_slot` | Optional. The slot to move them to, like "3". Leave it out for 1. |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** Nothing.
 
@@ -2643,21 +2645,21 @@ var answer = await Cb.Call("twitch.updateGuestStarSlot", new { slot = "1", toSlo
 
 
 ```python
-answer = cb.call("twitch.updateGuestStarSlot", slot="1", toSlot="3")
+answer = cb.twitch_update_guest_star_slot(slot="1", to_slot="3")
 ```
 
 ## twitch.updateGuestStarSlotSettings
 
 Changes audio, video, live state or volume of one Twitch Guest Star slot. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `slot` | Optional. The slot number, from 1 up to the number of slots, like "2". Leave it out for 1. |
-| `audio` | Optional. The guest's audio: "On", "Off" or "Keep" (the default, leaves it as it is). |
-| `video` | Optional. The guest's video: "On", "Off" or "Keep" (the default, leaves it as it is). |
-| `live` | Optional. Whether the guest is live on stream: "On", "Off" or "Keep" (the default, leaves it as it is). |
-| `volume` | Optional. Volume from 0 to 100. Leave it out (or -1) to keep it. |
-| `sessionId` | Optional. The Guest Star session id. Leave it out for the session running now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `slot` | `slot` | Optional. The slot number, from 1 up to the number of slots, like "2". Leave it out for 1. |
+| `audio` | `audio` | Optional. The guest's audio: "On", "Off" or "Keep" (the default, leaves it as it is). |
+| `video` | `video` | Optional. The guest's video: "On", "Off" or "Keep" (the default, leaves it as it is). |
+| `live` | `live` | Optional. Whether the guest is live on stream: "On", "Off" or "Keep" (the default, leaves it as it is). |
+| `volume` | `volume` | Optional. Volume from 0 to 100. Leave it out (or -1) to keep it. |
+| `sessionId` | `session_id` | Optional. The Guest Star session id. Leave it out for the session running now. |
 
 **Gives back:** Nothing.
 
@@ -2672,17 +2674,17 @@ var answer = await Cb.Call("twitch.updateGuestStarSlotSettings", new { slot = "2
 
 
 ```python
-answer = cb.call("twitch.updateGuestStarSlotSettings", slot="2", audio="Off")
+answer = cb.twitch_update_guest_star_slot_settings(slot="2", audio="Off")
 ```
 
 ## twitch.updatePinnedDuration
 
 Changes how long the pinned message stays pinned, counting from now. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `messageId` | Optional. The id of the pinned message. Leave it out for the message pinned now. |
-| `duration` | Optional. Seconds from now (30 to 1800). 0 keeps it until the stream ends. Leave it out for 60. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `messageId` | `message_id` | Optional. The id of the pinned message. Leave it out for the message pinned now. |
+| `duration` | `duration` | Optional. Seconds from now (30 to 1800). 0 keeps it until the stream ends. Leave it out for 60. |
 
 **Gives back:** Nothing.
 
@@ -2697,18 +2699,18 @@ var answer = await Cb.Call("twitch.updatePinnedDuration", new { duration = 300 }
 
 
 ```python
-answer = cb.call("twitch.updatePinnedDuration", duration=300)
+answer = cb.twitch_update_pinned_duration(duration=300)
 ```
 
 ## twitch.updateRedemption
 
 Marks a channel point redemption as done, or cancels it and gives the points back. Only works for rewards Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `rewardId` | Optional. The reward id. Leave it out for %rewardId% of the redemption trigger. |
-| `redemptionId` | Optional. The redemption id. Leave it out for %redemptionId% of the redemption trigger. |
-| `status` | Optional. "Fulfil" (the default) marks it done; "Cancel" refunds the points. Capital letters do not matter. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `rewardId` | `reward_id` | Optional. The reward id. Leave it out for %rewardId% of the redemption trigger. |
+| `redemptionId` | `redemption_id` | Optional. The redemption id. Leave it out for %redemptionId% of the redemption trigger. |
+| `status` | `status` | Optional. "Fulfil" (the default) marks it done; "Cancel" refunds the points. Capital letters do not matter. |
 
 **Gives back:** Nothing.
 
@@ -2723,20 +2725,20 @@ var answer = await Cb.Call("twitch.updateRedemption", new { status = "Cancel" })
 
 
 ```python
-answer = cb.call("twitch.updateRedemption", status="Cancel")
+answer = cb.twitch_update_redemption(status="Cancel")
 ```
 
 ## twitch.updateReward
 
 Changes the name, text and price of a channel point reward in one go. Empty values stay as they are. Twitch only lets Cuebot change rewards that Cuebot made. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
-| `title` | Optional. The new name. Leave it empty to keep it. |
-| `prompt` | Optional. The new text. Leave it empty to keep it. |
-| `cost` | Optional. A number. With "Set" it becomes the new price; with the other operators it changes the current price (never below 1). |
-| `operator` | Optional. "Set" (the default), "Add", "Subtract", "Multiply" or "Divide". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `reward` | `reward` | Optional. The reward's title or id, like "Hydrate". Leave it out for the reward that was just redeemed. |
+| `title` | `title` | Optional. The new name. Leave it empty to keep it. |
+| `prompt` | `prompt` | Optional. The new text. Leave it empty to keep it. |
+| `cost` | `cost` | Optional. A number. With "Set" it becomes the new price; with the other operators it changes the current price (never below 1). |
+| `operator` | `operator` | Optional. "Set" (the default), "Add", "Subtract", "Multiply" or "Divide". |
 
 **Gives back:** An object with rewardCost (the price now).
 
@@ -2751,18 +2753,18 @@ var answer = await Cb.Call("twitch.updateReward", new Dictionary<string, object?
 
 
 ```python
-answer = cb.call("twitch.updateReward", reward="Hydrate!", cost=100, operator="Add")
+answer = cb.twitch_update_reward(reward="Hydrate!", cost=100, operator="Add")
 ```
 
 ## twitch.updateStreamInfo
 
 Changes the title, category and tags of your Twitch stream in one go. Anything you leave empty stays as it is. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | Optional. The new title. Leave it empty to keep it. |
-| `game` | Optional. The new category or game name, like "Minecraft". Leave it empty to keep it. |
-| `tags` | Optional. New tags as text, separated by commas, like "English, Chill". Leave it empty to keep them. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | Optional. The new title. Leave it empty to keep it. |
+| `game` | `game` | Optional. The new category or game name, like "Minecraft". Leave it empty to keep it. |
+| `tags` | `tags` | Optional. New tags as text, separated by commas, like "English, Chill". Leave it empty to keep them. |
 
 **Gives back:** Nothing.
 
@@ -2777,17 +2779,17 @@ var answer = await Cb.Call("twitch.updateStreamInfo", new { title = "Building a 
 
 
 ```python
-answer = cb.call("twitch.updateStreamInfo", title="Building a castle", game="Minecraft")
+answer = cb.twitch_update_stream_info(title="Building a castle", game="Minecraft")
 ```
 
 ## twitch.warn
 
 Sends a viewer an official Twitch warning. Fails when Twitch is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
-| `reason` | The warning text they will see, like "Please keep it friendly". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. A Twitch login name (a leading @ is fine) or "id:12345". Leave it out for the user who triggered the action. |
+| `reason` | `reason` | The warning text they will see, like "Please keep it friendly". |
 
 **Gives back:** An object with warnedUser (display name), warnedUserName (login), warnedUserId, warnedUserType ("twitch") and warnedResult (true).
 
@@ -2802,5 +2804,5 @@ var answer = await Cb.Call("twitch.warn", new { user = "coolviewer42", reason = 
 
 
 ```python
-answer = cb.call("twitch.warn", user="coolviewer42", reason="Please keep it friendly")
+answer = cb.twitch_warn(user="coolviewer42", reason="Please keep it friendly")
 ```

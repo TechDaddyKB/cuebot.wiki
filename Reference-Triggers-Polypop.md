@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/polypop/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Message from PolyPop
 
 Runs when PolyPop sends Cuebot a message through its WebSocket plugin, for example when a button or trigger in PolyPop is pressed.

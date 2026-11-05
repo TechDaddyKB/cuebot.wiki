@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/meldstudio/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## meldstudio.connect
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("meldstudio.connect");
 
 
 ```python
-answer = cb.call("meldstudio.connect")
+answer = cb.meldstudio_connect()
 ```
 
 ## meldstudio.disconnect
@@ -41,7 +43,7 @@ var answer = await Cb.Call("meldstudio.disconnect");
 
 
 ```python
-answer = cb.call("meldstudio.disconnect")
+answer = cb.meldstudio_disconnect()
 ```
 
 ## meldstudio.getScenes
@@ -61,7 +63,7 @@ var answer = await Cb.Call("meldstudio.getScenes");
 
 
 ```python
-answer = cb.call("meldstudio.getScenes")
+answer = cb.meldstudio_get_scenes()
 ```
 
 ## meldstudio.getSession
@@ -81,7 +83,7 @@ var answer = await Cb.Call("meldstudio.getSession");
 
 
 ```python
-answer = cb.call("meldstudio.getSession")
+answer = cb.meldstudio_get_session()
 ```
 
 ## meldstudio.getStatus
@@ -101,17 +103,17 @@ var answer = await Cb.Call("meldstudio.getStatus");
 
 
 ```python
-answer = cb.call("meldstudio.getStatus")
+answer = cb.meldstudio_get_status()
 ```
 
 ## meldstudio.hideLayer
 
 Hides a layer in Meld Studio. Fails with an error when no layer matches.
 
-| Value | What to put in |
-| --- | --- |
-| `layer` | The layer's name, like "Webcam", or its id. |
-| `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first, then all scenes. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `layer` | `layer` | The layer's name, like "Webcam", or its id. |
+| `scene` | `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first, then all scenes. |
 
 **Gives back:** false (the layer is hidden now).
 
@@ -126,17 +128,17 @@ var answer = await Cb.Call("meldstudio.hideLayer", new { layer = "Webcam" });
 
 
 ```python
-answer = cb.call("meldstudio.hideLayer", layer="Webcam")
+answer = cb.meldstudio_hide_layer(layer="Webcam")
 ```
 
 ## meldstudio.invoke
 
 Calls any of Meld Studio's own functions by name. For advanced users. Fails with an error when this Meld Studio version does not have it.
 
-| Value | What to put in |
-| --- | --- |
-| `method` | The Meld function name, like "setStagedScene". Needed. |
-| `args` | Optional. A list of values to pass to it, like ["<scene id>"]. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `method` | `method` | The Meld function name, like "setStagedScene". Needed. |
+| `args` | `args` | Optional. A list of values to pass to it, like ["<scene id>"]. |
 
 **Gives back:** Meld Studio's answer, or null when it gives none.
 
@@ -151,7 +153,7 @@ var answer = await Cb.Call("meldstudio.invoke", new { method = "showStagedScene"
 
 
 ```python
-answer = cb.call("meldstudio.invoke", method="showStagedScene")
+answer = cb.meldstudio_invoke(method="showStagedScene")
 ```
 
 ## meldstudio.isConnected
@@ -171,16 +173,16 @@ var answer = await Cb.Call("meldstudio.isConnected");
 
 
 ```python
-answer = cb.call("meldstudio.isConnected")
+answer = cb.meldstudio_is_connected()
 ```
 
 ## meldstudio.recording
 
 Starts or stops recording in Meld Studio. Fails with an error when Meld Studio is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "Start", "Stop" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "Start", "Stop" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** true when recording now, false when not.
 
@@ -195,16 +197,16 @@ var answer = await Cb.Call("meldstudio.recording", new { state = "Start" });
 
 
 ```python
-answer = cb.call("meldstudio.recording", state="Start")
+answer = cb.meldstudio_recording(state="Start")
 ```
 
 ## meldstudio.screenshot
 
 Takes a screenshot in Meld Studio.
 
-| Value | What to put in |
-| --- | --- |
-| `vertical` | Optional. true takes it of the vertical (phone) canvas. Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `vertical` | `vertical` | Optional. true takes it of the vertical (phone) canvas. Default false. |
 
 **Gives back:** true when done.
 
@@ -219,16 +221,16 @@ var answer = await Cb.Call("meldstudio.screenshot");
 
 
 ```python
-answer = cb.call("meldstudio.screenshot")
+answer = cb.meldstudio_screenshot()
 ```
 
 ## meldstudio.sendCommand
 
 Runs one of Meld Studio's own commands, like saving a clip or showing the replay.
 
-| Value | What to put in |
-| --- | --- |
-| `command` | The Meld command name, like "meld.recordClip" or "meld.replay.show". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `command` | `command` | The Meld command name, like "meld.recordClip" or "meld.replay.show". |
 
 **Gives back:** true when done.
 
@@ -243,19 +245,19 @@ var answer = await Cb.Call("meldstudio.sendCommand", new { command = "meld.recor
 
 
 ```python
-answer = cb.call("meldstudio.sendCommand", command="meld.recordClip")
+answer = cb.meldstudio_send_command(command="meld.recordClip")
 ```
 
 ## meldstudio.setEffectEnabled
 
 Turns an effect on a Meld Studio layer on or off, like a blur or colour filter. Fails with an error when the layer or effect is not found.
 
-| Value | What to put in |
-| --- | --- |
-| `layer` | The layer's name, like "Webcam", or its id. |
-| `effect` | The effect's name, like "Blur", or its id. |
-| `state` | Optional. "Enabled", "Disabled" or "Toggle" (switch). Default "Toggle". |
-| `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `layer` | `layer` | The layer's name, like "Webcam", or its id. |
+| `effect` | `effect` | The effect's name, like "Blur", or its id. |
+| `state` | `state` | Optional. "Enabled", "Disabled" or "Toggle" (switch). Default "Toggle". |
+| `scene` | `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first. |
 
 **Gives back:** true when the effect is on now, false when off.
 
@@ -270,18 +272,18 @@ var answer = await Cb.Call("meldstudio.setEffectEnabled", new { layer = "Webcam"
 
 
 ```python
-answer = cb.call("meldstudio.setEffectEnabled", layer="Webcam", effect="Blur", state="Enabled")
+answer = cb.meldstudio_set_effect_enabled(layer="Webcam", effect="Blur", state="Enabled")
 ```
 
 ## meldstudio.setLayerVisibility
 
 Shows, hides or flips a layer in Meld Studio. Fails with an error when no layer matches.
 
-| Value | What to put in |
-| --- | --- |
-| `layer` | The layer's name, like "Webcam", or its id. |
-| `state` | Optional. "Visible", "Hidden" or "Toggle" (switch). Default "Toggle". |
-| `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first, then all scenes. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `layer` | `layer` | The layer's name, like "Webcam", or its id. |
+| `state` | `state` | Optional. "Visible", "Hidden" or "Toggle" (switch). Default "Toggle". |
+| `scene` | `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first, then all scenes. |
 
 **Gives back:** true when the layer is visible now, false when hidden.
 
@@ -296,17 +298,17 @@ var answer = await Cb.Call("meldstudio.setLayerVisibility", new { layer = "Webca
 
 
 ```python
-answer = cb.call("meldstudio.setLayerVisibility", layer="Webcam", state="Hidden")
+answer = cb.meldstudio_set_layer_visibility(layer="Webcam", state="Hidden")
 ```
 
 ## meldstudio.setTrackGain
 
 Changes the volume (gain) of an audio track in Meld Studio. Fails with an error when no track matches.
 
-| Value | What to put in |
-| --- | --- |
-| `track` | The audio track's name, like "Music", or its id. |
-| `gain` | The volume as a number from 0 (silent) to 1 (full), like 0.5. It must be a number, not text. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `track` | `track` | The audio track's name, like "Music", or its id. |
+| `gain` | `gain` | The volume as a number from 0 (silent) to 1 (full), like 0.5. It must be a number, not text. |
 
 **Gives back:** true when done.
 
@@ -321,17 +323,17 @@ var answer = await Cb.Call("meldstudio.setTrackGain", new { track = "Music", gai
 
 
 ```python
-answer = cb.call("meldstudio.setTrackGain", track="Music", gain=0.5)
+answer = cb.meldstudio_set_track_gain(track="Music", gain=0.5)
 ```
 
 ## meldstudio.setTrackMuted
 
 Mutes or unmutes an audio track in Meld Studio. Fails with an error when no track matches.
 
-| Value | What to put in |
-| --- | --- |
-| `track` | The audio track's name, like "Microphone", or its id. |
-| `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `track` | `track` | The audio track's name, like "Microphone", or its id. |
+| `state` | `state` | Optional. "Muted", "NotMuted" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** true when the track is muted now, false when not.
 
@@ -346,17 +348,17 @@ var answer = await Cb.Call("meldstudio.setTrackMuted", new { track = "Microphone
 
 
 ```python
-answer = cb.call("meldstudio.setTrackMuted", track="Microphone", state="Muted")
+answer = cb.meldstudio_set_track_muted(track="Microphone", state="Muted")
 ```
 
 ## meldstudio.showLayer
 
 Makes a layer in Meld Studio visible. Fails with an error when no layer matches.
 
-| Value | What to put in |
-| --- | --- |
-| `layer` | The layer's name, like "Webcam", or its id. |
-| `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first, then all scenes. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `layer` | `layer` | The layer's name, like "Webcam", or its id. |
+| `scene` | `scene` | Optional. The scene the layer is in. Leave it out to search the current scene first, then all scenes. |
 
 **Gives back:** true (the layer is visible now).
 
@@ -371,16 +373,16 @@ var answer = await Cb.Call("meldstudio.showLayer", new { layer = "Webcam" });
 
 
 ```python
-answer = cb.call("meldstudio.showLayer", layer="Webcam")
+answer = cb.meldstudio_show_layer(layer="Webcam")
 ```
 
 ## meldstudio.showScene
 
 Switches Meld Studio to another scene. Fails with an error when no scene matches or Meld Studio is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `scene` | The scene's name as Meld Studio shows it, like "Gameplay", or its id. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `scene` | `scene` | The scene's name as Meld Studio shows it, like "Gameplay", or its id. |
 
 **Gives back:** The name of the scene that is now showing.
 
@@ -395,16 +397,16 @@ var answer = await Cb.Call("meldstudio.showScene", new { scene = "Gameplay" });
 
 
 ```python
-answer = cb.call("meldstudio.showScene", scene="Gameplay")
+answer = cb.meldstudio_show_scene(scene="Gameplay")
 ```
 
 ## meldstudio.showSceneByName
 
 Switches Meld Studio to another scene. Works just like meldstudio.showScene.
 
-| Value | What to put in |
-| --- | --- |
-| `sceneName` | The scene's name as Meld Studio shows it, like "Gameplay". An id works too. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `sceneName` | `scene_name` | The scene's name as Meld Studio shows it, like "Gameplay". An id works too. |
 
 **Gives back:** The name of the scene that is now showing.
 
@@ -419,16 +421,16 @@ var answer = await Cb.Call("meldstudio.showSceneByName", new { sceneName = "Game
 
 
 ```python
-answer = cb.call("meldstudio.showSceneByName", sceneName="Gameplay")
+answer = cb.meldstudio_show_scene_by_name(scene_name="Gameplay")
 ```
 
 ## meldstudio.streaming
 
 Goes live or stops streaming in Meld Studio. Fails with an error when Meld Studio is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `state` | Optional. "Start", "Stop" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `state` | `state` | Optional. "Start", "Stop" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** true when streaming now, false when not.
 
@@ -443,5 +445,5 @@ var answer = await Cb.Call("meldstudio.streaming", new { state = "Stop" });
 
 
 ```python
-answer = cb.call("meldstudio.streaming", state="Stop")
+answer = cb.meldstudio_streaming(state="Stop")
 ```

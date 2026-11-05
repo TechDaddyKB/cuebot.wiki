@@ -2,15 +2,17 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/tits/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## tits.activateTrigger
 
 Runs one of the triggers you set up in T.I.T.S., by its id or name. Fails with an error when T.I.T.S. is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `trigger` | The trigger's id or name, like "Rain". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `trigger` | `trigger` | The trigger's id or name, like "Rain". |
 
 **Gives back:** true when T.I.T.S. accepted it.
 
@@ -25,16 +27,16 @@ var answer = await Cb.Call("tits.activateTrigger", new { trigger = "Rain" });
 
 
 ```python
-answer = cb.call("tits.activateTrigger", trigger="Rain")
+answer = cb.tits_activate_trigger(trigger="Rain")
 ```
 
 ## tits.activateTriggerByName
 
 Runs one of the triggers you set up in T.I.T.S., by its name. Fails with an error when T.I.T.S. is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `triggerName` | The trigger's name as T.I.T.S. shows it, like "Rain". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `triggerName` | `trigger_name` | The trigger's name as T.I.T.S. shows it, like "Rain". |
 
 **Gives back:** true when T.I.T.S. accepted it.
 
@@ -49,7 +51,7 @@ var answer = await Cb.Call("tits.activateTriggerByName", new { triggerName = "Ra
 
 
 ```python
-answer = cb.call("tits.activateTriggerByName", triggerName="Rain")
+answer = cb.tits_activate_trigger_by_name(trigger_name="Rain")
 ```
 
 ## tits.connect
@@ -69,7 +71,7 @@ var answer = await Cb.Call("tits.connect");
 
 
 ```python
-answer = cb.call("tits.connect")
+answer = cb.tits_connect()
 ```
 
 ## tits.disconnect
@@ -89,7 +91,7 @@ var answer = await Cb.Call("tits.disconnect");
 
 
 ```python
-answer = cb.call("tits.disconnect")
+answer = cb.tits_disconnect()
 ```
 
 ## tits.getItems
@@ -109,7 +111,7 @@ var answer = await Cb.Call("tits.getItems");
 
 
 ```python
-answer = cb.call("tits.getItems")
+answer = cb.tits_get_items()
 ```
 
 ## tits.getTriggers
@@ -129,7 +131,7 @@ var answer = await Cb.Call("tits.getTriggers");
 
 
 ```python
-answer = cb.call("tits.getTriggers")
+answer = cb.tits_get_triggers()
 ```
 
 ## tits.isConnected
@@ -149,18 +151,18 @@ var answer = await Cb.Call("tits.isConnected");
 
 
 ```python
-answer = cb.call("tits.isConnected")
+answer = cb.tits_is_connected()
 ```
 
 ## tits.throwItemByName
 
 Throws an item at your model in T.I.T.S. Fails with an error when T.I.T.S. has no item with that name or is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `itemName` | The item's name as T.I.T.S. shows it, like "Tomato". An id works too. |
-| `delay` | Optional. Seconds between throws when throwing more than one. Default 0.05. |
-| `amount` | Optional. How many to throw, 1 or more. Default 1. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `itemName` | `item_name` | The item's name as T.I.T.S. shows it, like "Tomato". An id works too. |
+| `delay` | `delay` | Optional. Seconds between throws when throwing more than one. Default 0.05. |
+| `amount` | `amount` | Optional. How many to throw, 1 or more. Default 1. |
 
 **Gives back:** true when something was thrown.
 
@@ -175,18 +177,18 @@ var answer = await Cb.Call("tits.throwItemByName", new { itemName = "Tomato", am
 
 
 ```python
-answer = cb.call("tits.throwItemByName", itemName="Tomato", amount=5)
+answer = cb.tits_throw_item_by_name(item_name="Tomato", amount=5)
 ```
 
 ## tits.throwItems
 
 Throws items at your model in T.I.T.S., picked at random from your list. Fails with an error when one of the items is unknown.
 
-| Value | What to put in |
-| --- | --- |
-| `items` | The items to pick from, by name or id: a list like ["Tomato", "Pillow"], or text split with commas. |
-| `delay` | Optional. Seconds between throws. Default 0.05. |
-| `amount` | Optional. How many to throw, 1 or more. Default 1. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `items` | `items` | The items to pick from, by name or id: a list like ["Tomato", "Pillow"], or text split with commas. |
+| `delay` | `delay` | Optional. Seconds between throws. Default 0.05. |
+| `amount` | `amount` | Optional. How many to throw, 1 or more. Default 1. |
 
 **Gives back:** How many items were thrown.
 
@@ -201,5 +203,5 @@ var answer = await Cb.Call("tits.throwItems", new { items = new[] { "Tomato", "P
 
 
 ```python
-answer = cb.call("tits.throwItems", items=["Tomato", "Pillow"], amount=10)
+answer = cb.tits_throw_items(items=["Tomato", "Pillow"], amount=10)
 ```

@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/system/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Clipboard changed
 
 Runs when the text you copied (Ctrl+C) changes. You must switch on "Watch clipboard" on the Hotkeys page first, or it never runs.

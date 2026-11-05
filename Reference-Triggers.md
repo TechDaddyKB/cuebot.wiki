@@ -4,6 +4,8 @@
 
 A **trigger** is the "when" of an action: *when* someone follows, *when* a scene changes, *when* you press a key. Add one or more triggers to an action and it runs every time one of them happens.
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 | Area | How many |
 | --- | --- |
 | [Animaze](Reference-Triggers-Animaze) | 3 |

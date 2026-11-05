@@ -2,16 +2,18 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/youtube/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## youtube.addModerator
 
 Makes a viewer a moderator of your live YouTube chat. Fails when YouTube is not connected or you are not live.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
-| `broadcastId` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
+| `broadcastId` | `broadcast_id` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
 
 **Gives back:** Nothing.
 
@@ -26,17 +28,17 @@ var answer = await Cb.Call("youtube.addModerator", new { user = "@CoolViewer42" 
 
 
 ```python
-answer = cb.call("youtube.addModerator", user="@CoolViewer42")
+answer = cb.youtube_add_moderator(user="@CoolViewer42")
 ```
 
 ## youtube.addTags
 
 Adds tags to your YouTube broadcast. Tags it already has are kept, and doubles are skipped.
 
-| Value | What to put in |
-| --- | --- |
-| `tags` | The tags to add, as a list like ["gaming", "chill"] or as text with commas, like "gaming, chill". |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `tags` | `tags` | The tags to add, as a list like ["gaming", "chill"] or as text with commas, like "gaming, chill". |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** The full list of tags the video has now.
 
@@ -51,17 +53,17 @@ var answer = await Cb.Call("youtube.addTags", new { tags = new[] { "gaming", "ch
 
 
 ```python
-answer = cb.call("youtube.addTags", tags=["gaming", "chill"])
+answer = cb.youtube_add_tags(tags=["gaming", "chill"])
 ```
 
 ## youtube.banUser
 
 Bans a viewer from your live YouTube chat for good. Fails when YouTube is not connected or you are not live.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
-| `broadcastId` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
+| `broadcastId` | `broadcast_id` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
 
 **Gives back:** Nothing.
 
@@ -76,16 +78,16 @@ var answer = await Cb.Call("youtube.banUser", new { user = "@CoolViewer42" });
 
 
 ```python
-answer = cb.call("youtube.banUser", user="@CoolViewer42")
+answer = cb.youtube_ban_user(user="@CoolViewer42")
 ```
 
 ## youtube.clearTags
 
 Removes every tag from your YouTube broadcast.
 
-| Value | What to put in |
-| --- | --- |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** The list of tags the video has now (empty).
 
@@ -100,18 +102,18 @@ var answer = await Cb.Call("youtube.clearTags");
 
 
 ```python
-answer = cb.call("youtube.clearTags")
+answer = cb.youtube_clear_tags()
 ```
 
 ## youtube.createPoll
 
 Starts a poll in your live YouTube chat. It needs a question and 2 to 4 options.
 
-| Value | What to put in |
-| --- | --- |
-| `question` | The question, like "Which game next?" |
-| `options` | The answers, as a list like ["Minecraft", "Fortnite"] or as text with commas. |
-| `broadcastId` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `question` | `question` | The question, like "Which game next?" |
+| `options` | `options` | The answers, as a list like ["Minecraft", "Fortnite"] or as text with commas. |
+| `broadcastId` | `broadcast_id` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
 
 **Gives back:** The id of the poll message. You can give it to youtube.endPoll.
 
@@ -126,16 +128,16 @@ var answer = await Cb.Call("youtube.createPoll", new { question = "Which game ne
 
 
 ```python
-answer = cb.call("youtube.createPoll", question="Which game next?", options=["Minecraft", "Fortnite", "Tetris"])
+answer = cb.youtube_create_poll(question="Which game next?", options=["Minecraft", "Fortnite", "Tetris"])
 ```
 
 ## youtube.deleteMessage
 
 Deletes one message from your YouTube chat. Fails when YouTube is not connected or the id is empty.
 
-| Value | What to put in |
-| --- | --- |
-| `messageId` | The id of the chat message, like the %messageId% of a chat trigger. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `messageId` | `message_id` | The id of the chat message, like the %messageId% of a chat trigger. |
 
 **Gives back:** Nothing.
 
@@ -150,16 +152,16 @@ var answer = await Cb.Call("youtube.deleteMessage", new { messageId = "LCC.abc12
 
 
 ```python
-answer = cb.call("youtube.deleteMessage", messageId="LCC.abc123")
+answer = cb.youtube_delete_message(message_id="LCC.abc123")
 ```
 
 ## youtube.endPoll
 
 Ends a YouTube chat poll. Fails when there is no active poll.
 
-| Value | What to put in |
-| --- | --- |
-| `pollMessageId` | Optional. The poll id from youtube.createPoll. Leave it out for the poll Cuebot started last. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `pollMessageId` | `poll_message_id` | Optional. The poll id from youtube.createPoll. Leave it out for the poll Cuebot started last. |
 
 **Gives back:** Nothing.
 
@@ -174,7 +176,7 @@ var answer = await Cb.Call("youtube.endPoll");
 
 
 ```python
-answer = cb.call("youtube.endPoll")
+answer = cb.youtube_end_poll()
 ```
 
 ## youtube.getBot
@@ -194,7 +196,7 @@ var answer = await Cb.Call("youtube.getBot");
 
 
 ```python
-answer = cb.call("youtube.getBot")
+answer = cb.youtube_get_bot()
 ```
 
 ## youtube.getBroadcaster
@@ -214,16 +216,16 @@ var answer = await Cb.Call("youtube.getBroadcaster");
 
 
 ```python
-answer = cb.call("youtube.getBroadcaster")
+answer = cb.youtube_get_broadcaster()
 ```
 
 ## youtube.getChannelInfo
 
 Looks up a YouTube channel. Fails when you are not signed in or the channel cannot be found.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
 
 **Gives back:** An object with id, title, description, customUrl, url, profileImageUrl, subscriberCount, subscriberCountHidden, videoCount, viewCount and createdAt.
 
@@ -238,7 +240,7 @@ var answer = await Cb.Call("youtube.getChannelInfo", new { user = "@CoolStreamer
 
 
 ```python
-answer = cb.call("youtube.getChannelInfo", user="@CoolStreamer")
+answer = cb.youtube_get_channel_info(user="@CoolStreamer")
 ```
 
 ## youtube.getLatestMonitoredBroadcast
@@ -258,7 +260,7 @@ var answer = await Cb.Call("youtube.getLatestMonitoredBroadcast");
 
 
 ```python
-answer = cb.call("youtube.getLatestMonitoredBroadcast")
+answer = cb.youtube_get_latest_monitored_broadcast()
 ```
 
 ## youtube.getMonitoredBroadcasts
@@ -278,7 +280,7 @@ var answer = await Cb.Call("youtube.getMonitoredBroadcasts");
 
 
 ```python
-answer = cb.call("youtube.getMonitoredBroadcasts")
+answer = cb.youtube_get_monitored_broadcasts()
 ```
 
 ## youtube.getQuota
@@ -298,16 +300,16 @@ var answer = await Cb.Call("youtube.getQuota");
 
 
 ```python
-answer = cb.call("youtube.getQuota")
+answer = cb.youtube_get_quota()
 ```
 
 ## youtube.getVideoInfo
 
 Looks up a YouTube video, with live numbers like viewers and likes. Fails when you are not signed in or the video cannot be found.
 
-| Value | What to put in |
-| --- | --- |
-| `videoId` | Optional. The video id, like "dQw4w9WgXcQ". Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `videoId` | `video_id` | Optional. The video id, like "dQw4w9WgXcQ". Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** An object with id, title, description, url, channelId, channelTitle, categoryId, tags, privacy, liveStatus, thumbnail, concurrentViewers, viewCount, likeCount, commentCount, actualStart and actualEnd.
 
@@ -322,17 +324,17 @@ var answer = await Cb.Call("youtube.getVideoInfo");
 
 
 ```python
-answer = cb.call("youtube.getVideoInfo")
+answer = cb.youtube_get_video_info()
 ```
 
 ## youtube.removeModerator
 
 Takes moderator away from a viewer in your live YouTube chat. Fails when they are not a moderator.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
-| `broadcastId` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
+| `broadcastId` | `broadcast_id` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
 
 **Gives back:** Nothing.
 
@@ -347,17 +349,17 @@ var answer = await Cb.Call("youtube.removeModerator", new { user = "@CoolViewer4
 
 
 ```python
-answer = cb.call("youtube.removeModerator", user="@CoolViewer42")
+answer = cb.youtube_remove_moderator(user="@CoolViewer42")
 ```
 
 ## youtube.removeTags
 
 Removes some tags from your YouTube broadcast. Upper or lower case does not matter.
 
-| Value | What to put in |
-| --- | --- |
-| `tags` | The tags to remove, as a list like ["chill"] or as text with commas. |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `tags` | `tags` | The tags to remove, as a list like ["chill"] or as text with commas. |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** The full list of tags the video has now.
 
@@ -372,19 +374,19 @@ var answer = await Cb.Call("youtube.removeTags", new { tags = new[] { "chill" } 
 
 
 ```python
-answer = cb.call("youtube.removeTags", tags=["chill"])
+answer = cb.youtube_remove_tags(tags=["chill"])
 ```
 
 ## youtube.sendMessage
 
 Sends a message in your live YouTube chat. Text over 200 characters is split. Fails when YouTube is not connected or you are not live.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to say, like "Welcome to the stream!" |
-| `useBot` | Optional. true sends it with your bot account. Leave it out to send as yourself. |
-| `fallback` | Optional. With useBot, true (the default) sends as yourself when the bot is not signed in or fails; false makes it fail instead. |
-| `broadcastId` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to say, like "Welcome to the stream!" |
+| `useBot` | `use_bot` | Optional. true sends it with your bot account. Leave it out to send as yourself. |
+| `fallback` | `fallback` | Optional. With useBot, true (the default) sends as yourself when the bot is not signed in or fails; false makes it fail instead. |
+| `broadcastId` | `broadcast_id` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
 
 **Gives back:** Nothing.
 
@@ -399,18 +401,18 @@ var answer = await Cb.Call("youtube.sendMessage", new { message = "Welcome to th
 
 
 ```python
-answer = cb.call("youtube.sendMessage", message="Welcome to the stream!")
+answer = cb.youtube_send_message(message="Welcome to the stream!")
 ```
 
 ## youtube.sendMessageToLatestMonitored
 
 Sends a message in the chat of your newest live YouTube broadcast. Text over 200 characters is split. Fails when you are not live.
 
-| Value | What to put in |
-| --- | --- |
-| `message` | What to say, like "Welcome to the stream!" |
-| `useBot` | Optional. true sends it with your bot account. Leave it out to send as yourself. |
-| `fallback` | Optional. With useBot, true (the default) sends as yourself when the bot is not signed in or fails; false makes it fail instead. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `message` | `message` | What to say, like "Welcome to the stream!" |
+| `useBot` | `use_bot` | Optional. true sends it with your bot account. Leave it out to send as yourself. |
+| `fallback` | `fallback` | Optional. With useBot, true (the default) sends as yourself when the bot is not signed in or fails; false makes it fail instead. |
 
 **Gives back:** Nothing.
 
@@ -425,17 +427,17 @@ var answer = await Cb.Call("youtube.sendMessageToLatestMonitored", new { message
 
 
 ```python
-answer = cb.call("youtube.sendMessageToLatestMonitored", message="Welcome to the stream!")
+answer = cb.youtube_send_message_to_latest_monitored(message="Welcome to the stream!")
 ```
 
 ## youtube.setCategory
 
 Changes the category of your YouTube broadcast. YouTube uses number ids for categories, like "20" for Gaming.
 
-| Value | What to put in |
-| --- | --- |
-| `categoryId` | The category id, like "20" (Gaming) or "22" (People & Blogs). |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `categoryId` | `category_id` | The category id, like "20" (Gaming) or "22" (People & Blogs). |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** Nothing.
 
@@ -450,17 +452,17 @@ var answer = await Cb.Call("youtube.setCategory", new { categoryId = "20" });
 
 
 ```python
-answer = cb.call("youtube.setCategory", categoryId="20")
+answer = cb.youtube_set_category(category_id="20")
 ```
 
 ## youtube.setDescription
 
 Changes the description of your YouTube broadcast.
 
-| Value | What to put in |
-| --- | --- |
-| `description` | The new description, like "Playing with chat tonight!" |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `description` | `description` | The new description, like "Playing with chat tonight!" |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** Nothing.
 
@@ -475,18 +477,18 @@ var answer = await Cb.Call("youtube.setDescription", new { description = "Playin
 
 
 ```python
-answer = cb.call("youtube.setDescription", description="Playing with chat tonight!")
+answer = cb.youtube_set_description(description="Playing with chat tonight!")
 ```
 
 ## youtube.setMetadata
 
 Changes the title, the description, or both, of your YouTube broadcast in one go. What you leave out stays as it is.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | Optional. The new title. Leave it out (or empty) to keep it. |
-| `description` | Optional. The new description. Leave it out to keep it. |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | Optional. The new title. Leave it out (or empty) to keep it. |
+| `description` | `description` | Optional. The new description. Leave it out to keep it. |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** Nothing.
 
@@ -501,17 +503,17 @@ var answer = await Cb.Call("youtube.setMetadata", new { title = "Chill games wit
 
 
 ```python
-answer = cb.call("youtube.setMetadata", title="Chill games with chat", description="Playing with chat tonight!")
+answer = cb.youtube_set_metadata(title="Chill games with chat", description="Playing with chat tonight!")
 ```
 
 ## youtube.setPrivacy
 
 Changes who can see your YouTube broadcast.
 
-| Value | What to put in |
-| --- | --- |
-| `privacy` | "public" (everyone), "unlisted" (only people with the link) or "private" (only you). |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `privacy` | `privacy` | "public" (everyone), "unlisted" (only people with the link) or "private" (only you). |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** Nothing.
 
@@ -526,17 +528,17 @@ var answer = await Cb.Call("youtube.setPrivacy", new { privacy = "unlisted" });
 
 
 ```python
-answer = cb.call("youtube.setPrivacy", privacy="unlisted")
+answer = cb.youtube_set_privacy(privacy="unlisted")
 ```
 
 ## youtube.setTitle
 
 Changes the title of your YouTube broadcast. Fails when you are not signed in or there is no live or upcoming broadcast.
 
-| Value | What to put in |
-| --- | --- |
-| `title` | The new title, like "Chill games with chat". |
-| `broadcastId` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `title` | `title` | The new title, like "Chill games with chat". |
+| `broadcastId` | `broadcast_id` | Optional. The video id of the broadcast to change. Leave it out for your live broadcast (or the next upcoming one). |
 
 **Gives back:** Nothing.
 
@@ -551,18 +553,18 @@ var answer = await Cb.Call("youtube.setTitle", new { title = "Chill games with c
 
 
 ```python
-answer = cb.call("youtube.setTitle", title="Chill games with chat")
+answer = cb.youtube_set_title(title="Chill games with chat")
 ```
 
 ## youtube.timeoutUser
 
 Times out a viewer in your live YouTube chat for some seconds. Fails when YouTube is not connected or you are not live.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
-| `duration` | Optional. How long, in seconds, like 300. Leave it out for 300 (5 minutes). |
-| `broadcastId` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
+| `duration` | `duration` | Optional. How long, in seconds, like 300. Leave it out for 300 (5 minutes). |
+| `broadcastId` | `broadcast_id` | Optional. The id of a monitored broadcast. Leave it out for your latest live broadcast. |
 
 **Gives back:** Nothing.
 
@@ -577,16 +579,16 @@ var answer = await Cb.Call("youtube.timeoutUser", new { user = "@CoolViewer42", 
 
 
 ```python
-answer = cb.call("youtube.timeoutUser", user="@CoolViewer42", duration=300)
+answer = cb.youtube_timeout_user(user="@CoolViewer42", duration=300)
 ```
 
 ## youtube.unbanUser
 
 Lifts a ban or timeout. YouTube only lets Cuebot undo bans it placed itself since it started; use YouTube Studio for older ones.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | The viewer: their channel id (starts with UC), their @handle, or the name of someone who chatted recently. |
 
 **Gives back:** Nothing. Fails when Cuebot did not ban this viewer in this session.
 
@@ -601,5 +603,5 @@ var answer = await Cb.Call("youtube.unbanUser", new { user = "@CoolViewer42" });
 
 
 ```python
-answer = cb.call("youtube.unbanUser", user="@CoolViewer42")
+answer = cb.youtube_unban_user(user="@CoolViewer42")
 ```

@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/mcp-tools/).*
 
+![Integrations > Servers, where the REST API and MCP server are turned on](https://techdaddykb.github.io/cuebot/assets/screens/page-servers.png)
+
 An AI app connected to Cuebot's **MCP server** can use these tools. You do not call them yourself: the AI picks them when you ask it for something, like "make a !hello command". See [AI tools](Assistant#using-your-own-ai-app-with-cuebot-mcp) for how to connect an AI app, and [Controlling Cuebot from other programs](Api#mcp-server-for-ai-apps) for the details.
 
 **Asks first** means the tool can delete or change something big, or send a message. While **Confirm destructive tools** is ticked on **Apps > Servers**, Cuebot asks you (or makes the AI ask) before it does it.
@@ -450,7 +452,7 @@ There are 118 tools.
 
 ## emulate_event
 
-**Send a sample event.** Send a sample platform event with a made-up viewer, e.g. a Twitch follow to test the alert box. target "overlays" (default) shows it on every overlay only; "everything" publishes it as a real event so matching actions run too (they may post to chat).
+**Send a sample event.** Send a sample platform event with a made-up viewer, e.g. a Twitch follow to test the alert box. target "overlays" (default) shows it on every overlay only; "everything" publishes it as a real event so matching actions run too (they may post to chat). Events sent to everything are marked isTest: shown as tests in the feed and never counted in top spenders, while subathon timers and goals still count them.
 
 | Input | Type | What it is |
 | --- | --- | --- |

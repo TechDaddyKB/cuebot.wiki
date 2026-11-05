@@ -2,17 +2,19 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/subathon/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## subathon.addTime
 
 Adds seconds to a subathon timer, or takes them away with a negative number.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
-| `seconds` | How many seconds, like 300. |
-| `useMultiplier` | Optional. true to use the timer's multiplier. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| `seconds` | `seconds` | How many seconds, like 300. |
+| `useMultiplier` | `use_multiplier` | Optional. true to use the timer's multiplier. |
 
 **Gives back:** The seconds really added (less when the longest length was reached).
 
@@ -27,16 +29,16 @@ var answer = await Cb.Call("subathon.addTime", new { timer = "Subathon", seconds
 
 
 ```python
-answer = cb.call("subathon.addTime", timer="Subathon", seconds=300)
+answer = cb.subathon_add_time(timer="Subathon", seconds=300)
 ```
 
 ## subathon.get
 
 Gives you a subathon timer: its time left, state and settings.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
 
 **Gives back:** An object with id, name, state (Stopped, Running, Paused or Ended), remainingSeconds, elapsedSeconds, addedSeconds, multiplier, initialSeconds, maxSeconds and values, or null when there is no such timer.
 
@@ -51,7 +53,7 @@ var answer = await Cb.Call("subathon.get", new { timer = "Subathon" });
 
 
 ```python
-answer = cb.call("subathon.get", timer="Subathon")
+answer = cb.subathon_get(timer="Subathon")
 ```
 
 ## subathon.list
@@ -71,16 +73,16 @@ var answer = await Cb.Call("subathon.list");
 
 
 ```python
-answer = cb.call("subathon.list")
+answer = cb.subathon_list()
 ```
 
 ## subathon.pause
 
 Pauses a running subathon timer.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
 
 **Gives back:** true.
 
@@ -95,16 +97,16 @@ var answer = await Cb.Call("subathon.pause");
 
 
 ```python
-answer = cb.call("subathon.pause")
+answer = cb.subathon_pause()
 ```
 
 ## subathon.reset
 
 Stops a subathon timer and puts back its starting length.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
 
 **Gives back:** true.
 
@@ -119,16 +121,16 @@ var answer = await Cb.Call("subathon.reset");
 
 
 ```python
-answer = cb.call("subathon.reset")
+answer = cb.subathon_reset()
 ```
 
 ## subathon.resume
 
 Carries on with a paused subathon timer.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
 
 **Gives back:** true.
 
@@ -143,17 +145,17 @@ var answer = await Cb.Call("subathon.resume");
 
 
 ```python
-answer = cb.call("subathon.resume")
+answer = cb.subathon_resume()
 ```
 
 ## subathon.setMultiplier
 
 Changes how much event time counts, like 2 for happy hour. Time already added does not change.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
-| `multiplier` | 2 = double, 1 = normal, 0.5 = half. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| `multiplier` | `multiplier` | 2 = double, 1 = normal, 0.5 = half. |
 
 **Gives back:** true.
 
@@ -168,17 +170,17 @@ var answer = await Cb.Call("subathon.setMultiplier", new { multiplier = 2 });
 
 
 ```python
-answer = cb.call("subathon.setMultiplier", multiplier=2)
+answer = cb.subathon_set_multiplier(multiplier=2)
 ```
 
 ## subathon.setTime
 
 Sets how many seconds a subathon timer has left.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
-| `seconds` | The time left in seconds. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| `seconds` | `seconds` | The time left in seconds. |
 
 **Gives back:** true.
 
@@ -193,16 +195,16 @@ var answer = await Cb.Call("subathon.setTime", new { seconds = 3600 });
 
 
 ```python
-answer = cb.call("subathon.setTime", seconds=3600)
+answer = cb.subathon_set_time(seconds=3600)
 ```
 
 ## subathon.start
 
 Starts a subathon timer, or carries on after a pause.
 
-| Value | What to put in |
-| --- | --- |
-| `timer` | Optional. The timer's name. Leave it out for the first timer. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `timer` | `timer` | Optional. The timer's name. Leave it out for the first timer. |
 
 **Gives back:** true. Fails when there is no such timer.
 
@@ -217,5 +219,5 @@ var answer = await Cb.Call("subathon.start", new { timer = "Subathon" });
 
 
 ```python
-answer = cb.call("subathon.start", timer="Subathon")
+answer = cb.subathon_start(timer="Subathon")
 ```

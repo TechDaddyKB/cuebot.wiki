@@ -2,15 +2,17 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/input/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## input.keyPress
 
 Presses keys on your keyboard for you, in the app that is in front. On Linux your desktop asks once for permission. Fails with an error when the keys cannot be read or sent.
 
-| Value | What to put in |
-| --- | --- |
-| `keys` | The keys to press, like "Ctrl+Shift+F1". Split several with commas, like "Ctrl+C, Ctrl+V". SendKeys text like "^c" or "{ENTER}" works too. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `keys` | `keys` | The keys to press, like "Ctrl+Shift+F1". Split several with commas, like "Ctrl+C, Ctrl+V". SendKeys text like "^c" or "{ENTER}" works too. |
 
 **Gives back:** true when the keys were pressed.
 
@@ -25,7 +27,7 @@ var answer = await Cb.Call("input.keyPress", new { keys = "Ctrl+Shift+F1" });
 
 
 ```python
-answer = cb.call("input.keyPress", keys="Ctrl+Shift+F1")
+answer = cb.input_key_press(keys="Ctrl+Shift+F1")
 ```
 
 ## input.status
@@ -45,5 +47,5 @@ var answer = await Cb.Call("input.status");
 
 
 ```python
-answer = cb.call("input.status")
+answer = cb.input_status()
 ```

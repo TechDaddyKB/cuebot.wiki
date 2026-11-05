@@ -30,7 +30,9 @@ in points. 0 means the event does not count.
 
 Money is counted in your currency from the [Top spenders](Community#top-spenders) settings. A €5 Super Chat counts
 as its value in your currency, with the exchange rate of that stream. Charity donations only count when **Count
-charity donations** is ticked there. Test events never count.
+charity donations** is ticked there. Test events from a platform or donation site (their test buttons) never count.
+Sample events you send from Cuebot itself (the AI assistant's **emulate event** with "everything") do count, so you can
+try your timers and goals before the stream; they are shown as tests in the activity feed.
 
 You can change any number at any time, even in the middle of a subathon. The new numbers count from then on. Time and
 points already added stay as they are.
@@ -47,6 +49,8 @@ The **Set a subathon timer's multiplier** sub-action changes it from an action. 
 can start a happy hour, and a second action can end it an hour later with a **Delay**.
 
 ## A subathon timer
+
+![Chat & Events > Subathon & Goals, with a timer running](https://techdaddykb.github.io/cuebot/assets/screens/page-subathon-goals.png)
 
 1. Click **Add a timer**. Give it a name.
 2. Open **Settings**. Set the **Starting length**, like 240 minutes for 4 hours.

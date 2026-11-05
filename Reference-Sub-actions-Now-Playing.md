@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/now-playing/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Get now playing
 
 Looks at what song plays right now and saves it in variables. Use it for a !song command: add this step, then send "Now playing: %nowPlaying.title% by %nowPlaying.artist%".

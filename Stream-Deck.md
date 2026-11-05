@@ -10,12 +10,14 @@ There are two ways to connect one. Pick **one**.
 | | With the Stream Deck app | Direct USB |
 | --- | --- | --- |
 | **What it is** | Elgato's own Stream Deck app, plus Cuebot's plugin | Cuebot talks to the Stream Deck by itself |
-| **Works on** | Windows and macOS (where the Stream Deck app runs) | Linux |
-| **Good for** | Mixing Cuebot buttons with other plugins | Linux, where Elgato has no app |
+| **Works on** | Windows and macOS (where the Stream Deck app runs) | Linux and macOS |
+| **Good for** | Mixing Cuebot buttons with other plugins | Linux, where Elgato has no app, or a Mac without the app |
 
 Both are on **Input > Stream Deck**.
 
 ## Way 1: the Stream Deck app and Cuebot's plugin
+
+![Decks & Input > Stream Deck](https://techdaddykb.github.io/cuebot/assets/screens/page-stream-deck.png)
 
 You need the Elgato Stream Deck app, version 7.1 or newer.
 
@@ -58,9 +60,10 @@ Cuebot lists connected Stream Deck apps under **Connected Stream Deck apps**.
 
 Each key has a **Button ID**: a name you choose, like `brb`. Cuebot's actions use it to find the key.
 
-## Way 2: direct USB (Linux)
+## Way 2: direct USB
 
-On Linux there is no Stream Deck app, so Cuebot drives the Stream Deck itself.
+On Linux there is no Stream Deck app, so Cuebot drives the Stream Deck itself. On a Mac you can do the same instead of
+using the Stream Deck app: quit the Stream Deck app first (it keeps the deck for itself).
 
 1. Plug in your Stream Deck.
 2. Go to **Input > Stream Deck**. On the **Direct USB (no Stream Deck app)** card, make sure **Use Stream Decks on
@@ -76,10 +79,11 @@ and the Pedal. The first Stream Deck (2017), the Mini, the Studio and the + XL a
 yet.
 
 > **Experimental for most models:** Direct USB was tried with a real **Stream Deck XL**. The MK.2, the newer Stream Deck (V2), Neo, Stream Deck + and
-> the Pedal should work the same way, but nobody has tried them yet. See [What's experimental](Experimental).
+> the Pedal should work the same way, but nobody has tried them yet. On a Mac, direct USB has not been tried with a
+> real Stream Deck yet. See [What's experimental](Experimental).
 
-> **Only one program at a time:** A Stream Deck can only listen to one program. Close other Stream Deck programs, like StreamController or OpenDeck,
-> or untick **Use Stream Decks on USB**. Cuebot tells you which program is using the deck.
+> **Only one program at a time:** A Stream Deck can only listen to one program. Close other Stream Deck programs, like the Stream Deck app,
+> StreamController or OpenDeck, or untick **Use Stream Decks on USB**. Cuebot tells you which program is using the deck.
 
 ### Linux: the permission rule
 
@@ -106,6 +110,8 @@ The **Stream Deck key or dial used** trigger can react to **Key down**, **Key up
 Disconnected** and **Stream Deck devices changed**.
 
 ## No Stream Deck?
+
+![Decks & Input > Decks](https://techdaddykb.github.io/cuebot/assets/screens/page-decks.png)
 
 Make a [deck](Stream-Apps-and-Devices#decks-buttons-on-your-phone) instead: buttons on your phone or tablet,
 in a web browser.

@@ -2,19 +2,21 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/spending/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## spending.add
 
 Adds a purchase by hand, like a cash gift. It counts toward the top spenders like any other purchase.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Optional. Who spent the money. Leave it out for the user of the trigger. |
-| `platform` | Optional. The platform to list them under. Leave it out for the platform of the trigger (or Manual). |
-| `amount` | How much, like 10. |
-| `currency` | Optional. The currency, like "EUR". Leave it out for your chosen currency. |
-| `label` | Optional. What it was, like "Cash gift". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Optional. Who spent the money. Leave it out for the user of the trigger. |
+| `platform` | `platform` | Optional. The platform to list them under. Leave it out for the platform of the trigger (or Manual). |
+| `amount` | `amount` | How much, like 10. |
+| `currency` | `currency` | Optional. The currency, like "EUR". Leave it out for your chosen currency. |
+| `label` | `label` | Optional. What it was, like "Cash gift". |
 
 **Gives back:** true. Fails when the user is empty or the amount is not more than 0.
 
@@ -29,7 +31,7 @@ var answer = await Cb.Call("spending.add", new { user = "CoolViewer42", platform
 
 
 ```python
-answer = cb.call("spending.add", user="CoolViewer42", platform="Manual", amount=10, currency="USD", label="Cash gift")
+answer = cb.spending_add(user="CoolViewer42", platform="Manual", amount=10, currency="USD", label="Cash gift")
 ```
 
 ## spending.newStream
@@ -49,7 +51,7 @@ var answer = await Cb.Call("spending.newStream");
 
 
 ```python
-answer = cb.call("spending.newStream")
+answer = cb.spending_new_stream()
 ```
 
 ## spending.platforms
@@ -69,18 +71,18 @@ var answer = await Cb.Call("spending.platforms");
 
 
 ```python
-answer = cb.call("spending.platforms")
+answer = cb.spending_platforms()
 ```
 
 ## spending.remove
 
 Removes what one person spent, for example after a refund or a test.
 
-| Value | What to put in |
-| --- | --- |
-| `user` | Whose purchases to remove. |
-| `platform` | Optional. Only on this platform. Leave it out for every platform. |
-| `period` | Optional. stream, day, week, month, year or all. Leave it out for all. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `user` | `user` | Whose purchases to remove. |
+| `platform` | `platform` | Optional. Only on this platform. Leave it out for every platform. |
+| `period` | `period` | Optional. stream, day, week, month, year or all. Leave it out for all. |
 
 **Gives back:** How many purchases were removed.
 
@@ -95,7 +97,7 @@ var answer = await Cb.Call("spending.remove", new { user = "CoolViewer42", perio
 
 
 ```python
-answer = cb.call("spending.remove", user="CoolViewer42", period="stream")
+answer = cb.spending_remove(user="CoolViewer42", period="stream")
 ```
 
 ## spending.stream
@@ -115,18 +117,18 @@ var answer = await Cb.Call("spending.stream");
 
 
 ```python
-answer = cb.call("spending.stream")
+answer = cb.spending_stream()
 ```
 
 ## spending.top
 
 Gives you the top spenders of a period, on one platform or all of them, highest first, in your chosen currency.
 
-| Value | What to put in |
-| --- | --- |
-| `period` | Optional. stream, day, week, month, year or all. Leave it out for stream. |
-| `platform` | Optional. One platform, like "Twitch". Leave it out for every platform together. |
-| `count` | Optional. How many people, like 5. Leave it out for 10. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `period` | `period` | Optional. stream, day, week, month, year or all. Leave it out for stream. |
+| `platform` | `platform` | Optional. One platform, like "Twitch". Leave it out for every platform together. |
+| `count` | `count` | Optional. How many people, like 5. Leave it out for 10. |
 
 **Gives back:** An object with period, platform, currency, total, pending (purchases still waiting for exchange rates) and spenders. Each spender has rank, user, platform, total, count and breakdown (what they spent on each kind of thing, like Cheer or Super Chat).
 
@@ -141,5 +143,5 @@ var answer = await Cb.Call("spending.top", new { period = "week", platform = "Tw
 
 
 ```python
-answer = cb.call("spending.top", period="week", platform="Twitch", count=5)
+answer = cb.spending_top(period="week", platform="Twitch", count=5)
 ```

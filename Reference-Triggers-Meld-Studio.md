@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/meld-studio/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Any Meld change (advanced)
 
 Runs when anything in your Meld Studio session changes, like a layer, effect or audio track. For advanced users; the other Meld triggers are simpler.

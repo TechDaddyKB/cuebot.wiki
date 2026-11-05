@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/sub-actions/warudo/).*
 
+![Adding a sub-action: on the Actions page, click + Sub-action and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-sub-action-picker.png)
+
 ## Send message to Warudo
 
 Sends text to Warudo: "On Stream Deck Message" nodes with this Receiver Name start and pass the text on, for example a viewer's name to show.

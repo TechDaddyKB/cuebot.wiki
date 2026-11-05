@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/streamloots/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## streamloots.isConnected
 
@@ -21,16 +23,16 @@ var answer = await Cb.Call("streamloots.isConnected");
 
 
 ```python
-answer = cb.call("streamloots.isConnected")
+answer = cb.streamloots_is_connected()
 ```
 
 ## streamloots.sendTestEvent
 
 Fakes a StreamLoots alert inside Cuebot, so you can test your triggers. Nothing is sent to StreamLoots and it works without a connection.
 
-| Value | What to put in |
-| --- | --- |
-| `kind` | Optional. Which alert: "purchase", "gift", "communityGift" or "redemption" (a card was used). Default "redemption". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `kind` | `kind` | Optional. Which alert: "purchase", "gift", "communityGift" or "redemption" (a card was used). Default "redemption". |
 
 **Gives back:** true when the test alert was sent, false when the kind is unknown.
 
@@ -45,5 +47,5 @@ var answer = await Cb.Call("streamloots.sendTestEvent", new { kind = "purchase" 
 
 
 ```python
-answer = cb.call("streamloots.sendTestEvent", kind="purchase")
+answer = cb.streamloots_send_test_event(kind="purchase")
 ```

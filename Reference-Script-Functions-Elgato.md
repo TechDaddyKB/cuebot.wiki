@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/elgato/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## elgato.cameraHub.isAvailable
 
@@ -21,19 +23,19 @@ var answer = await Cb.Call("elgato.cameraHub.isAvailable");
 
 
 ```python
-answer = cb.call("elgato.cameraHub.isAvailable")
+answer = cb.elgato_camera_hub_is_available()
 ```
 
 ## elgato.cameraHub.set
 
 Changes one picture setting on your webcam, like brightness or zoom. Fails with an error when the webcam or setting is not found.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | Which webcam: its name, id or device path. Empty means the first webcam. "All" means every webcam. |
-| `control` | The setting: brightness, contrast, saturation, sharpness, focus, pan, tilt, whiteBalance, zoom, autoFocus, autoWhiteBalance, autoExposure, antiFlicker, mirror or flip. |
-| `value` | The new value as a number, like 60. Zoom is 100-400 percent. On/off settings take 1 (on) or 0 (off). antiFlicker also takes "Off", "50 Hz", "60 Hz" or "Auto". |
-| `adjust` | Optional. true adds the value to the current one instead. Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | Optional. Which webcam: its name, id or device path. Leave it out (or empty) for the first webcam. "All" means every webcam. |
+| `control` | `control` | The setting: brightness, contrast, saturation, sharpness, focus, pan, tilt, whiteBalance, zoom, autoFocus, autoWhiteBalance, autoExposure, antiFlicker, mirror or flip. |
+| `value` | `value` | The new value as a number, like 60. Zoom is 100-400 percent. On/off settings take 1 (on) or 0 (off). antiFlicker also takes "Off", "50 Hz", "60 Hz" or "Auto". |
+| `adjust` | `adjust` | Optional. true adds the value to the current one instead. Default false. |
 
 **Gives back:** The new value of the setting (from the first webcam).
 
@@ -48,7 +50,7 @@ var answer = await Cb.Call("elgato.cameraHub.set", new { control = "zoom", value
 
 
 ```python
-answer = cb.call("elgato.cameraHub.set", control="zoom", value=150)
+answer = cb.elgato_camera_hub_set(control="zoom", value=150)
 ```
 
 ## elgato.cameraHub.webcams
@@ -68,16 +70,16 @@ var answer = await Cb.Call("elgato.cameraHub.webcams");
 
 
 ```python
-answer = cb.call("elgato.cameraHub.webcams")
+answer = cb.elgato_camera_hub_webcams()
 ```
 
 ## elgato.lights.add
 
 Adds an Elgato light by its network address. Handy when Cuebot does not find it on its own. Fails with an error when the light cannot be reached.
 
-| Value | What to put in |
-| --- | --- |
-| `address` | The light's IP address, like "192.168.1.50". You can add a port, like "192.168.1.50:9123". Find it in the Elgato Control Center app. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `address` | `address` | The light's IP address, like "192.168.1.50". You can add a port, like "192.168.1.50:9123". Find it in the Elgato Control Center app. |
 
 **Gives back:** The light that was added, with the same details as elgato.lights.list.
 
@@ -92,7 +94,7 @@ var answer = await Cb.Call("elgato.lights.add", new { address = "192.168.1.50" }
 
 
 ```python
-answer = cb.call("elgato.lights.add", address="192.168.1.50")
+answer = cb.elgato_lights_add(address="192.168.1.50")
 ```
 
 ## elgato.lights.discover
@@ -112,16 +114,16 @@ var answer = await Cb.Call("elgato.lights.discover");
 
 
 ```python
-answer = cb.call("elgato.lights.discover")
+answer = cb.elgato_lights_discover()
 ```
 
 ## elgato.lights.identify
 
 Makes Elgato lights blink, so you can see which one is which. Fails with an error when no light matches.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
 
 **Gives back:** true when done.
 
@@ -136,7 +138,7 @@ var answer = await Cb.Call("elgato.lights.identify", new { device = "Key Light" 
 
 
 ```python
-answer = cb.call("elgato.lights.identify", device="Key Light")
+answer = cb.elgato_lights_identify(device="Key Light")
 ```
 
 ## elgato.lights.isRunning
@@ -156,7 +158,7 @@ var answer = await Cb.Call("elgato.lights.isRunning");
 
 
 ```python
-answer = cb.call("elgato.lights.isRunning")
+answer = cb.elgato_lights_is_running()
 ```
 
 ## elgato.lights.list
@@ -176,17 +178,17 @@ var answer = await Cb.Call("elgato.lights.list");
 
 
 ```python
-answer = cb.call("elgato.lights.list")
+answer = cb.elgato_lights_list()
 ```
 
 ## elgato.lights.rename
 
 Gives an Elgato light a new name. The name is saved on the light itself, so Control Center shows it too.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | Which light: its name, id or IP address. |
-| `name` | The new name, like "Desk Light". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | Which light: its name, id or IP address. |
+| `name` | `name` | The new name, like "Desk Light". |
 
 **Gives back:** true when done.
 
@@ -201,18 +203,18 @@ var answer = await Cb.Call("elgato.lights.rename", new { device = "Key Light", n
 
 
 ```python
-answer = cb.call("elgato.lights.rename", device="Key Light", name="Desk Light")
+answer = cb.elgato_lights_rename(device="Key Light", name="Desk Light")
 ```
 
 ## elgato.lights.setBrightness
 
 Changes how bright Elgato lights are. Fails with an error when no light matches.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
-| `brightness` | How bright, 0-100 percent, like 75. |
-| `adjust` | Optional. true adds the number to the current brightness instead (use a minus number to dim). Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
+| `brightness` | `brightness` | How bright, 0-100 percent, like 75. |
+| `adjust` | `adjust` | Optional. true adds the number to the current brightness instead (use a minus number to dim). Default false. |
 
 **Gives back:** A list of the lights that changed, with their new details.
 
@@ -227,18 +229,18 @@ var answer = await Cb.Call("elgato.lights.setBrightness", new { device = "Key Li
 
 
 ```python
-answer = cb.call("elgato.lights.setBrightness", device="Key Light", brightness=75)
+answer = cb.elgato_lights_set_brightness(device="Key Light", brightness=75)
 ```
 
 ## elgato.lights.setColor
 
 Changes the colour of Elgato lights that can show colours, like the Light Strip. Fails with an error when no light matches.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
-| `hue` | The colour, 0-360 around the colour wheel: 0 red, 120 green, 240 blue. |
-| `saturation` | How strong the colour is, 0-100. 0 is white, 100 is full colour. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
+| `hue` | `hue` | The colour, 0-360 around the colour wheel: 0 red, 120 green, 240 blue. |
+| `saturation` | `saturation` | How strong the colour is, 0-100. 0 is white, 100 is full colour. |
 
 **Gives back:** A list of the lights that changed, with their new details.
 
@@ -253,17 +255,17 @@ var answer = await Cb.Call("elgato.lights.setColor", new { device = "Light Strip
 
 
 ```python
-answer = cb.call("elgato.lights.setColor", device="Light Strip", hue=270, saturation=100)
+answer = cb.elgato_lights_set_color(device="Light Strip", hue=270, saturation=100)
 ```
 
 ## elgato.lights.setPower
 
 Turns Elgato lights on or off. Fails with an error when no light matches.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
-| `state` | Optional. "On", "Off" or "Toggle" (switch to the other one). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch to the other one). Default "Toggle". |
 
 **Gives back:** A list of the lights that changed, with their new details.
 
@@ -278,18 +280,18 @@ var answer = await Cb.Call("elgato.lights.setPower", new { device = "Key Light",
 
 
 ```python
-answer = cb.call("elgato.lights.setPower", device="Key Light", state="On")
+answer = cb.elgato_lights_set_power(device="Key Light", state="On")
 ```
 
 ## elgato.lights.setTemperature
 
 Changes the colour warmth of Elgato lights, from warm yellow to cool white. Fails with an error when no light matches.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
-| `temperature` | The warmth in Kelvin, 2900 (warm) to 7000 (cool), like 4500. |
-| `adjust` | Optional. true adds the Kelvin number to the current value instead. Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | Which light: its name, id or IP address. Split several with commas. "All" or empty means every light. |
+| `temperature` | `temperature` | The warmth in Kelvin, 2900 (warm) to 7000 (cool), like 4500. |
+| `adjust` | `adjust` | Optional. true adds the Kelvin number to the current value instead. Default false. |
 
 **Gives back:** A list of the lights that changed, with their new details.
 
@@ -304,7 +306,7 @@ var answer = await Cb.Call("elgato.lights.setTemperature", new { device = "Key L
 
 
 ```python
-answer = cb.call("elgato.lights.setTemperature", device="Key Light", temperature=4500)
+answer = cb.elgato_lights_set_temperature(device="Key Light", temperature=4500)
 ```
 
 ## elgato.lights.start
@@ -324,7 +326,7 @@ var answer = await Cb.Call("elgato.lights.start");
 
 
 ```python
-answer = cb.call("elgato.lights.start")
+answer = cb.elgato_lights_start()
 ```
 
 ## elgato.studio.isRunning
@@ -344,5 +346,5 @@ var answer = await Cb.Call("elgato.studio.isRunning");
 
 
 ```python
-answer = cb.call("elgato.studio.isRunning")
+answer = cb.elgato_studio_is_running()
 ```

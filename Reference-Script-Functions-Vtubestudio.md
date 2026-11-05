@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/vtubestudio/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## vtubestudio.getCurrentModel
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("vtubestudio.getCurrentModel");
 
 
 ```python
-answer = cb.call("vtubestudio.getCurrentModel")
+answer = cb.vtubestudio_get_current_model()
 ```
 
 ## vtubestudio.getExpressions
@@ -41,7 +43,7 @@ var answer = await Cb.Call("vtubestudio.getExpressions");
 
 
 ```python
-answer = cb.call("vtubestudio.getExpressions")
+answer = cb.vtubestudio_get_expressions()
 ```
 
 ## vtubestudio.getHotkeys
@@ -61,19 +63,19 @@ var answer = await Cb.Call("vtubestudio.getHotkeys");
 
 
 ```python
-answer = cb.call("vtubestudio.getHotkeys")
+answer = cb.vtubestudio_get_hotkeys()
 ```
 
 ## vtubestudio.injectParameters
 
 Sets tracking values on your model for a while, like tilting the head or opening the mouth. Your script waits until the time is over.
 
-| Value | What to put in |
-| --- | --- |
-| `parameters` | The values as text, like "FaceAngleX=20, MouthOpen=1". You can also give an object, like {"FaceAngleX": 20}. |
-| `holdSeconds` | Optional. How many seconds to keep the values, 0 to 3600. Default 1. |
-| `mode` | Optional. "add" adds the values to the tracking. Anything else (the default) replaces the tracking values. |
-| `faceFound` | Optional. true tells VTube Studio to act as if it sees your face while the values are sent. Starts as false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `parameters` | `parameters` | The values as text, like "FaceAngleX=20, MouthOpen=1". You can also give an object, like {"FaceAngleX": 20}. |
+| `holdSeconds` | `hold_seconds` | Optional. How many seconds to keep the values, 0 to 3600. Default 1. |
+| `mode` | `mode` | Optional. "add" adds the values to the tracking. Anything else (the default) replaces the tracking values. |
+| `faceFound` | `face_found` | Optional. true tells VTube Studio to act as if it sees your face while the values are sent. Starts as false. |
 
 **Gives back:** true when done.
 
@@ -88,7 +90,7 @@ var answer = await Cb.Call("vtubestudio.injectParameters", new { parameters = "F
 
 
 ```python
-answer = cb.call("vtubestudio.injectParameters", parameters="FaceAngleX=20, MouthOpen=1", holdSeconds=3)
+answer = cb.vtubestudio_inject_parameters(parameters="FaceAngleX=20, MouthOpen=1", hold_seconds=3)
 ```
 
 ## vtubestudio.isConnected
@@ -108,16 +110,16 @@ var answer = await Cb.Call("vtubestudio.isConnected");
 
 
 ```python
-answer = cb.call("vtubestudio.isConnected")
+answer = cb.vtubestudio_is_connected()
 ```
 
 ## vtubestudio.loadModel
 
 Switches VTube Studio to another model. Fails with an error when no model has that name or VTube Studio is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `model` | The model's name as VTube Studio shows it, like "Akari", or its id. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `model` | `model` | The model's name as VTube Studio shows it, like "Akari", or its id. |
 
 **Gives back:** The id of the model that was loaded.
 
@@ -132,21 +134,21 @@ var answer = await Cb.Call("vtubestudio.loadModel", new { model = "Akari" });
 
 
 ```python
-answer = cb.call("vtubestudio.loadModel", model="Akari")
+answer = cb.vtubestudio_load_model(model="Akari")
 ```
 
 ## vtubestudio.moveModel
 
 Moves, turns or resizes your model on screen. Values you leave out stay as they are. Fails with an error when VTube Studio is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `time` | Optional. How long the move takes, 0 to 2 seconds. Default 0.5. |
-| `relative` | Optional. true moves the model by these amounts from where it is now. false (default) moves it to these exact values. |
-| `positionX` | Optional. Left/right position: -1 is the left edge, 1 is the right edge. |
-| `positionY` | Optional. Up/down position: -1 is the bottom edge, 1 is the top edge. |
-| `rotation` | Optional. How far to turn the model, in degrees, like 15. |
-| `size` | Optional. The model's size, from -100 (small) to 100 (big). |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `time` | `time` | Optional. How long the move takes, 0 to 2 seconds. Default 0.5. |
+| `relative` | `relative` | Optional. true moves the model by these amounts from where it is now. false (default) moves it to these exact values. |
+| `positionX` | `position_x` | Optional. Left/right position: -1 is the left edge, 1 is the right edge. |
+| `positionY` | `position_y` | Optional. Up/down position: -1 is the bottom edge, 1 is the top edge. |
+| `rotation` | `rotation` | Optional. How far to turn the model, in degrees, like 15. |
+| `size` | `size` | Optional. The model's size, from -100 (small) to 100 (big). |
 
 **Gives back:** true when done.
 
@@ -161,17 +163,17 @@ var answer = await Cb.Call("vtubestudio.moveModel", new { time = 1, positionX = 
 
 
 ```python
-answer = cb.call("vtubestudio.moveModel", time=1, positionX=0.5, positionY=-0.2)
+answer = cb.vtubestudio_move_model(time=1, position_x=0.5, position_y=-0.2)
 ```
 
 ## vtubestudio.request
 
 Sends any VTube Studio API request and gives back its answer. For advanced users who know VTube Studio's request names.
 
-| Value | What to put in |
-| --- | --- |
-| `messageType` | The request name, like "StatisticsRequest". Needed. |
-| `data` | Optional. The request's settings as an object, like {"hotkeyID": "Wave"}. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `messageType` | `message_type` | The request name, like "StatisticsRequest". Needed. |
+| `data` | `data` | Optional. The request's settings as an object, like {"hotkeyID": "Wave"}. |
 
 **Gives back:** VTube Studio's answer data, or null when it sent none.
 
@@ -186,18 +188,18 @@ var answer = await Cb.Call("vtubestudio.request", new { messageType = "Statistic
 
 
 ```python
-answer = cb.call("vtubestudio.request", messageType="StatisticsRequest")
+answer = cb.vtubestudio_request(message_type="StatisticsRequest")
 ```
 
 ## vtubestudio.setExpression
 
 Turns a face expression on your model on or off, like blush or angry eyes. Fails with an error when VTube Studio is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `expression` | The expression's name or file, like "Blush" or "Blush.exp3.json". |
-| `state` | Optional. "On", "Off" or "Toggle" (switch). Default "On". |
-| `fadeTime` | Optional. How many seconds the change takes to fade in or out. Leave it out for 0.25 seconds. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `expression` | `expression` | The expression's name or file, like "Blush" or "Blush.exp3.json". |
+| `state` | `state` | Optional. "On", "Off" or "Toggle" (switch). Default "On". |
+| `fadeTime` | `fade_time` | Optional. How many seconds the change takes to fade in or out. Leave it out for 0.25 seconds. |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -212,17 +214,17 @@ var answer = await Cb.Call("vtubestudio.setExpression", new { expression = "Blus
 
 
 ```python
-answer = cb.call("vtubestudio.setExpression", expression="Blush", state="On")
+answer = cb.vtubestudio_set_expression(expression="Blush", state="On")
 ```
 
 ## vtubestudio.triggerHotkey
 
 Runs one of your VTube Studio hotkeys, like a wave or an outfit change. Fails with an error when VTube Studio is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `hotkey` | The hotkey's name as VTube Studio shows it, like "Wave", or its id. |
-| `itemInstanceId` | Optional. The id of a Live2D item, to press that item's hotkey instead of the model's. Most people leave it out. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `hotkey` | `hotkey` | The hotkey's name as VTube Studio shows it, like "Wave", or its id. |
+| `itemInstanceId` | `item_instance_id` | Optional. The id of a Live2D item, to press that item's hotkey instead of the model's. Most people leave it out. |
 
 **Gives back:** The id of the hotkey that ran.
 
@@ -237,5 +239,5 @@ var answer = await Cb.Call("vtubestudio.triggerHotkey", new { hotkey = "Wave" })
 
 
 ```python
-answer = cb.call("vtubestudio.triggerHotkey", hotkey="Wave")
+answer = cb.vtubestudio_trigger_hotkey(hotkey="Wave")
 ```

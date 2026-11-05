@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/voicecontrol/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## voiceControl.commands
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("voiceControl.commands");
 
 
 ```python
-answer = cb.call("voiceControl.commands")
+answer = cb.voice_control_commands()
 ```
 
 ## voiceControl.dictationLog
@@ -41,7 +43,7 @@ var answer = await Cb.Call("voiceControl.dictationLog");
 
 
 ```python
-answer = cb.call("voiceControl.dictationLog")
+answer = cb.voice_control_dictation_log()
 ```
 
 ## voiceControl.inputDevices
@@ -61,7 +63,7 @@ var answer = await Cb.Call("voiceControl.inputDevices");
 
 
 ```python
-answer = cb.call("voiceControl.inputDevices")
+answer = cb.voice_control_input_devices()
 ```
 
 ## voiceControl.isListening
@@ -81,19 +83,19 @@ var answer = await Cb.Call("voiceControl.isListening");
 
 
 ```python
-answer = cb.call("voiceControl.isListening")
+answer = cb.voice_control_is_listening()
 ```
 
 ## voiceControl.setCommand
 
 Changes what you have to say for a voice command. Can also make a new command. Fails with an error when the command is not found (and create is off) or the phrase is empty.
 
-| Value | What to put in |
-| --- | --- |
-| `command` | The voice command's name or id, like "Switch to gameplay". |
-| `phrase` | What you have to say, like "go to gameplay". Needed. |
-| `location` | Optional. Where in what you say the phrase must be: "Exact" (all of it), "Start" or "Anywhere". Leave it out to keep it as it is. |
-| `create` | Optional. true makes a new command with this name when none exists. Default false. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `command` | `command` | The voice command's name or id, like "Switch to gameplay". |
+| `phrase` | `phrase` | What you have to say, like "go to gameplay". Needed. |
+| `location` | `location` | Optional. Where in what you say the phrase must be: "Exact" (all of it), "Start" or "Anywhere". Leave it out to keep it as it is. |
+| `create` | `create` | Optional. true makes a new command with this name when none exists. Default false. |
 
 **Gives back:** The command after the change, with the same details as voiceControl.commands.
 
@@ -108,17 +110,17 @@ var answer = await Cb.Call("voiceControl.setCommand", new { command = "Switch to
 
 
 ```python
-answer = cb.call("voiceControl.setCommand", command="Switch to gameplay", phrase="go to gameplay", location="Anywhere")
+answer = cb.voice_control_set_command(command="Switch to gameplay", phrase="go to gameplay", location="Anywhere")
 ```
 
 ## voiceControl.setCommandState
 
 Turns one voice command on or off. Fails with an error when no command has that name.
 
-| Value | What to put in |
-| --- | --- |
-| `command` | The voice command's name or id, like "Switch to gameplay". |
-| `state` | Optional. "Enabled", "Disabled" or "Toggle" (switch). Default "Toggle". |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `command` | `command` | The voice command's name or id, like "Switch to gameplay". |
+| `state` | `state` | Optional. "Enabled", "Disabled" or "Toggle" (switch). Default "Toggle". |
 
 **Gives back:** The new state: true for on, false for off.
 
@@ -133,16 +135,16 @@ var answer = await Cb.Call("voiceControl.setCommandState", new { command = "Swit
 
 
 ```python
-answer = cb.call("voiceControl.setCommandState", command="Switch to gameplay", state="Disabled")
+answer = cb.voice_control_set_command_state(command="Switch to gameplay", state="Disabled")
 ```
 
 ## voiceControl.setInputDevice
 
 Picks which microphone voice control listens to. The choice is saved.
 
-| Value | What to put in |
-| --- | --- |
-| `device` | The microphone's name or id from voiceControl.inputDevices. Empty or "Default" uses your computer's default microphone. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `device` | `device` | The microphone's name or id from voiceControl.inputDevices. Empty or "Default" uses your computer's default microphone. |
 
 **Gives back:** true when done.
 
@@ -157,7 +159,7 @@ var answer = await Cb.Call("voiceControl.setInputDevice", new { device = "Defaul
 
 
 ```python
-answer = cb.call("voiceControl.setInputDevice", device="Default")
+answer = cb.voice_control_set_input_device(device="Default")
 ```
 
 ## voiceControl.startListening
@@ -177,7 +179,7 @@ var answer = await Cb.Call("voiceControl.startListening");
 
 
 ```python
-answer = cb.call("voiceControl.startListening")
+answer = cb.voice_control_start_listening()
 ```
 
 ## voiceControl.status
@@ -197,7 +199,7 @@ var answer = await Cb.Call("voiceControl.status");
 
 
 ```python
-answer = cb.call("voiceControl.status")
+answer = cb.voice_control_status()
 ```
 
 ## voiceControl.stopListening
@@ -217,5 +219,5 @@ var answer = await Cb.Call("voiceControl.stopListening");
 
 
 ```python
-answer = cb.call("voiceControl.stopListening")
+answer = cb.voice_control_stop_listening()
 ```

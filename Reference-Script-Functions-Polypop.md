@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/polypop/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## polypop.isConnected
 
@@ -21,17 +23,17 @@ var answer = await Cb.Call("polypop.isConnected");
 
 
 ```python
-answer = cb.call("polypop.isConnected")
+answer = cb.polypop_is_connected()
 ```
 
 ## polypop.triggerAlert
 
 Sets off a WebSocket Alert in PolyPop and hands it some words to show. Fails with an error when PolyPop is not connected.
 
-| Value | What to put in |
-| --- | --- |
-| `alertName` | The alert's name as set in PolyPop, like "Follow". Needed. |
-| `variables` | Optional. Words for the alert to use, like {"user": "CoolViewer"}. Every value is sent as text. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `alertName` | `alert_name` | The alert's name as set in PolyPop, like "Follow". Needed. |
+| `variables` | `variables` | Optional. Words for the alert to use, like {"user": "CoolViewer"}. Every value is sent as text. |
 
 **Gives back:** How many PolyPop plugins got the alert.
 
@@ -46,5 +48,5 @@ var answer = await Cb.Call("polypop.triggerAlert", new { alertName = "Follow", v
 
 
 ```python
-answer = cb.call("polypop.triggerAlert", alertName="Follow", variables={"user": "CoolViewer"})
+answer = cb.polypop_trigger_alert(alert_name="Follow", variables={"user": "CoolViewer"})
 ```

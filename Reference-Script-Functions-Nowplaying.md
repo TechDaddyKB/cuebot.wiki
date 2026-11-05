@@ -2,16 +2,18 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/nowplaying/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## nowplaying.control
 
 Presses a media button for your music player, like play, pause or next song. Fails with an error when no music player is open.
 
-| Value | What to put in |
-| --- | --- |
-| `command` | Optional. Which button: "PlayPause", "Play", "Pause", "Next" or "Previous". Default "PlayPause". |
-| `player` | Optional. Part of the player's name, like "vlc". Leave it out for the player that is playing now. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `command` | `command` | Optional. Which button: "PlayPause", "Play", "Pause", "Next" or "Previous". Default "PlayPause". |
+| `player` | `player` | Optional. Part of the player's name, like "vlc". Leave it out for the player that is playing now. |
 
 **Gives back:** The name of the player that got the button press.
 
@@ -26,7 +28,7 @@ var answer = await Cb.Call("nowplaying.control", new { command = "Next" });
 
 
 ```python
-answer = cb.call("nowplaying.control", command="Next")
+answer = cb.nowplaying_control(command="Next")
 ```
 
 ## nowplaying.get
@@ -46,5 +48,5 @@ var answer = await Cb.Call("nowplaying.get");
 
 
 ```python
-answer = cb.call("nowplaying.get")
+answer = cb.nowplaying_get()
 ```

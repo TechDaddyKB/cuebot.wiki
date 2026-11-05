@@ -2,7 +2,9 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/script-functions/obsbot/).*
 
-Functions for C# (`Cb.Call`) and Python (`cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+Functions for C# (`Cb.Call`) and Python (a `cb` method each, or `cb.call`). See [Script functions](Reference-Script-Functions) for how to use them.
+
+![A Run Python code step in the action editor](https://techdaddykb.github.io/cuebot/assets/screens/actions-python-step.png)
 
 ## obsbot.connect
 
@@ -21,7 +23,7 @@ var answer = await Cb.Call("obsbot.connect");
 
 
 ```python
-answer = cb.call("obsbot.connect")
+answer = cb.obsbot_connect()
 ```
 
 ## obsbot.disconnect
@@ -41,7 +43,7 @@ var answer = await Cb.Call("obsbot.disconnect");
 
 
 ```python
-answer = cb.call("obsbot.disconnect")
+answer = cb.obsbot_disconnect()
 ```
 
 ## obsbot.getState
@@ -61,7 +63,7 @@ var answer = await Cb.Call("obsbot.getState");
 
 
 ```python
-answer = cb.call("obsbot.getState")
+answer = cb.obsbot_get_state()
 ```
 
 ## obsbot.isConnected
@@ -81,17 +83,17 @@ var answer = await Cb.Call("obsbot.isConnected");
 
 
 ```python
-answer = cb.call("obsbot.isConnected")
+answer = cb.obsbot_is_connected()
 ```
 
 ## obsbot.send
 
 Sends any raw OSC message to OBSBOT Center. For advanced users who know OBSBOT's OSC addresses.
 
-| Value | What to put in |
-| --- | --- |
-| `address` | The OSC address, like "/OBSBOT/WebCam/General/SetZoom". Needed. |
-| `args` | Optional. A list of values to send with it, like [50]. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `address` | `address` | The OSC address, like "/OBSBOT/WebCam/General/SetZoom". Needed. |
+| `args` | `args` | Optional. A list of values to send with it, like [50]. |
 
 **Gives back:** true when sent.
 
@@ -106,19 +108,19 @@ var answer = await Cb.Call("obsbot.send", new { address = "/OBSBOT/WebCam/Genera
 
 
 ```python
-answer = cb.call("obsbot.send", address="/OBSBOT/WebCam/General/SetZoom", args=[50])
+answer = cb.obsbot_send(address="/OBSBOT/WebCam/General/SetZoom", args=[50])
 ```
 
 ## obsbot.setGimbal
 
 Points your OBSBOT camera in a direction. Numbers past the camera's limit are cut down to the limit.
 
-| Value | What to put in |
-| --- | --- |
-| `pan` | Optional. Left/right in degrees, -129 to 129 (a Tail 2 reached directly: -159 to 159). Default 0 (straight ahead). |
-| `pitch` | Optional. Up/down in degrees, -59 to 59 (a Tail 2 reached directly: -62 to 62). Default 0. |
-| `speed` | Optional. How fast it turns, 0 to 90. Default 50. |
-| `device` | Optional. Which camera in OBSBOT Center, 1 to 4. Leave it out for the selected one. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `pan` | `pan` | Optional. Left/right in degrees, -129 to 129 (a Tail 2 reached directly: -159 to 159). Default 0 (straight ahead). |
+| `pitch` | `pitch` | Optional. Up/down in degrees, -59 to 59 (a Tail 2 reached directly: -62 to 62). Default 0. |
+| `speed` | `speed` | Optional. How fast it turns, 0 to 90. Default 50. |
+| `device` | `device` | Optional. Which camera in OBSBOT Center, 1 to 4. Leave it out for the selected one. |
 
 **Gives back:** true when sent.
 
@@ -133,17 +135,17 @@ var answer = await Cb.Call("obsbot.setGimbal", new { pan = 30, pitch = -10, spee
 
 
 ```python
-answer = cb.call("obsbot.setGimbal", pan=30, pitch=-10, speed=40)
+answer = cb.obsbot_set_gimbal(pan=30, pitch=-10, speed=40)
 ```
 
 ## obsbot.setZoom
 
 Zooms your OBSBOT camera in or out.
 
-| Value | What to put in |
-| --- | --- |
-| `zoom` | How far to zoom, 0 (all the way out) to 100 (all the way in). |
-| `device` | Optional. Which camera in OBSBOT Center, 1 to 4. Leave it out for the selected one. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `zoom` | `zoom` | How far to zoom, 0 (all the way out) to 100 (all the way in). |
+| `device` | `device` | Optional. Which camera in OBSBOT Center, 1 to 4. Leave it out for the selected one. |
 
 **Gives back:** true when sent.
 
@@ -158,17 +160,17 @@ var answer = await Cb.Call("obsbot.setZoom", new { zoom = 50 });
 
 
 ```python
-answer = cb.call("obsbot.setZoom", zoom=50)
+answer = cb.obsbot_set_zoom(zoom=50)
 ```
 
 ## obsbot.triggerPreset
 
 Moves your OBSBOT camera to one of its saved positions (presets).
 
-| Value | What to put in |
-| --- | --- |
-| `preset` | Optional. Which preset, 1 to 3. Default 1. |
-| `device` | Optional. Which camera in OBSBOT Center, 1 to 4. Leave it out for the selected one. |
+| Value | In Python | What to put in |
+| --- | --- | --- |
+| `preset` | `preset` | Optional. Which preset, 1 to 3. Default 1. |
+| `device` | `device` | Optional. Which camera in OBSBOT Center, 1 to 4. Leave it out for the selected one. |
 
 **Gives back:** true when sent.
 
@@ -183,5 +185,5 @@ var answer = await Cb.Call("obsbot.triggerPreset", new { preset = 2 });
 
 
 ```python
-answer = cb.call("obsbot.triggerPreset", preset=2)
+answer = cb.obsbot_trigger_preset(preset=2)
 ```

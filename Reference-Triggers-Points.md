@@ -2,6 +2,8 @@
 
 *Also on the [Cuebot Docs site](https://techdaddykb.github.io/cuebot/reference/triggers/points/).*
 
+![Adding a trigger: on the Actions page, click + Trigger and search for it](https://techdaddykb.github.io/cuebot/assets/screens/actions-trigger-picker.png)
+
 ## Points threshold reached
 
 Runs when a viewer's points reach a goal number, like 1000. You set the goal numbers on the Points page. Good for a "you reached 1000!" cheer.

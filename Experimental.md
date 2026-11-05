@@ -47,7 +47,6 @@ In the other guides, experimental features have a yellow **Experimental** box li
 | [Pulsoid and HypeRate](Stream-Apps-and-Devices#lights-mixers-and-other-apps) (heart rate) | **Apps > Apps & devices**, tab **Apps & services** | Cuebot's tests only | A real heart-rate service | Connect and check your heart rate shows up |
 | [Basic Discord webhook and IFTTT](Donations-and-Integrations#discord) | Sub-actions **Discord > Basic webhook** and **IFTTT > Notification** | Cuebot's tests only | Posting to a real Discord webhook or IFTTT | Post a test message to a channel |
 | [Linking two Cuebots](Servers#linking-two-cuebots) | **Apps > Servers**, **Remote instances** | Two copies of Cuebot inside Cuebot's tests | Two real computers on a home network | Link two Cuebots and send a signal from one to the other |
-| Cuebot on a Mac | (no download yet) | Some parts of the code know about Macs | Everything: there is no Mac download, and Cuebot has never run on a Mac | Nothing yet. Cuebot is for Windows and Linux for now. |
 
 ## Partly checked
 
@@ -55,15 +54,17 @@ These were tried with the real thing, but only some of it.
 
 | Feature | Where it is | What was checked with the real thing | What was not checked |
 | --- | --- | --- | --- |
+| [The phone app (Cuebot Companion)](Companion-App) | Your phone; **Apps > Servers**, **Pair a phone** | Android: paired with a real Cuebot over a home network on Android emulators (versions 15 and 16), ran deck buttons, moved the subathon timer and goals live. iPhone and iPad: the same in Apple's simulators. | A real phone or tablet. Android 17's local network permission. The iPhone app isn't available to download yet. |
 | [Tips and donations](Donations-and-Integrations#tip-and-donation-services): Streamlabs, StreamElements, TipeeeStream, DonorDrive, TreatStream, Pally.gg | **Apps > Donations** | Streamlabs and StreamElements connected; DonorDrive read a real Extra Life team. | A real tip or donation coming in. Not confirmed: connecting to TipeeeStream, TreatStream and Pally.gg. |
 | [Webhooks](Donations-and-Integrations#webhooks-ko-fi-patreon-throne-and-more): Ko-fi, Patreon, Throne, Fourthwall, Shopify | **Apps > Webhooks** | The relay: a message sent to a real relay reached Cuebot. The services' own test messages were checked against Cuebot. | A real message sent from each service to Cuebot |
 | [StreamLoots](Stream-Apps-and-Devices#lights-mixers-and-other-apps) | **Apps > Apps & devices**, tab **Apps & services** | Connecting to StreamLoots | A real card or chest |
 | [Crowd Control](Stream-Apps-and-Devices#lights-mixers-and-other-apps) | **Apps > Apps & devices**, tab **Apps & services** | Crowd Control answering Cuebot | A real effect bought by a viewer |
 | [Stream Deck with the Stream Deck app](Stream-Deck#way-1-the-stream-deck-app-and-cuebots-plugin) | **Input > Stream Deck** | The plugin connected to Cuebot in the real Stream Deck app on Windows | Not every key, dial and touch action |
-| [Stream Deck over USB](Stream-Deck#way-2-direct-usb-linux) | **Input > Stream Deck** | A real Stream Deck XL on Linux | The MK.2, the newer Stream Deck (V2), Neo, Stream Deck + and the Pedal |
-| [MIDI](Stream-Apps-and-Devices#your-buttons-and-controllers) | **Input > Input**, tab **MIDI** | Sending MIDI on Windows and Linux; a pretend loop on Linux | Pressing keys on a real MIDI controller |
+| [Stream Deck over USB](Stream-Deck#way-2-direct-usb) | **Input > Stream Deck** | A real Stream Deck XL on Linux | The MK.2, the newer Stream Deck (V2), Neo, Stream Deck + and the Pedal. Any real Stream Deck on a Mac. |
+| [MIDI](Stream-Apps-and-Devices#your-buttons-and-controllers) | **Input > Input**, tab **MIDI** | Sending MIDI on Windows and Linux; a pretend loop on Linux and on a Mac | Pressing keys on a real MIDI controller |
 | [Game controllers](Stream-Apps-and-Devices#your-buttons-and-controllers) | **Input > Input**, tab **Game controllers** | The controller part starts on Windows and Linux | A real game controller being pressed |
 | [Rumble](Connecting-Platforms#rumble) | **Platforms > Rumble** | Reading: followers, live state and chat | Not confirmed: writing in Rumble chat |
+| [Cuebot for Mac](Installation#mac) | Everything | On a Mac with Apple silicon: Cuebot starts and shows its pages, opens the speakers, shows notifications and turns recorded speech into text | A Mac with an Intel chip. Voice Control with a live microphone. Hotkeys, Keyboard press and Mouse click triggers (they need permissions turned on by hand). Signing in to platforms, OBS and other apps from a Mac. |
 | [The assistant](Assistant) | **Home > Assistant** | Codex, Claude Code, Grok CLI and Antigravity CLI on Linux; an OpenAI key; Ollama with Qwen3.5 | Keys for Claude (Anthropic), Grok (xAI) and Gemini (Google) were only checked with pretend services. LM Studio is not confirmed. |
 
 ## Tried with the real thing
