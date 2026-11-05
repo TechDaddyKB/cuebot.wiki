@@ -62,6 +62,7 @@ to the guide that explains it.
 | **Chat** | Read and answer every platform's chat in one place, and moderate. Tabs **Chatter** and **Activity**. | [Chat in one place](#the-chat-page) |
 | **History** | Every run, and every event that came in. Tabs **Action history** and **Trigger viewer**. | [History](Actions-and-Triggers#history) |
 | **Users & Groups** | Viewers Cuebot has seen, and groups of them. | [Users & Groups](Community#users-groups) |
+| **Mod portal** | Invite mods and choose what they may do from their phone or browser. | [The mod portal](Mod-Portal) |
 | **Points** | Your channel money. | [Points](Community#points) |
 | **Giveaways & Store** | Giveaways, and a store where viewers spend points. | [Giveaways & Store](Community#giveaways-store) |
 | **Quotes** | Quotes saved from your streams. | [Quotes](Community#quotes) |
@@ -76,6 +77,8 @@ to the guide that explains it.
 ![History](https://techdaddykb.github.io/cuebot/assets/screens/page-history.png)
 
 ![Users & Groups](https://techdaddykb.github.io/cuebot/assets/screens/page-users-groups.png)
+
+![Mod portal](https://techdaddykb.github.io/cuebot/assets/screens/page-mod-portal.png)
 
 ![Points](https://techdaddykb.github.io/cuebot/assets/screens/page-points.png)
 

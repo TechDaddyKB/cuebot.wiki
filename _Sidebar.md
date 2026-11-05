@@ -12,6 +12,7 @@
     - [[Every page in Cuebot|Every-Page]]
 - **Guides**
     - [[Chat commands|Commands]]
+    - [[The mod portal|Mod-Portal]]
     - [[Overlays and alerts|Overlays]]
     - [[Writing your own overlay widgets|Widget-Code]]
     - [[Text-to-speech|Text-to-Speech]]
