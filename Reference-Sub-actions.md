@@ -30,7 +30,7 @@ A **sub-action** is one step of an action: the "then do this" part. An action ru
 | [IFTTT](Reference-Sub-actions-Ifttt) | 2 |
 | [JSON](Reference-Sub-actions-Json) | 2 |
 | [Kick](Reference-Sub-actions-Kick) | 34 |
-| [Logic](Reference-Sub-actions-Logic) | 9 |
+| [Logic](Reference-Sub-actions-Logic) | 10 |
 | [Lumia Stream](Reference-Sub-actions-Lumia-Stream) | 11 |
 | [Media requests](Reference-Sub-actions-Media-Requests) | 2 |
 | [Meld Studio](Reference-Sub-actions-Meld-Studio) | 25 |

@@ -29,7 +29,7 @@ In Python every function is also a method of `cb`, named after it in Python styl
 | Area | Functions |
 | --- | --- |
 | [Actions](Reference-Script-Functions-Actions) | 1 |
-| [Arguments](Reference-Script-Functions-Args) | 3 |
+| [Arguments](Reference-Script-Functions-Args) | 4 |
 | [Game controllers](Reference-Script-Functions-Controllers) | 7 |
 | [Credits](Reference-Script-Functions-Credits) | 4 |
 | [Crowd Control](Reference-Script-Functions-Crowdcontrol) | 3 |
@@ -66,6 +66,7 @@ In Python every function is also a method of `cb`, named after it in Python styl
 | [Speech](Reference-Script-Functions-Speech) | 10 |
 | [Spending](Reference-Script-Functions-Spending) | 6 |
 | [Spotify](Reference-Script-Functions-Spotify) | 2 |
+| [Steps](Reference-Script-Functions-Steps) | 4 |
 | [Stream Deck](Reference-Script-Functions-Streamdeck) | 9 |
 | [StreamElements](Reference-Script-Functions-Streamelements) | 7 |
 | [Streamlabs](Reference-Script-Functions-Streamlabs) | 2 |
